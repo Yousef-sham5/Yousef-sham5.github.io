@@ -86,7 +86,7 @@
           <span>Environmental data</span>
         </nav>
         <h1 class="cs-title" data-reveal style="--d:60">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</h1>
-        <p class="cs-sub" data-reveal style="--d:120">Five years of EPA Air Quality System data, 2021 to 2025, comparing the Houston Ship Channel with the rest of Houston and with Dallas-Fort Worth.</p>
+        <p class="cs-sub" data-reveal style="--d:120">Five years of EPA Air Quality System data, 2021 to 2025, analyzed in R.</p>
 
         <dl class="cs-meta" data-reveal style="--d:180">
           <div>
@@ -143,7 +143,6 @@
           <li><a href="#data"><span class="mono">02</span>Data and validation</a></li>
           <li><a href="#findings"><span class="mono">03</span>Findings</a></li>
           <li><a href="#conclusions"><span class="mono">04</span>Conclusions</a></li>
-          <li><a href="#limitations"><span class="mono">05</span>Limitations</a></li>
         </ol>
       </aside>
 
@@ -153,14 +152,14 @@
           <p class="cs-section__label label" data-reveal><span class="num">01</span><span>Question</span></p>
           <h2 id="question-title" data-reveal>Is the air different next to the refineries?</h2>
           <div class="prose" data-reveal>
-            <p>How does air near the Houston Ship Channel, lined with refineries and chemical plants, compare with the rest of Houston and with Dallas-Fort Worth? Ship Channel sites are monitors within <strong>7.5 km of the channel</strong>. Comparing within Houston holds the weather roughly constant, and Dallas-Fort Worth separates an industrial signal from general city pollution.</p>
+            <p>How does air near the refinery-lined Houston Ship Channel compare with the rest of Houston and with Dallas-Fort Worth?</p>
           </div>
 
           <figure class="figure" data-reveal>
             <button class="plate zoomable" type="button" data-zoom="../../assets/img/aqs-case-study-sites.webp" aria-label="Enlarge figure: case-study monitor map" style="display:block;width:100%;border:0">
               <img src="../../assets/img/aqs-case-study-sites.webp" alt="Two maps. Houston shows seven monitoring sites, with Clinton, Houston East, Park Place and Deer Park number 2 inside a shaded band within 7.5 km of the Ship Channel, and Harvard Street, Bayland Park and Croquet outside it. Dallas-Fort Worth shows Grapevine Fairway and Dallas Redbird." width="1800" height="969" loading="lazy" decoding="async">
             </button>
-            <figcaption><span class="label">Fig. 01</span><span>Case-study monitors. Shaded: within 7.5 km of the Ship Channel.</span></figcaption>
+            <figcaption><span class="label">Fig. 01</span><span>Case-study monitors; shaded within 7.5 km of the channel. Data: EPA AQS, 2021 to 2025.</span></figcaption>
           </figure>
         </section>
 
@@ -192,11 +191,6 @@
             </li>
           </ol>
 
-          <ul class="bullets prose" data-reveal>
-            <li>Ozone design values recomputed under 40 CFR Part 50, Appendix U match EPA&rsquo;s file at <strong>61 of 66 site-windows</strong>; each miss is 0.001 ppm low.</li>
-            <li>The hourly data rebuild all <strong>27,747 daily maximums</strong> exactly.</li>
-          </ul>
-
           <div class="equation" data-reveal>
             <span class="label">Ozone design value, Houston Aldine, 2023 to 2025</span>
             <span class="eq">DV = trunc[(0.078 + 0.097 + 0.073) / 3] = 0.082 ppm</span>
@@ -209,22 +203,7 @@
           <p class="cs-section__label label" data-reveal><span class="num">03</span><span>Findings</span></p>
           <h2 id="findings-title" data-reveal>More NO<sub>2</sub>, less ozone, year after year</h2>
           <div class="prose" data-reveal>
-            <p>On the same days, NO<sub>2</sub> near the channel runs <strong>1.15 ppb above</strong> the rest of Houston in every year, consistent with nearby NO<sub>x</sub> sources. Ozone runs <strong>0.97 ppb lower</strong>.</p>
-          </div>
-
-          <figure class="figure" data-reveal>
-            <div class="panel">
-              <div class="panel__body">
-                <p class="chart-title">NO<sub>2</sub> higher and ozone lower near the channel in every year</p>
-                <p class="chart-sub">Median same-day difference, Ship Channel minus the rest of Houston, with 95% ranges</p>
-                <div data-chart="aqs-years"></div>
-              </div>
-            </div>
-            <figcaption><span class="label">Fig. 02</span><span>Data: <code>case_study_paired_differences.csv</code>.</span></figcaption>
-          </figure>
-
-          <div class="prose" data-reveal>
-            <p>Fresh NO reacts with ozone to form NO<sub>2</sub>, so if titration explains the deficit, O<sub>x</sub> = O<sub>3</sub> + NO<sub>2</sub> should show a smaller gap. It does: O<sub>x</sub> closes <strong>52%</strong> of the ozone gap, and <strong>99%</strong> without Harvard Street, the comparison site nearest the channel.</p>
+            <p>On the same days, NO<sub>2</sub> near the channel runs <strong>1.15 ppb above</strong> the rest of Houston in every year, and ozone <strong>0.97 ppb lower</strong>. Adding NO<sub>2</sub> back to ozone (O<sub>x</sub>) closes <strong>52%</strong> of that gap, consistent with fresh NO consuming ozone.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -235,7 +214,7 @@
                 <div data-chart="aqs-hourly"></div>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 03</span><span>Data: <code>case_study_ox_hour_gaps.csv</code>.</span></figcaption>
+            <figcaption><span class="label">Fig. 02</span><span>Data: <code>case_study_ox_hour_gaps.csv</code>.</span></figcaption>
           </figure>
         </section>
 
@@ -270,9 +249,8 @@
             </li>
           </ul>
 
-          <div class="callout" data-reveal>
-            <span class="label">Compliance</span>
-            <p>All <strong>22 case-study ozone sites</strong>, Ship Channel sites included, are above the 0.070 ppm standard for 2023 to 2025.</p>
+          <div class="prose" data-reveal>
+            <p>All 22 case-study ozone sites exceed the 0.070 ppm standard for 2023 to 2025.</p>
           </div>
 
           <a class="report-card" href="https://github.com/Yousef-sham5/houston-dfw-air-quality/blob/main/houston_dfw_air_quality.pdf" target="_blank" rel="noopener" data-reveal>
@@ -287,18 +265,12 @@
               </span>
             </span>
           </a>
-        </section>
 
-        <!-- 05 -->
-        <section class="cs-section" id="limitations" aria-labelledby="limitations-title">
-          <p class="cs-section__label label" data-reveal><span class="num">05</span><span>Limitations</span></p>
-          <h2 id="limitations-title" data-reveal>What this study does not show</h2>
+          <h3 data-reveal>Limitations</h3>
           <ul class="bullets prose" data-reveal>
-            <li>Five years is too short to separate a trend from year-to-year weather, so trends are not tested.</li>
-            <li>Distance to the channel stands in for distance to the plants, and wind direction alone does not prove a source.</li>
-            <li>Each hourly group has two sites, so the hourly results describe those sites.</li>
+            <li>Five years is too short to separate a trend from weather, so trends are not tested.</li>
+            <li>Distance to the channel stands in for distance to the plants along it.</li>
           </ul>
-          <p class="chart-sub" data-reveal style="margin-top:24px">Data: U.S. EPA Air Quality System, AirData files dated 25 June 2026.</p>
         </section>
       </article>
     </div>

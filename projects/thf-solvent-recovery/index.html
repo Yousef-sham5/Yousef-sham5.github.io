@@ -86,7 +86,7 @@
           <span>Process simulation</span>
         </nav>
         <h1 class="cs-title" data-reveal style="--d:60">Pharmaceutical Solvent Recovery</h1>
-        <p class="cs-sub" data-reveal style="--d:120">THF-water pressure-swing distillation: how pressure moves the azeotrope, and what it costs in reboiler duty to approach it.</p>
+        <p class="cs-sub" data-reveal style="--d:120">Pressure-swing distillation of THF and water, modeled in DWSIM and driven from Python.</p>
 
         <dl class="cs-meta" data-reveal style="--d:180">
           <div>
@@ -139,7 +139,6 @@
           <li><a href="#model"><span class="mono">02</span>Model selection</a></li>
           <li><a href="#sweep"><span class="mono">03</span>Column sweep</a></li>
           <li><a href="#design"><span class="mono">04</span>Pressure-swing design</a></li>
-          <li><a href="#limitations"><span class="mono">05</span>Limitations</a></li>
         </ol>
       </aside>
 
@@ -149,11 +148,7 @@
           <p class="cs-section__label label" data-reveal><span class="num">01</span><span>Overview</span></p>
           <h2 id="overview-title" data-reveal>A solvent that one column cannot purify</h2>
           <div class="prose" data-reveal>
-            <p>THF is a common pharmaceutical solvent that usually comes back mixed with water. The pair forms a <strong>minimum-boiling azeotrope</strong>, so one column can only reach the azeotrope composition. The azeotrope moves with pressure, so two columns at different pressures can recover both components. I mapped what one column can do at each pressure, then built that two-column process.</p>
-          </div>
-          <div class="callout" data-reveal>
-            <span class="label">Basis</span>
-            <p>Feed of <strong>2,000 kmol/h at 6 mol% THF</strong>, 17 stages with the feed on stage 14, from Luyben&rsquo;s 2008 design as published by ChemSep.</p>
+            <p>THF is a common pharmaceutical solvent that comes back mixed with water. The pair forms a <strong>minimum-boiling azeotrope</strong> that moves with pressure, so two columns at different pressures can recover both. Basis: 2,000 kmol/h at 6 mol% THF, from Luyben&rsquo;s 2008 design.</p>
           </div>
         </section>
 
@@ -162,7 +157,7 @@
           <p class="cs-section__label label" data-reveal><span class="num">02</span><span>Model selection</span></p>
           <h2 id="model-title" data-reveal>Checking the thermodynamics first</h2>
           <div class="prose" data-reveal>
-            <p>A wrong property model still converges, and every result after it is quietly wrong. I compared DWSIM&rsquo;s models with a published Aspen Plus azeotrope at 1.0 and 8.0 bar.</p>
+            <p>A wrong property model still converges, and every result after it is quietly wrong. I tested DWSIM&rsquo;s models against a published azeotrope of 0.829 at 1.0 bar and 0.655 at 8.0 bar.</p>
           </div>
 
           <div class="spec-table" data-reveal>
@@ -208,22 +203,10 @@
                 </tbody>
               </table>
             </div>
-            <p class="chart-sub" style="margin-top:12px;margin-bottom:0">Published reference: x<sub>az</sub> = 0.829 at 1.0 bar and 0.655 at 8.0 bar (AIDIC CET Vol. 61, Aspen Plus with NRTL). Errors are relative.</p>
           </div>
 
-          <figure class="figure" data-reveal>
-            <div class="panel">
-              <div class="panel__body">
-                <p class="chart-title">The azeotrope moves from 83.4 to 64.9 mol% THF between 1.013 and 8 bar</p>
-                <p class="chart-sub">Azeotrope composition by pressure, Wilson model in DWSIM, with the published reference points</p>
-                <div data-chart="thf-azeotrope"></div>
-              </div>
-            </div>
-            <figcaption><span class="label">Fig. 01</span><span>Data: <code>data/azeotrope_by_pressure.csv</code>.</span></figcaption>
-          </figure>
-
           <div class="prose" data-reveal>
-            <p>Two independent checks support Wilson: the water end at 8 bar matches the IAPWS-IF97 steam tables (170.5 against 170.41 &deg;C), and the measured 1 atm azeotrope is 63.43 &deg;C against 64.07 &deg;C from Wilson.</p>
+            <p>Wilson also matches the IAPWS-IF97 steam tables at the water end (170.5 against 170.41 &deg;C at 8 bar) and the measured 1 atm azeotrope within 0.7 &deg;C.</p>
           </div>
         </section>
 
@@ -232,7 +215,7 @@
           <p class="cs-section__label label" data-reveal><span class="num">03</span><span>Column sweep</span></p>
           <h2 id="sweep-title" data-reveal>162 simulations, driven from Python</h2>
           <div class="prose" data-reveal>
-            <p>A Python script solves the column through DWSIM&rsquo;s API across 9 pressures, 9 reflux ratios and 2 stage counts. Every run, failures included, goes into SQLite with a THF balance check, and the sweep reproduces 8 manual runs to every displayed digit.</p>
+            <p>A Python script ran 9 pressures, 9 reflux ratios and 2 stage counts through DWSIM&rsquo;s API into SQLite, with a THF balance check on every run. It reproduces 8 manual runs to every displayed digit.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -243,14 +226,12 @@
                 <div data-chart="thf-duty"></div>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 02</span><span>Data: <code>runs</code> table in <code>data/thf.db</code>.</span></figcaption>
+            <figcaption><span class="label">Fig. 01</span><span>Data: <code>runs</code> table in <code>data/thf.db</code>.</span></figcaption>
           </figure>
 
           <ul class="bullets prose" data-reveal>
-            <li><strong>The azeotrope caps top purity</strong> at every pressure, falling from 0.834 to 0.648.</li>
             <li><strong>Reflux past the plateau wastes energy.</strong> At 2 bar, reflux ratio 12 costs 5.9 times the duty of 0.75 for the last 0.1%.</li>
             <li><strong>Pressure cuts both ways.</strong> Higher pressure reaches the plateau at lower reflux but needs more distillate. The two balance at 2 bar.</li>
-            <li><strong>Extra stages save energy only through lower reflux.</strong> 25 stages instead of 17 cut the plateau duty by 10 to 35%.</li>
           </ul>
 
           <div class="callout" data-reveal>
@@ -264,7 +245,7 @@
           <p class="cs-section__label label" data-reveal><span class="num">04</span><span>Pressure-swing design</span></p>
           <h2 id="design-title" data-reveal>Two columns, two pure products</h2>
           <div class="prose" data-reveal>
-            <p>Water leaves the bottom of a 1.1 bar column. Its distillate is pumped to 7.9 bar, where the azeotrope sits at lower THF, so nearly pure THF leaves the bottom of the second column. The recycle is fixed at ChemSep&rsquo;s values (open loop).</p>
+            <p>Water leaves the bottom of a 1.1 bar column, and its distillate is pumped to 7.9 bar, where nearly pure THF leaves the bottom. Both products exceed 99.9 mol%, and the LP reboiler duty of <strong>24.53 MW is within 0.2%</strong> of the published 24.57 MW.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -375,52 +356,16 @@
                 </svg>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 03</span><span>Simplified diagram of <code>flowsheets/psd_1.1bar_7.9bar.dwxmz</code>.</span></figcaption>
+            <figcaption><span class="label">Fig. 02</span><span>Simplified diagram of <code>flowsheets/psd_1.1bar_7.9bar.dwxmz</code>.</span></figcaption>
           </figure>
 
-          <div class="spec-table" data-reveal>
-            <div class="table-wrap">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th scope="col">Result</th>
-                    <th scope="col" class="num">Value</th>
-                    <th scope="col">Comparison</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Water product</td>
-                    <td class="num">99.915 mol%</td>
-                    <td>Above the 99.9 mol% target</td>
-                  </tr>
-                  <tr>
-                    <td>THF product</td>
-                    <td class="num">99.9986 mol%</td>
-                    <td>Above the 99.9 mol% target</td>
-                  </tr>
-                  <tr class="is-key">
-                    <td>LP reboiler duty</td>
-                    <td class="num">24.53 MW</td>
-                    <td>24.57 MW published, 0.2% apart</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- 05 -->
-        <section class="cs-section" id="limitations" aria-labelledby="limitations-title">
-          <p class="cs-section__label label" data-reveal><span class="num">05</span><span>Limitations</span></p>
-          <h2 id="limitations-title" data-reveal>What this study does not show</h2>
+          <h3 data-reveal>Limitations</h3>
           <ul class="bullets prose" data-reveal>
             <li>The reference is an Aspen Plus result, so the model check compares model with model.</li>
-            <li>The reflux grid is coarse, with nothing between 0.75 and 1, so a finer grid could move the 2 bar result.</li>
-            <li>Only reboiler duty is compared: no column sizing or cost.</li>
+            <li>The reflux grid is coarse, and only reboiler duty is compared: no sizing or cost.</li>
           </ul>
 
-          <ol class="sources" data-reveal style="margin-top:48px">
+          <ol class="sources" data-reveal style="margin-top:28px">
             <li><span>AIDIC, <em>Chemical Engineering Transactions</em>, Vol. 61. <a class="text-link" href="https://www.aidic.it/cet/17/61/235.pdf" target="_blank" rel="noopener">aidic.it/cet/17/61/235.pdf</a></span></li>
             <li><span>Luyben, W. L. <em>Ind. Eng. Chem. Res.</em> 2008, 47, 2681. <a class="text-link" href="http://www.chemsep.com/downloads" target="_blank" rel="noopener">chemsep.com/downloads</a></span></li>
             <li><span>Matou&scaron;, J. et al. <em>Collect. Czech. Chem. Commun.</em> 1972, 37, 2653. <a class="text-link" href="https://doi.org/10.1135/cccc19722653" target="_blank" rel="noopener">doi.org/10.1135/cccc19722653</a></span></li>

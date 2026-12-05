@@ -1201,6 +1201,11 @@ a.panel:hover,
   display: none;
 }
 
+.flowsheet--wide {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
 .txy__value {
   transition: opacity 0.25s var(--ease);
 }
@@ -2141,8 +2146,8 @@ a.panel:hover,
 }
 
 .cs-section + .cs-section {
-  margin-top: clamp(64px, 7vw, 96px);
-  padding-top: clamp(32px, 4vw, 48px);
+  margin-top: clamp(56px, 5vw, 72px);
+  padding-top: clamp(28px, 3vw, 40px);
   border-top: 1px solid var(--line);
 }
 
@@ -2239,7 +2244,7 @@ a.panel:hover,
 .plate {
   background: #e6ece9;
   padding: clamp(12px, 2vw, 24px);
-  max-width: 720px;
+  max-width: 600px;
   transition: background-color 0.4s var(--ease);
 }
 
@@ -2446,7 +2451,7 @@ a.panel:hover,
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   gap: 24px clamp(24px, 4vw, 64px);
-  padding-block: clamp(56px, 8vw, 112px);
+  padding-block: clamp(48px, 6vw, 80px);
 }
 
 .next-project__title {
