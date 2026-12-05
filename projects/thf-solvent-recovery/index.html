@@ -31,7 +31,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"></div>
 
   <header class="nav" role="banner">
     <div class="container nav__inner">
@@ -62,11 +61,11 @@
 
   <div class="menu" id="menu" aria-hidden="true">
     <ul class="menu__links">
-      <li><a href="../../#work"><span class="label">01</span>Work</a></li>
-      <li><a href="../../#research"><span class="label">02</span>Research</a></li>
-      <li><a href="../../#skills"><span class="label">03</span>Skills</a></li>
-      <li><a href="../../#education"><span class="label">04</span>Education</a></li>
-      <li><a href="../../#contact"><span class="label">05</span>Contact</a></li>
+      <li><a href="../../#work">Work</a></li>
+      <li><a href="../../#research">Research</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#education">Education</a></li>
+      <li><a href="../../#contact">Contact</a></li>
     </ul>
     <div class="menu__foot">
       <a class="link" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -78,39 +77,21 @@
   <main id="main">
     <header class="cs-hero">
       <div class="container">
-        <nav class="breadcrumb label" aria-label="Breadcrumb" data-reveal>
-          <a href="../../#work">Work</a>
-          <span class="sep" aria-hidden="true"></span>
-          <span>Project 01</span>
-          <span class="sep" aria-hidden="true"></span>
-          <span>Process simulation</span>
-        </nav>
+        <a class="back-link" href="../../#work" data-reveal>
+          <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2M5.5 2.5 2 6l3.5 3.5"/></svg>
+          All projects
+        </a>
         <h1 class="cs-title" data-reveal style="--d:60">Pharmaceutical Solvent Recovery</h1>
         <p class="cs-sub" data-reveal style="--d:120">Pressure-swing distillation of THF and water, modeled in DWSIM and driven from Python.</p>
 
-        <dl class="cs-meta" data-reveal style="--d:180">
-          <div>
-            <dt class="label">Type</dt>
-            <dd>Independent project</dd>
-          </div>
-          <div>
-            <dt class="label">Completed</dt>
-            <dd>November 2026</dd>
-          </div>
-          <div>
-            <dt class="label">Tools</dt>
-            <dd>DWSIM 10.2, Python, SQLite</dd>
-          </div>
-          <div>
-            <dt class="label">Links</dt>
-            <dd>
-              <a class="link" href="https://github.com/Yousef-sham5/thf-solvent-recovery" target="_blank" rel="noopener">
-                Repository
-                <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
-              </a>
-            </dd>
-          </div>
-        </dl>
+        <div class="cs-facts" data-reveal style="--d:180">
+          <span>Independent project, November 2026</span>
+          <span>DWSIM, Python, SQLite</span>
+          <a class="link" href="https://github.com/Yousef-sham5/thf-solvent-recovery" target="_blank" rel="noopener">
+            Repository
+            <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+          </a>
+        </div>
       </div>
     </header>
 
@@ -135,17 +116,16 @@
       <aside class="toc" aria-label="On this page">
         <span class="label">On this page</span>
         <ol>
-          <li><a href="#overview"><span class="mono">01</span>Overview</a></li>
-          <li><a href="#model"><span class="mono">02</span>Model selection</a></li>
-          <li><a href="#sweep"><span class="mono">03</span>Column sweep</a></li>
-          <li><a href="#design"><span class="mono">04</span>Pressure-swing design</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#model">Model selection</a></li>
+          <li><a href="#sweep">Column sweep</a></li>
+          <li><a href="#design">Pressure-swing design</a></li>
         </ol>
       </aside>
 
       <article class="cs-content">
         <!-- 01 -->
         <section class="cs-section" id="overview" aria-labelledby="overview-title">
-          <p class="cs-section__label label" data-reveal><span class="num">01</span><span>Overview</span></p>
           <h2 id="overview-title" data-reveal>A solvent that one column cannot purify</h2>
           <div class="prose" data-reveal>
             <p>THF is a common pharmaceutical solvent that comes back mixed with water. The pair forms a <strong>minimum-boiling azeotrope</strong> that moves with pressure, so two columns at different pressures can recover both. Basis: 2,000 kmol/h at 6 mol% THF, from Luyben&rsquo;s 2008 design.</p>
@@ -154,7 +134,6 @@
 
         <!-- 02 -->
         <section class="cs-section" id="model" aria-labelledby="model-title">
-          <p class="cs-section__label label" data-reveal><span class="num">02</span><span>Model selection</span></p>
           <h2 id="model-title" data-reveal>Checking the thermodynamics first</h2>
           <div class="prose" data-reveal>
             <p>A wrong property model still converges, and every result after it is quietly wrong. I tested DWSIM&rsquo;s models against a published azeotrope of 0.829 at 1.0 bar and 0.655 at 8.0 bar.</p>
@@ -212,7 +191,6 @@
 
         <!-- 03 -->
         <section class="cs-section" id="sweep" aria-labelledby="sweep-title">
-          <p class="cs-section__label label" data-reveal><span class="num">03</span><span>Column sweep</span></p>
           <h2 id="sweep-title" data-reveal>162 simulations, driven from Python</h2>
           <div class="prose" data-reveal>
             <p>A Python script ran 9 pressures, 9 reflux ratios and 2 stage counts through DWSIM&rsquo;s API into SQLite, with a THF balance check on every run. It reproduces 8 manual runs to every displayed digit.</p>
@@ -226,7 +204,7 @@
                 <div data-chart="thf-duty"></div>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 01</span><span>Data: <code>runs</code> table in <code>data/thf.db</code>.</span></figcaption>
+            <figcaption>Data: <code>runs</code> table in <code>data/thf.db</code>.</figcaption>
           </figure>
 
           <ul class="bullets prose" data-reveal>
@@ -234,15 +212,11 @@
             <li><strong>Pressure cuts both ways.</strong> Higher pressure reaches the plateau at lower reflux but needs more distillate. The two balance at 2 bar.</li>
           </ul>
 
-          <div class="callout" data-reveal>
-            <span class="label">Result</span>
-            <p><strong>2,831 kW at 2 bar, 25 stages, reflux ratio 0.75</strong>: 6.1% below the best at 1.013 bar and 10.3% below the best at 8 bar.</p>
-          </div>
+          <p class="result" data-reveal><strong>2,831 kW at 2 bar, 25 stages, reflux ratio 0.75</strong>: 6.1% below the best at 1.013 bar and 10.3% below the best at 8 bar.</p>
         </section>
 
         <!-- 04 -->
         <section class="cs-section" id="design" aria-labelledby="design-title">
-          <p class="cs-section__label label" data-reveal><span class="num">04</span><span>Pressure-swing design</span></p>
           <h2 id="design-title" data-reveal>Two columns, two pure products</h2>
           <div class="prose" data-reveal>
             <p>Water leaves the bottom of a 1.1 bar column, and its distillate is pumped to 7.9 bar, where nearly pure THF leaves the bottom. Both products exceed 99.9 mol%, and the LP reboiler duty of <strong>24.53 MW is within 0.2%</strong> of the published 24.57 MW.</p>
@@ -250,10 +224,6 @@
 
           <figure class="figure" data-reveal>
             <div class="panel">
-              <div class="panel__head">
-                <span class="label">Pressure-swing flowsheet</span>
-                <span class="label">DWSIM</span>
-              </div>
               <div class="panel__body flowsheet-wrap">
                 <svg class="flowsheet flowsheet--compact" viewBox="0 0 380 460" role="img" aria-labelledby="fsc-title">
                     <title id="fsc-title">Two-column pressure-swing distillation. Feed enters the low-pressure column at 1.1 bar, which produces water at 99.915 mol% as bottoms. Its distillate is pumped to the high-pressure column at 7.9 bar, which produces THF at 99.9986 mol% as bottoms. The high-pressure distillate recycles to the first column, fixed in an open loop.</title>
@@ -356,7 +326,7 @@
                 </svg>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 02</span><span>Simplified diagram of <code>flowsheets/psd_1.1bar_7.9bar.dwxmz</code>.</span></figcaption>
+            <figcaption>Simplified diagram of <code>flowsheets/psd_1.1bar_7.9bar.dwxmz</code>.</figcaption>
           </figure>
 
           <h3 data-reveal>Limitations</h3>
@@ -377,7 +347,7 @@
 
     <nav class="next-project" aria-label="Next project">
       <a class="container" href="../houston-air-quality/">
-        <span class="label">Next project &nbsp;02</span>
+        <span class="label">Next project</span>
         <span class="next-project__title">
           <span>Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</span>
           <svg class="icon" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12h46M37 3l9 9-9 9"/></svg>
@@ -388,9 +358,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="label">&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
-      <span class="label">Kuwait</span>
-      <a class="label" href="#main">Back to top</a>
+      <span>&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
+      <a href="#main">Back to top</a>
     </div>
   </footer>
 

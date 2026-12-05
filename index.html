@@ -89,11 +89,11 @@
 
   <div class="menu" id="menu" aria-hidden="true">
     <ul class="menu__links">
-      <li><a href="#work"><span class="label">01</span>Work</a></li>
-      <li><a href="#research"><span class="label">02</span>Research</a></li>
-      <li><a href="#skills"><span class="label">03</span>Skills</a></li>
-      <li><a href="#education"><span class="label">04</span>Education</a></li>
-      <li><a href="#contact"><span class="label">05</span>Contact</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="menu__foot">
       <a class="link" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -108,15 +108,15 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="hero__eyebrow label label--accent" data-load style="--d:0">Chemical Engineering Portfolio</p>
-          <h1 class="hero__title" id="hero-title" data-load style="--d:90">
+          <h1 class="hero__title" id="hero-title" data-load style="--d:0">
             <span>Yousef</span>
             <span>Shamsaldeen</span>
           </h1>
-          <p class="hero__lead" data-load style="--d:180">
+          <p class="hero__lead" data-load style="--d:90">
             Chemical engineering student at the American University of the Middle East. I build process models in <strong>DWSIM, Python and R</strong> and check them against published data.
           </p>
-          <div class="hero__actions" data-load style="--d:270">
+          <p class="hero__facts" data-load style="--d:160">GPA 3.96 &middot; Dean&rsquo;s Honor List &middot; Open to summer 2027 internships</p>
+          <div class="hero__actions" data-load style="--d:230">
             <a class="btn btn--solid" href="#work">
               View selected work
               <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg>
@@ -130,10 +130,6 @@
 
         <figure class="hero__figure" data-txy data-load style="--d:320">
           <div class="frame">
-            <span class="frame__tick frame__tick--tl"></span>
-            <span class="frame__tick frame__tick--tr"></span>
-            <span class="frame__tick frame__tick--bl"></span>
-            <span class="frame__tick frame__tick--br"></span>
             <div class="txy" role="img" aria-label="Animated phase diagram of THF and water. As pressure rises from 1.013 to 8 bar, the azeotrope moves from 0.8336 to 0.6490 mole fraction THF."></div>
             <div class="txy__readout" aria-hidden="true">
               <div class="txy__cell">
@@ -150,28 +146,17 @@
               </div>
             </div>
           </div>
-          <figcaption class="hero__caption label">
-            <span>Fig. 01 &nbsp; THF-water Txy, Wilson model, DWSIM</span>
-            <span>From project 01</span>
-          </figcaption>
+          <figcaption class="hero__caption">THF-water phase envelope from 1.013 to 8 bar, Wilson model in DWSIM</figcaption>
         </figure>
       </div>
 
-      <div class="hero__meta" data-load style="--d:420">
-        <ul class="container hero__meta-list">
-          <li><span class="label">Location</span><span class="value">Kuwait</span></li>
-          <li><span class="label">Degree</span><span class="value">B.S. Chemical Engineering, 2028</span></li>
-          <li><span class="label">GPA</span><span class="value">3.96 / 4.0</span></li>
-          <li><span class="label">Status</span><span class="value">Open to summer 2027 internships</span></li>
-        </ul>
-      </div>
     </section>
 
     <!-- Work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-head__index label"><span class="num">01</span><span>Work</span></p>
+          <p class="section-head__index label">Work</p>
           <div>
             <h2 class="section-head__title" id="work-title">Selected projects</h2>
           </div>
@@ -181,7 +166,7 @@
           <!-- Project 01 -->
           <article class="project" aria-labelledby="p1-title">
             <div class="project__body">
-              <p class="project__index label" data-reveal><span class="num">01</span><span>Process simulation</span><span class="rule"></span><span>Nov 2026</span></p>
+              <p class="project__index label" data-reveal>Process simulation &middot; Nov 2026</p>
               <h3 class="project__title" id="p1-title" data-reveal style="--d:60"><a href="projects/thf-solvent-recovery/">Pharmaceutical Solvent Recovery</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">THF-water pressure-swing distillation</p>
               <p class="project__summary" data-reveal style="--d:140">THF and water form an azeotrope, so one column cannot separate them. I mapped how pressure moves the azeotrope, ran 162 DWSIM simulations from Python, and designed the two-column process that recovers both above 99.9 mol%.</p>
@@ -215,10 +200,6 @@
 
             <figure class="project__visual" data-reveal style="--d:120">
               <div class="panel">
-                <div class="panel__head">
-                  <span class="label">Fig. 02 &nbsp; Pressure-swing flowsheet</span>
-                  <span class="label">DWSIM</span>
-                </div>
                 <div class="panel__body flowsheet-wrap">
                   <svg class="flowsheet flowsheet--compact" viewBox="0 0 380 460" role="img" aria-labelledby="fs1c-title">
                     <title id="fs1c-title">Two-column pressure-swing distillation. Feed enters the low-pressure column at 1.1 bar, which produces water at 99.915 mol% as bottoms. Its distillate is pumped to the high-pressure column at 7.9 bar, which produces THF at 99.9986 mol% as bottoms. The high-pressure distillate recycles to the first column, fixed in an open loop.</title>
@@ -334,21 +315,15 @@
                     </g>
                   </svg>
                 </div>
-                <div class="panel__foot">
-                  <span class="label">LP reboiler 24.53 MW &nbsp;/&nbsp; published 24.57 MW</span>
-                  <a class="link" href="projects/thf-solvent-recovery/#design" aria-label="See the pressure-swing design in the case study">
-                    Details
-                    <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
-                  </a>
-                </div>
               </div>
+              <figcaption class="caption">Two-column pressure-swing flowsheet: water and THF both above 99.9 mol%</figcaption>
             </figure>
           </article>
 
           <!-- Project 02 -->
           <article class="project project--flip" aria-labelledby="p2-title">
             <div class="project__body">
-              <p class="project__index label" data-reveal><span class="num">02</span><span>Environmental data</span><span class="rule"></span><span>Nov 2026</span></p>
+              <p class="project__index label" data-reveal>Environmental data &middot; Nov 2026</p>
               <h3 class="project__title" id="p2-title" data-reveal style="--d:60"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">EPA Air Quality System data, 2021 to 2025</p>
               <p class="project__summary" data-reveal style="--d:140">An R pipeline over 8.9 million EPA records comparing air near the refinery-lined Houston Ship Channel with the rest of Houston and Dallas-Fort Worth, written up as a 29-page technical report.</p>
@@ -382,38 +357,22 @@
 
             <figure class="project__visual" data-reveal style="--d:120">
               <div class="panel">
-                <div class="panel__head">
-                  <span class="label">Fig. 03 &nbsp; Ship Channel minus rest of Houston</span>
-                  <span class="label">By hour</span>
-                </div>
                 <div class="panel__body">
                   <div data-chart="aqs-hourly" data-notable></div>
                 </div>
-                <div class="panel__foot">
-                  <span class="label">Hourly EPA AQS data, 2021 to 2025</span>
-                  <a class="link" href="projects/houston-air-quality/#findings" aria-label="See the findings in the case study">
-                    Details
-                    <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
-                  </a>
-                </div>
               </div>
+              <figcaption class="caption">Hourly gap, Ship Channel minus the rest of Houston, EPA data 2021 to 2025</figcaption>
             </figure>
           </article>
 
           <!-- Project 03 -->
           <article class="project-minor" aria-labelledby="p3-title">
-            <p class="project__index label" data-reveal><span class="num">03</span><span>Team build</span></p>
+            <p class="project__index label" data-reveal>Team project &middot; In progress</p>
             <div class="project-minor__grid">
-              <div data-reveal style="--d:60">
-                <p class="label status" style="margin-bottom:14px">In progress</p>
-                <h3 class="project-minor__title" id="p3-title">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
-              </div>
+              <h3 class="project-minor__title" id="p3-title" data-reveal style="--d:60">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
               <div data-reveal style="--d:120">
                 <p>Built the fuel cell drivetrain for a Green Energy Club car whose stopping distance is set by reactant concentration, and demonstrated it to 30+ visitors at NEXUS 2026.</p>
-                <ul class="tags" style="margin-top:20px" aria-label="Tools">
-                  <li class="tag">MATLAB</li>
-                  <li class="tag">3D printing</li>
-                </ul>
+                <p class="project-minor__tools">MATLAB, 3D printing</p>
               </div>
             </div>
           </article>
@@ -425,7 +384,7 @@
     <section class="section band-light" id="research" aria-labelledby="research-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-head__index label"><span class="num">02</span><span>Research</span></p>
+          <p class="section-head__index label">Research</p>
           <div>
             <h2 class="section-head__title" id="research-title">Undergraduate research</h2>
           </div>
@@ -475,7 +434,7 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-head__index label"><span class="num">03</span><span>Skills</span></p>
+          <p class="section-head__index label">Skills</p>
           <div>
             <h2 class="section-head__title" id="skills-title">Technical skills</h2>
           </div>
@@ -524,7 +483,7 @@
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-head__index label"><span class="num">04</span><span>Education</span></p>
+          <p class="section-head__index label">Education</p>
           <div>
             <h2 class="section-head__title" id="education-title">American University of the Middle East</h2>
             <p class="section-head__intro">B.S. Chemical Engineering, expected June 2028.</p>
@@ -534,12 +493,12 @@
         <div class="edu">
           <div class="edu__block" data-reveal>
             <span class="label">Relevant coursework</span>
-            <ul class="coursework">
-              <li class="tag">Design of Staged Separation Processes</li>
-              <li class="tag">Thermodynamics</li>
-              <li class="tag">Fluid Mechanics</li>
-              <li class="tag">Physical Chemistry</li>
-              <li class="tag">Statistical Modeling and Quality Enhancement</li>
+            <ul class="edu__facts">
+              <li>Design of Staged Separation Processes</li>
+              <li>Thermodynamics</li>
+              <li>Fluid Mechanics</li>
+              <li>Physical Chemistry</li>
+              <li>Statistical Modeling and Quality Enhancement</li>
             </ul>
           </div>
 
@@ -601,7 +560,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="section-head contact__head">
-          <p class="section-head__index label" data-reveal><span class="num">05</span><span>Contact</span></p>
+          <p class="section-head__index label" data-reveal>Contact</p>
           <div>
             <h2 class="contact__title" id="contact-title" data-reveal style="--d:60">Open to summer 2027 internships in chemical and process engineering.</h2>
             <div data-reveal style="--d:120">
@@ -632,9 +591,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="label">&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
-      <span class="label">Kuwait</span>
-      <a class="label" href="#top">Back to top</a>
+      <span>&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 
