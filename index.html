@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yousef Shamsaldeen | Chemical Engineering Portfolio</title>
+  <meta name="description" content="Chemical engineering portfolio of Yousef Shamsaldeen: pressure-swing distillation in DWSIM and Python, EPA air quality analysis in R, undergraduate research and certifications.">
+  <meta name="author" content="Yousef Shamsaldeen">
+  <meta name="theme-color" content="#0b1110">
+  <link rel="canonical" href="https://yousef-sham5.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yousef Shamsaldeen">
+  <meta property="og:title" content="Yousef Shamsaldeen | Chemical Engineering Portfolio">
+  <meta property="og:description" content="Process simulation, separations and environmental data analysis. Projects, research, skills and certifications.">
+  <meta property="og:url" content="https://yousef-sham5.github.io/">
+  <meta property="og:image" content="https://yousef-sham5.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yousef Shamsaldeen, Chemical Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yousef Shamsaldeen | Chemical Engineering Portfolio">
+  <meta name="twitter:description" content="Process simulation, separations and environmental data analysis.">
+  <meta name="twitter:image" content="https://yousef-sham5.github.io/assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yousef Shamsaldeen",
+    "url": "https://yousef-sham5.github.io/",
+    "jobTitle": "Chemical Engineering Student",
+    "email": "mailto:yousefshams.yh@gmail.com",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "American University of the Middle East"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KW"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/yshamsaldeen/",
+      "https://github.com/Yousef-sham5"
+    ],
+    "knowsAbout": ["Chemical engineering", "Distillation", "Process simulation", "DWSIM", "Aspen HYSYS", "Python", "R", "SQL", "Air quality data analysis", "Process safety"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav__inner">
+      <a class="wordmark" href="#top" aria-label="Yousef Shamsaldeen, home">
+        <svg class="wordmark__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="25" height="25" fill="none" stroke="rgba(209,232,226,0.32)"/>
+          <path d="M4 6.5C9 8 14 14 17.5 19C19 18 20.5 16 22 14.5" fill="none" stroke="#d1e8e2" stroke-width="1.1"/>
+          <path d="M4 6.5C4.8 15 9 18.8 17.5 19C19.6 19 21 17 22 14.5" fill="none" stroke="#6fd3c4" stroke-width="1.3"/>
+          <circle cx="17.5" cy="19" r="1.9" fill="#ffcb9a"/>
+        </svg>
+        <span>Yousef Shamsaldeen</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#work">Work</a></li>
+          <li><a class="nav__link" href="#research">Research</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#credentials">Credentials</a></li>
+          <li><a class="nav__link" href="#education">Education</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+          <li><a class="btn btn--small" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <ul class="menu__links">
+      <li><a href="#work"><span class="label">01</span>Work</a></li>
+      <li><a href="#research"><span class="label">02</span>Research</a></li>
+      <li><a href="#skills"><span class="label">03</span>Skills</a></li>
+      <li><a href="#credentials"><span class="label">04</span>Credentials</a></li>
+      <li><a href="#education"><span class="label">05</span>Education</a></li>
+      <li><a href="#contact"><span class="label">06</span>Contact</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="link" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="link link--muted" href="https://www.linkedin.com/in/yshamsaldeen/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link link--muted" href="https://github.com/Yousef-sham5" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow label label--accent" data-load style="--d:0">Chemical Engineering Portfolio</p>
+          <h1 class="hero__title" id="hero-title" data-load style="--d:90">
+            <span>Yousef</span>
+            <span>Shamsaldeen</span>
+          </h1>
+          <p class="hero__lead" data-load style="--d:180">
+            Chemical engineering student at the American University of the Middle East. I build process models in <strong>DWSIM, Python and R</strong>, check them against published data before relying on them, and report where they hold and where they break down.
+          </p>
+          <div class="hero__actions" data-load style="--d:270">
+            <a class="btn btn--solid" href="#work">
+              View selected work
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg>
+            </a>
+            <a class="btn" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">
+              Resume (PDF)
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero__figure" data-txy data-load style="--d:320">
+          <div class="frame">
+            <span class="frame__tick frame__tick--tl"></span>
+            <span class="frame__tick frame__tick--tr"></span>
+            <span class="frame__tick frame__tick--bl"></span>
+            <span class="frame__tick frame__tick--br"></span>
+            <div class="txy" role="img" aria-label="Animated phase diagram of THF and water. As pressure rises from 1.013 to 8 bar, the azeotrope moves from 0.8336 to 0.6490 mole fraction THF."></div>
+            <div class="txy__readout" aria-hidden="true">
+              <div class="txy__cell">
+                <span class="label">Pressure</span>
+                <span class="txy__value" data-txy-p>1.013 bar</span>
+              </div>
+              <div class="txy__cell">
+                <span class="label">Azeotrope x</span>
+                <span class="txy__value txy__value--peach" data-txy-x>0.8336</span>
+              </div>
+              <div class="txy__cell">
+                <span class="label">Azeotrope T</span>
+                <span class="txy__value" data-txy-t>64.07 &deg;C</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="hero__caption label">
+            <span>Fig. 01 &nbsp; THF-water Txy, Wilson model, DWSIM</span>
+            <span>From project 01</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__meta" data-load style="--d:420">
+        <ul class="container hero__meta-list">
+          <li><span class="label">Location</span><span class="value">Kuwait</span></li>
+          <li><span class="label">Degree</span><span class="value">B.S. Chemical Engineering, 2028</span></li>
+          <li><span class="label">GPA</span><span class="value">3.96 / 4.0</span></li>
+          <li><span class="label">Status</span><span class="value">Open to summer 2027 internships</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="section section--tight" aria-label="Profile">
+      <div class="container statement">
+        <p class="label" data-reveal>Profile</p>
+        <div>
+          <p class="statement__text" data-reveal style="--d:80">
+            Third-year chemical engineering student, on the Dean&rsquo;s Honor List every semester. I pair <em>process simulation</em> with <em>careful data analysis</em>, and every project starts by reproducing a published or official result.
+          </p>
+          <ul class="focus-list" aria-label="Areas of interest" data-reveal style="--d:160">
+            <li class="tag">Separations and distillation</li>
+            <li class="tag">Process simulation</li>
+            <li class="tag">Thermodynamic modeling</li>
+            <li class="tag">Pharmaceutical manufacturing</li>
+            <li class="tag">Environmental data</li>
+            <li class="tag">Process safety</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index label"><span class="num">01</span><span>Work</span></p>
+          <div>
+            <h2 class="section-head__title" id="work-title">Engineering projects, documented end to end.</h2>
+            <p class="section-head__intro">Each project validates its method against a published or regulatory benchmark first. Code, data and full write-ups are public on GitHub.</p>
+          </div>
+        </header>
+
+        <div class="work-list">
+          <!-- Project 01 -->
+          <article class="project" aria-labelledby="p1-title">
+            <div class="project__body">
+              <p class="project__index label" data-reveal><span class="num">01</span><span>Process simulation</span><span class="rule"></span><span>Nov 2026</span></p>
+              <h3 class="project__title" id="p1-title" data-reveal style="--d:60"><a href="projects/thf-solvent-recovery/">Pharmaceutical Solvent Recovery</a></h3>
+              <p class="project__subtitle" data-reveal style="--d:100">THF-water pressure-swing distillation</p>
+              <p class="project__summary" data-reveal style="--d:140">THF is a common pharmaceutical solvent that forms a minimum-boiling azeotrope with water, so one column cannot purify it. I mapped how pressure moves the azeotrope, automated 162 column simulations from Python, and built the two-column pressure-swing process that brings both products above 99.9 mol%.</p>
+
+              <dl class="metrics" data-reveal style="--d:180">
+                <div class="metric">
+                  <dt class="visually-hidden">Column simulations</dt>
+                  <dd><span class="metric__value">162</span><span class="metric__label">Column runs automated from Python and logged to SQLite</span></dd>
+                </div>
+                <div class="metric">
+                  <dt class="visually-hidden">Model error</dt>
+                  <dd><span class="metric__value">&lt;1%</span><span class="metric__label">Wilson model error against published azeotropes</span></dd>
+                </div>
+                <div class="metric">
+                  <dt class="visually-hidden">Energy saving</dt>
+                  <dd><span class="metric__value">6.1%</span><span class="metric__label">Lower reboiler duty at 2 bar than at 1 atm</span></dd>
+                </div>
+                <div class="metric">
+                  <dt class="visually-hidden">Design check</dt>
+                  <dd><span class="metric__value">0.2%</span><span class="metric__label">LP column duty against a published ChemSep design</span></dd>
+                </div>
+              </dl>
+
+              <div class="project__tools" data-reveal style="--d:220">
+                <span class="label">Tools</span>
+                <p>DWSIM, Python, SQLite, SQL</p>
+              </div>
+
+              <div class="project__links" data-reveal style="--d:260">
+                <a class="btn" href="projects/thf-solvent-recovery/">
+                  Read case study
+                  <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg>
+                </a>
+                <a class="link link--muted" href="https://github.com/Yousef-sham5/thf-solvent-recovery" target="_blank" rel="noopener">
+                  Repository
+                  <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="project__visual" data-reveal style="--d:120">
+              <div class="panel">
+                <div class="panel__head">
+                  <span class="label">Fig. 02 &nbsp; Pressure-swing flowsheet</span>
+                  <span class="label">DWSIM</span>
+                </div>
+                <div class="panel__body flowsheet-wrap">
+                  <svg class="flowsheet flowsheet--compact" viewBox="0 0 380 460" role="img" aria-labelledby="fs1c-title">
+                    <title id="fs1c-title">Two-column pressure-swing distillation. Feed enters the low-pressure column at 1.1 bar, which produces water at 99.915 mol% as bottoms. Its distillate is pumped to the high-pressure column at 7.9 bar, which produces THF at 99.9986 mol% as bottoms. The high-pressure distillate recycles to the first column, fixed in an open loop.</title>
+                    <defs>
+                      <marker id="fs1c-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0 0.5 7.5 4 0 7.5" fill="none" stroke="rgba(209,232,226,0.6)" stroke-width="1.2"/>
+                      </marker>
+                    </defs>
+                    <path class="fs-recycle" d="M260 150V64H36V200H66" marker-end="url(#fs1c-arrow)"/>
+                    <text x="148" y="54" text-anchor="middle" class="fs-muted">RECYCLE, open loop</text>
+                    <path class="fs-line" d="M4 330H66" marker-end="url(#fs1c-arrow)"/>
+                    <path class="fs-flow fs-flow--mix" d="M4 330H66"/>
+                    <text x="4" y="316" class="fs-title">FEED</text>
+                    <path class="fs-line" d="M90 150V112H190V251"/>
+                    <path class="fs-flow fs-flow--mix" d="M90 150V112H190V251"/>
+                    <text x="140" y="102" text-anchor="middle" class="fs-muted">D1</text>
+                    <circle class="fs-unit" cx="190" cy="260" r="9"/>
+                    <path class="fs-line" d="M185 257H195L190 265Z"/>
+                    <path class="fs-line" d="M199 260H236" marker-end="url(#fs1c-arrow)"/>
+                    <text x="190" y="288" text-anchor="middle" class="fs-muted">P-101</text>
+                    <rect class="fs-unit" x="70" y="150" width="40" height="220" rx="12"/>
+                    <g class="fs-tray"><line x1="75" x2="105" y1="170" y2="170"/><line x1="75" x2="105" y1="186" y2="186"/><line x1="75" x2="105" y1="202" y2="202"/><line x1="75" x2="105" y1="218" y2="218"/><line x1="75" x2="105" y1="234" y2="234"/><line x1="75" x2="105" y1="250" y2="250"/><line x1="75" x2="105" y1="266" y2="266"/><line x1="75" x2="105" y1="282" y2="282"/><line x1="75" x2="105" y1="298" y2="298"/><line x1="75" x2="105" y1="314" y2="314"/><line x1="75" x2="105" y1="330" y2="330"/><line x1="75" x2="105" y1="346" y2="346"/></g>
+                    <text x="120" y="190" class="fs-title">C-101</text>
+                    <text x="120" y="208" class="fs-strong">LP 1.1 bar</text>
+                    <text x="120" y="224">17 stages</text>
+                    <path class="fs-line" d="M90 370V404" marker-end="url(#fs1c-arrow)"/>
+                    <path class="fs-flow fs-flow--water" d="M90 370V404"/>
+                    <text x="90" y="428" text-anchor="middle" class="fs-title fs-water">WATER</text>
+                    <text x="90" y="446" text-anchor="middle" class="fs-strong">99.915 mol%</text>
+                    <rect class="fs-unit" x="240" y="150" width="40" height="220" rx="12"/>
+                    <g class="fs-tray"><line x1="245" x2="275" y1="170" y2="170"/><line x1="245" x2="275" y1="186" y2="186"/><line x1="245" x2="275" y1="202" y2="202"/><line x1="245" x2="275" y1="218" y2="218"/><line x1="245" x2="275" y1="234" y2="234"/><line x1="245" x2="275" y1="250" y2="250"/><line x1="245" x2="275" y1="266" y2="266"/><line x1="245" x2="275" y1="282" y2="282"/><line x1="245" x2="275" y1="298" y2="298"/><line x1="245" x2="275" y1="314" y2="314"/><line x1="245" x2="275" y1="330" y2="330"/><line x1="245" x2="275" y1="346" y2="346"/></g>
+                    <text x="290" y="190" class="fs-title">C-102</text>
+                    <text x="290" y="208" class="fs-strong">HP 7.9 bar</text>
+                    <text x="290" y="224">17 stages</text>
+                    <path class="fs-line" d="M260 370V404" marker-end="url(#fs1c-arrow)"/>
+                    <path class="fs-flow fs-flow--thf" d="M260 370V404"/>
+                    <text x="260" y="428" text-anchor="middle" class="fs-title fs-thf">THF</text>
+                    <text x="260" y="446" text-anchor="middle" class="fs-strong">99.9986 mol%</text>
+                  </svg>
+                  <svg class="flowsheet flowsheet--wide" viewBox="0 0 720 420" role="img" aria-labelledby="fs1-title">
+                    <title id="fs1-title">Two-column pressure-swing distillation. Feed enters the low-pressure column at 1.1 bar, which produces water at 99.915 mol% as bottoms. Its distillate is pumped to the high-pressure column at 7.9 bar, which produces THF at 99.9986 mol% as bottoms. The high-pressure distillate recycles to the first column, fixed in an open loop.</title>
+                    <defs>
+                      <marker id="fs1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0 0.5 7.5 4 0 7.5" fill="none" stroke="rgba(209,232,226,0.6)" stroke-width="1.2"/>
+                      </marker>
+                    </defs>
+                    <g transform="translate(0 22)">
+                      <!-- recycle -->
+                      <path class="fs-recycle" d="M562 48H604V12H150V150H176" marker-end="url(#fs1-arrow)"/>
+                      <text x="377" y="2" text-anchor="middle" class="fs-muted">RECYCLE &nbsp;HP distillate, fixed (open loop)</text>
+
+                      <!-- feed -->
+                      <path class="fs-line" d="M24 215H176" marker-end="url(#fs1-arrow)"/>
+                      <path class="fs-flow fs-flow--mix" d="M24 215H176"/>
+                      <text x="24" y="203" class="fs-title">FEED</text>
+                      <text x="24" y="233">THF + water</text>
+
+                      <!-- C-101 -->
+                      <path class="fs-line" d="M210 80V48H252"/>
+                      <path class="fs-line" d="M262 58V100H244" marker-end="url(#fs1-arrow)"/>
+                      <path class="fs-line" d="M210 320V352H252"/>
+                      <path class="fs-line" d="M262 342V300H244" marker-end="url(#fs1-arrow)"/>
+                      <rect class="fs-unit" x="180" y="80" width="60" height="240" rx="16"/>
+                      <g class="fs-tray">
+                        <line x1="186" x2="234" y1="104" y2="104"/><line x1="186" x2="234" y1="122" y2="122"/><line x1="186" x2="234" y1="140" y2="140"/><line x1="186" x2="234" y1="158" y2="158"/><line x1="186" x2="234" y1="176" y2="176"/><line x1="186" x2="234" y1="194" y2="194"/><line x1="186" x2="234" y1="212" y2="212"/><line x1="186" x2="234" y1="230" y2="230"/><line x1="186" x2="234" y1="248" y2="248"/><line x1="186" x2="234" y1="266" y2="266"/><line x1="186" x2="234" y1="284" y2="284"/><line x1="186" x2="234" y1="302" y2="302"/>
+                      </g>
+                      <circle class="fs-unit" cx="262" cy="48" r="10"/>
+                      <path class="fs-line" d="M256 52 259 44 262 52 265 44 268 52"/>
+                      <circle class="fs-unit" cx="262" cy="352" r="10"/>
+                      <path class="fs-line" d="M256 356 259 348 262 356 265 348 268 356"/>
+                      <text x="256" y="194" class="fs-title">C-101</text>
+                      <text x="256" y="212" class="fs-strong">LP &nbsp;1.1 bar</text>
+                      <text x="256" y="228">17 stages</text>
+
+                      <!-- distillate to pump and HP column -->
+                      <path class="fs-line" d="M272 48H420V171"/>
+                      <path class="fs-line" d="M420 189V180" />
+                      <path class="fs-line" d="M429 180H466" marker-end="url(#fs1-arrow)"/>
+                      <path class="fs-flow fs-flow--mix" d="M272 48H420V171"/>
+                      <circle class="fs-unit" cx="420" cy="180" r="9"/>
+                      <path class="fs-line" d="M415 177H425L420 185Z"/>
+                      <text x="408" y="184" text-anchor="end" class="fs-muted">P-101</text>
+                      <text x="300" y="38" class="fs-muted">D1, near LP azeotrope</text>
+
+                      <!-- water product -->
+                      <path class="fs-line" d="M272 352H352" marker-end="url(#fs1-arrow)"/>
+                      <path class="fs-flow fs-flow--water" d="M272 352H352"/>
+                      <text x="362" y="348" class="fs-title fs-water">WATER</text>
+                      <text x="362" y="366" class="fs-strong">99.915 mol%</text>
+
+                      <!-- C-102 -->
+                      <path class="fs-line" d="M500 80V48H542"/>
+                      <path class="fs-line" d="M552 58V100H534" marker-end="url(#fs1-arrow)"/>
+                      <path class="fs-line" d="M500 320V352H542"/>
+                      <path class="fs-line" d="M552 342V300H534" marker-end="url(#fs1-arrow)"/>
+                      <rect class="fs-unit" x="470" y="80" width="60" height="240" rx="16"/>
+                      <g class="fs-tray">
+                        <line x1="476" x2="524" y1="104" y2="104"/><line x1="476" x2="524" y1="122" y2="122"/><line x1="476" x2="524" y1="140" y2="140"/><line x1="476" x2="524" y1="158" y2="158"/><line x1="476" x2="524" y1="176" y2="176"/><line x1="476" x2="524" y1="194" y2="194"/><line x1="476" x2="524" y1="212" y2="212"/><line x1="476" x2="524" y1="230" y2="230"/><line x1="476" x2="524" y1="248" y2="248"/><line x1="476" x2="524" y1="266" y2="266"/><line x1="476" x2="524" y1="284" y2="284"/><line x1="476" x2="524" y1="302" y2="302"/>
+                      </g>
+                      <circle class="fs-unit" cx="552" cy="48" r="10"/>
+                      <path class="fs-line" d="M546 52 549 44 552 52 555 44 558 52"/>
+                      <circle class="fs-unit" cx="552" cy="352" r="10"/>
+                      <path class="fs-line" d="M546 356 549 348 552 356 555 348 558 356"/>
+                      <text x="546" y="194" class="fs-title">C-102</text>
+                      <text x="546" y="212" class="fs-strong">HP &nbsp;7.9 bar</text>
+                      <text x="546" y="228">17 stages</text>
+
+                      <!-- THF product -->
+                      <path class="fs-line" d="M562 352H628" marker-end="url(#fs1-arrow)"/>
+                      <path class="fs-flow fs-flow--thf" d="M562 352H628"/>
+                      <text x="638" y="348" class="fs-title fs-thf">THF</text>
+                      <text x="638" y="366" class="fs-strong">99.9986 mol%</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="panel__foot">
+                  <span class="label">LP reboiler 24.53 MW &nbsp;/&nbsp; published 24.57 MW</span>
+                  <a class="link" href="projects/thf-solvent-recovery/#design" aria-label="See the pressure-swing design in the case study">
+                    Details
+                    <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+                  </a>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project project--flip" aria-labelledby="p2-title">
+            <div class="project__body">
+              <p class="project__index label" data-reveal><span class="num">02</span><span>Environmental data</span><span class="rule"></span><span>Nov 2026</span></p>
+              <h3 class="project__title" id="p2-title" data-reveal style="--d:60"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
+              <p class="project__subtitle" data-reveal style="--d:100">EPA Air Quality System data, 2021 to 2025</p>
+              <p class="project__summary" data-reveal style="--d:140">An R pipeline that cleans 8.9 million EPA monitoring records and compares air near the Houston Ship Channel, lined with refineries and chemical plants, with the rest of Houston and with Dallas-Fort Worth. Published as a 29-page technical report with 43 figures.</p>
+
+              <dl class="metrics" data-reveal style="--d:180">
+                <div class="metric">
+                  <dt class="visually-hidden">Records</dt>
+                  <dd><span class="metric__value">8.9M</span><span class="metric__label">EPA AQS records cleaned and validated</span></dd>
+                </div>
+                <div class="metric">
+                  <dt class="visually-hidden">Regulatory check</dt>
+                  <dd><span class="metric__value">61 / 66</span><span class="metric__label">Ozone design values matching EPA exactly (40 CFR 50, App. U)</span></dd>
+                </div>
+                <div class="metric">
+                  <dt class="visually-hidden">NO2 difference</dt>
+                  <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">NO<sub>2</sub> near the channel on the same day, in all 5 years</span></dd>
+                </div>
+                <div class="metric">
+                  <dt class="visually-hidden">Ox balance</dt>
+                  <dd><span class="metric__value">52%</span><span class="metric__label">Of the ozone gap closed by an O<sub>x</sub> balance, consistent with NO titration</span></dd>
+                </div>
+              </dl>
+
+              <div class="project__tools" data-reveal style="--d:220">
+                <span class="label">Tools</span>
+                <p>R (tidyverse, ggplot2, fitdistrplus), R Markdown</p>
+              </div>
+
+              <div class="project__links" data-reveal style="--d:260">
+                <a class="btn" href="projects/houston-air-quality/">
+                  Read case study
+                  <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg>
+                </a>
+                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality/blob/main/houston_dfw_air_quality.pdf" target="_blank" rel="noopener">
+                  Report (PDF)
+                  <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+                </a>
+                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality" target="_blank" rel="noopener">
+                  Repository
+                  <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="project__visual" data-reveal style="--d:120">
+              <div class="panel">
+                <div class="panel__head">
+                  <span class="label">Fig. 03 &nbsp; Ship Channel minus rest of Houston</span>
+                  <span class="label">By hour</span>
+                </div>
+                <div class="panel__body">
+                  <div data-chart="aqs-hourly" data-notable></div>
+                </div>
+                <div class="panel__foot">
+                  <span class="label">Hourly EPA AQS data, 2021 to 2025</span>
+                  <a class="link" href="projects/houston-air-quality/#findings" aria-label="See the findings in the case study">
+                    Details
+                    <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+                  </a>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-minor" aria-labelledby="p3-title">
+            <p class="project__index label" data-reveal><span class="num">03</span><span>Team build</span></p>
+            <div class="project-minor__grid">
+              <div data-reveal style="--d:60">
+                <p class="label status" style="margin-bottom:14px">In progress</p>
+                <h3 class="project-minor__title" id="p3-title">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
+                <p>A Green Energy Club team build in which reaction kinetics control when the car stops, so reactant concentration sets the distance it travels.</p>
+              </div>
+              <div data-reveal style="--d:120">
+                <ul class="bullets" style="font-size:var(--fs-small);color:var(--ink-2)">
+                  <li>Built the fuel cell drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of custom fuel cell mounts.</li>
+                  <li>Demonstrated the car to 30+ visitors at NEXUS 2026 in Kuwait, explaining how reactant concentration sets stopping distance.</li>
+                </ul>
+                <ul class="tags" style="margin-top:20px" aria-label="Tools">
+                  <li class="tag">MATLAB</li>
+                  <li class="tag">3D printing</li>
+                  <li class="tag">Fuel cells</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="section band-light" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index label"><span class="num">02</span><span>Research</span></p>
+          <div>
+            <h2 class="section-head__title" id="research-title">Undergraduate research</h2>
+          </div>
+        </header>
+
+        <div class="research">
+          <dl class="research__meta" data-reveal>
+            <div>
+              <dt class="label">Role</dt>
+              <dd>Undergraduate Researcher</dd>
+            </div>
+            <div>
+              <dt class="label">Supervisor</dt>
+              <dd>Dr. Emil Obeid, AUM</dd>
+            </div>
+            <div>
+              <dt class="label">Period</dt>
+              <dd>Oct 2026 to present</dd>
+            </div>
+          </dl>
+
+          <div>
+            <h3 class="research__title" data-reveal style="--d:60">Independent validation of a machine-learning model for photocatalytic dye removal</h3>
+            <p class="research__lead" data-reveal style="--d:120">The published study combines lab experiments, DFT calculations and regression on green Ag/TiO<sub>2</sub> photocatalysts that degrade Acid Orange 10 azo dye under white LED light. I tested its 21-term polynomial Ridge regression model, which predicts dye removal from five process inputs (Halfadji and Obeid, <cite>Environmental Science and Pollution Research</cite>, 2026).</p>
+
+            <div class="research__stats" data-reveal style="--d:160">
+              <div>
+                <span class="metric__value">135</span>
+                <span class="metric__label">Experimental trials cross-referenced</span>
+              </div>
+              <div>
+                <span class="metric__value">0.866</span>
+                <span class="metric__label">R<sup>2</sup>, within the paper&rsquo;s train and test range</span>
+              </div>
+              <div>
+                <span class="metric__value">0.118</span>
+                <span class="metric__label">RMSE across all trials</span>
+              </div>
+              <div>
+                <span class="metric__value">2</span>
+                <span class="metric__label">Independent implementations, Python and Excel</span>
+              </div>
+            </div>
+
+            <ul class="bullets" data-reveal style="--d:200">
+              <li>Implemented the model twice, independently, in <strong>Python (pandas)</strong> and <strong>Excel</strong>, and cross-referenced both against all 135 experimental trials.</li>
+              <li>Used parity and residual plots to locate where the model fails: it <strong>underestimates near-complete removal</strong> (84% predicted against 97% measured, on average).</li>
+              <li>It also <strong>overestimates removal at pH 5.5</strong>, predicting up to 45% where the experiments measured 1%.</li>
+            </ul>
+
+            <a class="link" href="https://doi.org/10.1007/s11356-026-38209-6" target="_blank" rel="noopener" data-reveal style="--d:240">
+              Read the published study
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index label"><span class="num">03</span><span>Skills</span></p>
+          <div>
+            <h2 class="section-head__title" id="skills-title">Technical skills</h2>
+            <p class="section-head__intro">Software, programming and laboratory methods used across my projects, research and coursework.</p>
+          </div>
+        </header>
+
+        <div class="skills">
+          <div class="skill-group" data-reveal>
+            <div class="skill-group__head"><h3>Process simulation</h3><span class="label num">A</span></div>
+            <ul class="skill-list">
+              <li><span>DWSIM</span><span>Columns, Txy, Python API</span></li>
+              <li><span>Aspen HYSYS</span><span></span></li>
+              <li><span>Property-model selection</span><span>Wilson, NRTL, UNIQUAC</span></li>
+              <li><span>Pressure-swing distillation</span><span>Two-column design</span></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal style="--d:60">
+            <div class="skill-group__head"><h3>Programming</h3><span class="label num">B</span></div>
+            <ul class="skill-list">
+              <li><span>Python</span><span>pandas, NumPy, matplotlib</span></li>
+              <li><span>R</span><span>tidyverse, ggplot2</span></li>
+              <li><span>SQL</span><span>SQLite</span></li>
+              <li><span>MATLAB</span><span></span></li>
+              <li><span>C</span><span></span></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal style="--d:120">
+            <div class="skill-group__head"><h3>Data and statistics</h3><span class="label num">C</span></div>
+            <ul class="skill-list">
+              <li><span>Cleaning and validating large datasets</span><span>8.9M rows</span></li>
+              <li><span>Regression and model validation</span><span>Parity, residuals</span></li>
+              <li><span>Distribution fitting</span><span>AIC ranking</span></li>
+              <li><span>Block-bootstrap intervals</span><span>95% ranges</span></li>
+              <li><span>Design of experiments</span><span>2<sup>2</sup> factorial</span></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <div class="skill-group__head"><h3>Laboratory</h3><span class="label num">D</span></div>
+            <ul class="skill-list">
+              <li><span>Fractional distillation</span><span></span></li>
+              <li><span>IR and NMR spectral interpretation</span><span></span></li>
+              <li><span>TLC and column chromatography</span><span></span></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal style="--d:60">
+            <div class="skill-group__head"><h3>Process safety</h3><span class="label num">E</span></div>
+            <ul class="skill-list">
+              <li><span>CCPS Process Safety Fundamentals</span><span>AIChE</span></li>
+              <li><span>SAChE courses completed</span><span>24 of 24</span></li>
+              <li><span>Toxicology and reactivity</span><span></span></li>
+              <li><span>Fire and explosion hazards</span><span></span></li>
+              <li><span>Source models</span><span></span></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal style="--d:120">
+            <div class="skill-group__head"><h3>Tools and reporting</h3><span class="label num">F</span></div>
+            <ul class="skill-list">
+              <li><span>Git and GitHub</span><span></span></li>
+              <li><span>Excel</span><span></span></li>
+              <li><span>LaTeX and R Markdown</span><span>Technical reports</span></li>
+              <li><span>Adobe After Effects</span><span>Motion design</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section class="section section--raised" id="credentials" aria-labelledby="credentials-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index label"><span class="num">04</span><span>Credentials</span></p>
+          <div>
+            <h2 class="section-head__title" id="credentials-title">Certifications</h2>
+          </div>
+        </header>
+
+        <ul class="creds">
+          <li class="cred" data-reveal>
+            <span class="cred__date label">Nov 2026</span>
+            <span class="cred__name">CCPS Process Safety Fundamentals Certificate (CCPSf)<span class="cred__note">Center for Chemical Process Safety</span></span>
+            <span class="cred__issuer">AIChE</span>
+            <span class="cred__action"></span>
+          </li>
+          <li class="cred" data-reveal style="--d:60">
+            <span class="cred__date label">Oct 2026</span>
+            <span class="cred__name">Google AI Professional Certificate</span>
+            <span class="cred__issuer">Google, via Coursera</span>
+            <a class="cred__action link" href="https://coursera.org/verify/professional-cert/XKZ7MW7WXOT7" target="_blank" rel="noopener" aria-label="Verify the Google AI Professional Certificate">
+              Verify
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+            </a>
+          </li>
+          <li class="cred" data-reveal style="--d:120">
+            <span class="cred__date label">Sep 2026</span>
+            <span class="cred__name">IBM Data Analytics with Excel and R Professional Certificate</span>
+            <span class="cred__issuer">IBM, via Coursera</span>
+            <a class="cred__action link" href="https://coursera.org/verify/professional-cert/7EM5YWBKPGGF" target="_blank" rel="noopener" aria-label="Verify the IBM Data Analytics with Excel and R Professional Certificate">
+              Verify
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+            </a>
+          </li>
+          <li class="cred" data-reveal style="--d:180">
+            <span class="cred__date label">Apr 2026</span>
+            <span class="cred__name">Microsoft Python Development Professional Certificate</span>
+            <span class="cred__issuer">Microsoft, via Coursera</span>
+            <a class="cred__action link" href="https://coursera.org/verify/professional-cert/HGZZQDISK2XL" target="_blank" rel="noopener" aria-label="Verify the Microsoft Python Development Professional Certificate">
+              Verify
+              <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="creds-extra" data-reveal>Also completed: <span>MathWorks MATLAB Onramp</span> and <span>Statistics Onramp</span>.</p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-head__index label"><span class="num">05</span><span>Education</span></p>
+          <div>
+            <h2 class="section-head__title" id="education-title">American University of the Middle East</h2>
+            <p class="section-head__intro">Bachelor of Science in Chemical Engineering. Egaila, Kuwait. Expected June 2028.</p>
+          </div>
+        </header>
+
+        <div class="edu">
+          <div>
+            <div class="edu__block" data-reveal>
+              <span class="label">Relevant coursework</span>
+              <ul class="coursework">
+                <li class="tag">Design of Staged Separation Processes</li>
+                <li class="tag">Thermodynamics</li>
+                <li class="tag">Fluid Mechanics</li>
+                <li class="tag">Physical Chemistry</li>
+                <li class="tag">Statistical Modeling and Quality Enhancement</li>
+                <li class="tag">Differential Equations</li>
+              </ul>
+            </div>
+            <div class="edu__block" data-reveal style="--d:60">
+              <span class="label">Honors and activities</span>
+              <ul class="edu__facts">
+                <li><span class="label">Honors</span><span>Dean&rsquo;s Honor List, 4 of 4 semesters</span></li>
+                <li><span class="label">Award</span><span>1st Place, Product Design and Marketing Pitch Competition, AUM</span></li>
+                <li><span class="label">Affiliation</span><span>AIChE Student Member</span></li>
+                <li><span class="label">Club</span><span>Green Energy Club, Hydrogen car team</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="edu__aside" data-reveal style="--d:120">
+            <div class="edu__gpa">
+              <span class="label">Cumulative GPA</span>
+              <span class="value">3.96<small>/ 4.0</small></span>
+            </div>
+            <dl class="edu__facts">
+              <div><dt class="label">Degree</dt><dd>B.S. Chemical Engineering</dd></div>
+              <div><dt class="label">Standing</dt><dd>Third year</dd></div>
+              <div><dt class="label">Graduation</dt><dd>June 2028</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head contact__head">
+          <p class="section-head__index label" data-reveal><span class="num">06</span><span>Contact</span></p>
+          <div>
+            <h2 class="contact__title" id="contact-title" data-reveal style="--d:60">Open to summer 2027 internships in chemical and process engineering.</h2>
+            <div data-reveal style="--d:120">
+              <a class="contact__email" href="mailto:yousefshams.yh@gmail.com">
+                yousefshams.yh@gmail.com
+                <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+              </a>
+            </div>
+            <div class="contact__links" data-reveal style="--d:180">
+              <a class="link" href="https://www.linkedin.com/in/yshamsaldeen/" target="_blank" rel="noopener">
+                LinkedIn
+                <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+              </a>
+              <a class="link" href="https://github.com/Yousef-sham5" target="_blank" rel="noopener">
+                GitHub
+                <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+              </a>
+              <a class="link link--down" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" download>
+                Resume (PDF)
+                <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="label">&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
+      <span class="label">Kuwait</span>
+      <a class="label" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/hero.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pharmaceutical Solvent Recovery | Yousef Shamsaldeen</title>
+  <meta name="description" content="THF-water pressure-swing distillation: thermodynamic model validation, a 162-run DWSIM column sweep automated from Python and SQLite, and a two-column flowsheet producing 99.9 mol% THF and water.">
+  <meta name="author" content="Yousef Shamsaldeen">
+  <meta name="theme-color" content="#0b1110">
+  <link rel="canonical" href="https://yousef-sham5.github.io/projects/thf-solvent-recovery/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yousef Shamsaldeen">
+  <meta property="og:title" content="Pharmaceutical Solvent Recovery: THF-Water Pressure-Swing Distillation">
+  <meta property="og:description" content="Model validation, 162 automated DWSIM column runs and a two-column pressure-swing design.">
+  <meta property="og:url" content="https://yousef-sham5.github.io/projects/thf-solvent-recovery/">
+  <meta property="og:image" content="https://yousef-sham5.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" role="banner">
+    <div class="container nav__inner">
+      <a class="wordmark" href="../../" aria-label="Yousef Shamsaldeen, home">
+        <svg class="wordmark__mark" viewBox="0 0 26 26" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="25" height="25" fill="none" stroke="rgba(209,232,226,0.32)"/>
+          <path d="M4 6.5C9 8 14 14 17.5 19C19 18 20.5 16 22 14.5" fill="none" stroke="#d1e8e2" stroke-width="1.1"/>
+          <path d="M4 6.5C4.8 15 9 18.8 17.5 19C19.6 19 21 17 22 14.5" fill="none" stroke="#6fd3c4" stroke-width="1.3"/>
+          <circle cx="17.5" cy="19" r="1.9" fill="#ffcb9a"/>
+        </svg>
+        <span>Yousef Shamsaldeen</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a class="nav__link is-active" href="../../#work">Work</a></li>
+          <li><a class="nav__link" href="../../#research">Research</a></li>
+          <li><a class="nav__link" href="../../#skills">Skills</a></li>
+          <li><a class="nav__link" href="../../#credentials">Credentials</a></li>
+          <li><a class="nav__link" href="../../#education">Education</a></li>
+          <li><a class="nav__link" href="../../#contact">Contact</a></li>
+          <li><a class="btn btn--small" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <ul class="menu__links">
+      <li><a href="../../#work"><span class="label">01</span>Work</a></li>
+      <li><a href="../../#research"><span class="label">02</span>Research</a></li>
+      <li><a href="../../#skills"><span class="label">03</span>Skills</a></li>
+      <li><a href="../../#credentials"><span class="label">04</span>Credentials</a></li>
+      <li><a href="../../#education"><span class="label">05</span>Education</a></li>
+      <li><a href="../../#contact"><span class="label">06</span>Contact</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="link" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="link link--muted" href="https://www.linkedin.com/in/yshamsaldeen/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link link--muted" href="https://github.com/Yousef-sham5" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="cs-hero">
+      <div class="container">
+        <nav class="breadcrumb label" aria-label="Breadcrumb" data-reveal>
+          <a href="../../#work">Work</a>
+          <span class="sep" aria-hidden="true"></span>
+          <span>Project 01</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>Process simulation</span>
+        </nav>
+        <h1 class="cs-title" data-reveal style="--d:60">Pharmaceutical Solvent Recovery</h1>
+        <p class="cs-sub" data-reveal style="--d:120">THF-water pressure-swing distillation: how pressure moves the azeotrope, and what it costs in reboiler duty to approach it.</p>
+
+        <dl class="cs-meta" data-reveal style="--d:180">
+          <div>
+            <dt class="label">Type</dt>
+            <dd>Independent project</dd>
+          </div>
+          <div>
+            <dt class="label">Completed</dt>
+            <dd>November 2026</dd>
+          </div>
+          <div>
+            <dt class="label">Tools</dt>
+            <dd>DWSIM 10.2, Python, SQLite</dd>
+          </div>
+          <div>
+            <dt class="label">Links</dt>
+            <dd>
+              <a class="link" href="https://github.com/Yousef-sham5/thf-solvent-recovery" target="_blank" rel="noopener">
+                Repository
+                <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="container" aria-label="Key results">
+      <dl class="kpis" data-reveal>
+        <div class="kpi">
+          <dt class="visually-hidden">Model error</dt>
+          <dd><span class="metric__value">0.68%</span><span class="metric__label">Wilson azeotrope error at 1 bar against the published value (0.92% at 8 bar)</span></dd>
+        </div>
+        <div class="kpi">
+          <dt class="visually-hidden">Converged runs</dt>
+          <dd><span class="metric__value">160 / 162</span><span class="metric__label">Column runs converged, each checked with a THF balance</span></dd>
+        </div>
+        <div class="kpi">
+          <dt class="visually-hidden">Lowest duty</dt>
+          <dd><span class="metric__value">2,831<small>kW</small></span><span class="metric__label">Lowest plateau duty: 2 bar, 25 stages, reflux ratio 0.75</span></dd>
+        </div>
+        <div class="kpi">
+          <dt class="visually-hidden">Design check</dt>
+          <dd><span class="metric__value">0.2%</span><span class="metric__label">LP column duty against ChemSep&rsquo;s published design</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <ol>
+          <li><a href="#overview"><span class="mono">01</span>Overview</a></li>
+          <li><a href="#model"><span class="mono">02</span>Model selection</a></li>
+          <li><a href="#sweep"><span class="mono">03</span>Column sweep</a></li>
+          <li><a href="#design"><span class="mono">04</span>Pressure-swing design</a></li>
+          <li><a href="#limitations"><span class="mono">05</span>Limitations</a></li>
+          <li><a href="#sources"><span class="mono">06</span>Sources</a></li>
+        </ol>
+      </aside>
+
+      <article class="cs-content">
+        <!-- 01 -->
+        <section class="cs-section" id="overview" aria-labelledby="overview-title">
+          <p class="cs-section__label label" data-reveal><span class="num">01</span><span>Overview</span></p>
+          <h2 id="overview-title" data-reveal>A solvent that one column cannot purify</h2>
+          <div class="prose" data-reveal>
+            <p>Tetrahydrofuran (THF) is a widely used solvent in pharmaceutical synthesis, and spent THF usually comes back mixed with water. The pair forms a <strong>minimum-boiling azeotrope</strong>, so a single column can only bring the distillate up to the azeotrope composition. The azeotrope moves with pressure, which is the basis of pressure-swing distillation. Before designing that process, I mapped what a single column can do at each pressure.</p>
+          </div>
+
+          <ol class="steps" data-reveal>
+            <li class="step">
+              <span class="label">Step 1</span>
+              <span class="step__value">Validate</span>
+              <p>Test DWSIM property models against a published azeotrope, then map it from 1.013 to 8 bar.</p>
+            </li>
+            <li class="step">
+              <span class="label">Step 2</span>
+              <span class="step__value">Sweep</span>
+              <p>Run 9 pressures, 9 reflux ratios and 2 stage counts from Python: 162 runs into SQLite.</p>
+            </li>
+            <li class="step">
+              <span class="label">Step 3</span>
+              <span class="step__value">Query</span>
+              <p>Use SQL to find the best top purity at each pressure, the smallest reflux that reaches it, and its duty.</p>
+            </li>
+            <li class="step">
+              <span class="label">Step 4</span>
+              <span class="step__value">Design</span>
+              <p>Build the two-column pressure-swing flowsheet at 1.1 and 7.9 bar.</p>
+            </li>
+          </ol>
+
+          <div class="callout" data-reveal>
+            <span class="label">Basis</span>
+            <p>Feed of <strong>2,000 kmol/h at 6 mol% THF</strong>. 17 stages with the feed on stage 14 and a total condenser, from ChemSep&rsquo;s example flowsheet of Luyben&rsquo;s 2008 design. The 25-stage column feeds on stage 21, scaled from 14 of 17.</p>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="cs-section" id="model" aria-labelledby="model-title">
+          <p class="cs-section__label label" data-reveal><span class="num">02</span><span>Model selection</span></p>
+          <h2 id="model-title" data-reveal>Checking the thermodynamics before trusting the column</h2>
+          <div class="prose" data-reveal>
+            <p>If the property model is wrong, the column still converges and every result is quietly wrong, so the azeotrope came first. I generated Txy diagrams with DWSIM&rsquo;s binary phase envelope at 1.0 and 8.0 bar for each model with stored THF-water parameters, and compared them with a published Aspen Plus result. The azeotrope is the minimum of the bubble curve; a short Python routine finds where &Delta;T/&Delta;x changes sign and interpolates.</p>
+          </div>
+
+          <div class="spec-table" data-reveal>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col" class="num">x<sub>az</sub> at 1.0 bar</th>
+                    <th scope="col" class="num">x<sub>az</sub> at 8.0 bar</th>
+                    <th scope="col">Liquid phase behavior</th>
+                    <th scope="col">Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-key">
+                    <td>Wilson</td>
+                    <td class="num">0.8346 (0.68%)</td>
+                    <td class="num">0.649 (0.92%)</td>
+                    <td>Single liquid phase</td>
+                    <td><span class="verdict verdict--yes">Selected</span></td>
+                  </tr>
+                  <tr>
+                    <td>NRTL</td>
+                    <td class="num">0.8342 (0.63%)</td>
+                    <td class="num">0.650 (0.76%)</td>
+                    <td>Small false split, x = 0.10 to 0.42</td>
+                    <td><span class="verdict verdict--partial">Not used</span></td>
+                  </tr>
+                  <tr>
+                    <td>UNIQUAC</td>
+                    <td class="num">0.787 (5.07%)</td>
+                    <td class="num">0.633 (3.36%)</td>
+                    <td>False two-liquid region, x = 0.04 to 0.83</td>
+                    <td><span class="verdict verdict--no">Rejected</span></td>
+                  </tr>
+                  <tr>
+                    <td>Peng-Robinson</td>
+                    <td class="left" colspan="2">No THF-water k<sub>ij</sub> in DWSIM</td>
+                    <td>Bubble and dew curves never meet at 1.013 bar</td>
+                    <td><span class="verdict verdict--no">Rejected</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="chart-sub" style="margin-top:12px;margin-bottom:0">Published reference: x<sub>az</sub> = 0.829 at 1.0 bar and 0.655 at 8.0 bar (AIDIC CET Vol. 61, Aspen Plus with NRTL). Errors are relative.</p>
+          </div>
+
+          <figure class="figure" data-reveal>
+            <div class="panel">
+              <div class="panel__body">
+                <p class="chart-title">The azeotrope moves from 83.4 to 64.9 mol% THF between 1.013 and 8 bar</p>
+                <p class="chart-sub">Azeotrope composition by pressure, Wilson model in DWSIM, with the two published reference points</p>
+                <div data-chart="thf-azeotrope"></div>
+              </div>
+            </div>
+            <figcaption><span class="label">Fig. 01</span><span>Wilson matches the published azeotrope within 1% at both pressures. Data: <code>data/azeotrope_by_pressure.csv</code>.</span></figcaption>
+          </figure>
+
+          <h3 data-reveal>Independent checks</h3>
+          <ul class="bullets prose" data-reveal>
+            <li>The water end of the 8 bar curve matches the IAPWS-IF97 steam tables: <strong>170.5 &deg;C against 170.41 &deg;C</strong>.</li>
+            <li>The measured 1 atm azeotrope sits at <strong>63.43 &deg;C</strong> (Matou&scaron; et al., 1972), against 64.07 &deg;C from Wilson.</li>
+            <li>Real THF-water only splits into two liquids in a closed loop around 344 to 410 K, so UNIQUAC&rsquo;s broad two-liquid region is unphysical. Wilson cannot predict a liquid split at all (Wilson, 1964).</li>
+          </ul>
+
+          <figure class="figure" data-reveal>
+            <button class="plate zoomable" type="button" data-zoom="../../assets/img/thf-txy-validation.webp" aria-label="Enlarge figure: Wilson Txy at 1.013 and 8 bar" style="display:block;width:100%;border:0">
+              <img src="../../assets/img/thf-txy-validation.webp" alt="Txy diagram of THF and water from the Wilson model at 1.013 bar and 8 bar, with bubble and dew curves meeting at the azeotrope, and the published azeotropes marked as black points." width="1280" height="960" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="label">Fig. 02</span><span>Original project figure. Wilson Txy at 1.013 and 8 bar with the published azeotropes, placed at Wilson&rsquo;s azeotrope temperature since the paper gives composition only.</span></figcaption>
+          </figure>
+        </section>
+
+        <!-- 03 -->
+        <section class="cs-section" id="sweep" aria-labelledby="sweep-title">
+          <p class="cs-section__label label" data-reveal><span class="num">03</span><span>Column sweep</span></p>
+          <h2 id="sweep-title" data-reveal>162 column simulations, driven from Python</h2>
+          <div class="prose" data-reveal>
+            <p><code>run_case.py</code> solves the column through DWSIM&rsquo;s Python API for one pressure, reflux ratio, stage count and bottoms flow. <code>sweep.py</code> runs the full grid and writes every run, failures included, to a <code>runs</code> table in SQLite, and SQL queries pull the results out.</p>
+          </div>
+
+          <div class="equation" data-reveal>
+            <span class="label">Distillate target for 90% THF recovery</span>
+            <span class="eq">D = 0.9 &middot; F &middot; z<sub>THF</sub> / x<sub>az</sub></span>
+            <span class="eq eq--note">129.6 kmol/h at 1.013 bar, rising to 166.4 kmol/h at 8 bar</span>
+          </div>
+
+          <h3 data-reveal>Quality checks on every run</h3>
+          <ul class="bullets prose" data-reveal>
+            <li><strong>Validation.</strong> The sweep reproduces 8 manual DWSIM runs to every displayed digit.</li>
+            <li><strong>Failures.</strong> 2 of 162 runs hit the solver&rsquo;s iteration limit (25 stages, reflux ratio 0.25, at 3 and 4 bar). No result uses reflux ratio 0.25.</li>
+            <li><strong>Mass balance.</strong> THF balance relative error below 10<sup>&minus;9</sup> in 154 of 160 converged runs; the other six, all at reflux ratio 0.25, stay below 1.8 &times; 10<sup>&minus;5</sup>.</li>
+            <li><strong>Recovery.</strong> 89.7 to 90.2% from reflux ratio 0.75 upward, against a 90% target.</li>
+          </ul>
+
+          <figure class="figure" data-reveal>
+            <div class="panel">
+              <div class="panel__body">
+                <p class="chart-title">Lowest duty at the purity plateau: 2 bar with 25 stages</p>
+                <p class="chart-sub">Reboiler duty at the smallest grid reflux ratio that reaches 99.9% of each pressure&rsquo;s top-purity plateau</p>
+                <div data-chart="thf-duty"></div>
+              </div>
+            </div>
+            <figcaption><span class="label">Fig. 03</span><span>The smallest grid reflux ratio is a definition I chose and an upper bound on true minimum reflux. Data: <code>runs</code> table in <code>data/thf.db</code>.</span></figcaption>
+          </figure>
+
+          <h3 data-reveal>What the sweep shows</h3>
+          <ul class="bullets prose" data-reveal>
+            <li><strong>The azeotrope caps top purity.</strong> The best top composition tracks the azeotrope at every pressure (ratio 0.999 to 1.002), falling from 0.834 to 0.648.</li>
+            <li><strong>Reflux past the plateau wastes energy.</strong> Duty rises almost linearly with reflux, since vapor flow equals (RR + 1) &times; D. At 2 bar, reflux ratio 12 costs 5.9 times the duty of 0.75 for the last 0.1%.</li>
+            <li><strong>Pressure has two competing effects.</strong> Higher pressure reaches its plateau at a lower reflux ratio, but needs a larger distillate for the same recovery. The two balance at 2 bar.</li>
+            <li><strong>Extra stages save energy only through lower reflux.</strong> At the same reflux ratio, 17 and 25 stages use the same duty (within 0.4 kW from reflux ratio 2 up), and 25 stages cut the plateau duty by 10 to 35%.</li>
+          </ul>
+
+          <div class="callout" data-reveal>
+            <span class="label">Result</span>
+            <p><strong>2,831 kW at 2 bar, 25 stages and reflux ratio 0.75</strong>: 6.1% below the best result at 1.013 bar and 10.3% below the best at 8 bar.</p>
+          </div>
+
+          <figure class="figure" data-reveal>
+            <button class="plate zoomable" type="button" data-zoom="../../assets/img/thf-duty-vs-reflux-n25.webp" aria-label="Enlarge figure: reboiler duty against reflux ratio" style="display:block;width:100%;border:0">
+              <img src="../../assets/img/thf-duty-vs-reflux-n25.webp" alt="Reboiler duty against reflux ratio on a log axis for nine pressures from 1.013 to 8 bar with 25 stages. Duty rises steeply with reflux ratio, and markers show the smallest reflux ratio reaching the purity plateau." width="1600" height="1000" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="label">Fig. 04</span><span>Original project figure. Reboiler duty against reflux ratio at all nine pressures, 25 stages, log axis.</span></figcaption>
+          </figure>
+        </section>
+
+        <!-- 04 -->
+        <section class="cs-section" id="design" aria-labelledby="design-title">
+          <p class="cs-section__label label" data-reveal><span class="num">04</span><span>Pressure-swing design</span></p>
+          <h2 id="design-title" data-reveal>Two columns, two pressures, two pure products</h2>
+          <div class="prose" data-reveal>
+            <p>With the single-column map in hand, I built the pressure-swing process in DWSIM: a low-pressure column at 1.1 bar and a high-pressure column at 7.9 bar, 17 stages each, with the recycle fixed at ChemSep&rsquo;s values (open loop). Water leaves the bottom of the low-pressure column. Its distillate, near the 1.1 bar azeotrope, is pumped to 7.9 bar, where the azeotrope sits at lower THF, so nearly pure THF leaves the bottom of the second column.</p>
+          </div>
+
+          <figure class="figure" data-reveal>
+            <div class="panel">
+              <div class="panel__head">
+                <span class="label">Pressure-swing flowsheet</span>
+                <span class="label">DWSIM</span>
+              </div>
+              <div class="panel__body flowsheet-wrap">
+                <svg class="flowsheet flowsheet--compact" viewBox="0 0 380 460" role="img" aria-labelledby="fsc-title">
+                    <title id="fsc-title">Two-column pressure-swing distillation. Feed enters the low-pressure column at 1.1 bar, which produces water at 99.915 mol% as bottoms. Its distillate is pumped to the high-pressure column at 7.9 bar, which produces THF at 99.9986 mol% as bottoms. The high-pressure distillate recycles to the first column, fixed in an open loop.</title>
+                    <defs>
+                      <marker id="fsc-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0 0.5 7.5 4 0 7.5" fill="none" stroke="rgba(209,232,226,0.6)" stroke-width="1.2"/>
+                      </marker>
+                    </defs>
+                    <path class="fs-recycle" d="M260 150V64H36V200H66" marker-end="url(#fsc-arrow)"/>
+                    <text x="148" y="54" text-anchor="middle" class="fs-muted">RECYCLE, open loop</text>
+                    <path class="fs-line" d="M4 330H66" marker-end="url(#fsc-arrow)"/>
+                    <path class="fs-flow fs-flow--mix" d="M4 330H66"/>
+                    <text x="4" y="316" class="fs-title">FEED</text>
+                    <path class="fs-line" d="M90 150V112H190V251"/>
+                    <path class="fs-flow fs-flow--mix" d="M90 150V112H190V251"/>
+                    <text x="140" y="102" text-anchor="middle" class="fs-muted">D1</text>
+                    <circle class="fs-unit" cx="190" cy="260" r="9"/>
+                    <path class="fs-line" d="M185 257H195L190 265Z"/>
+                    <path class="fs-line" d="M199 260H236" marker-end="url(#fsc-arrow)"/>
+                    <text x="190" y="288" text-anchor="middle" class="fs-muted">P-101</text>
+                    <rect class="fs-unit" x="70" y="150" width="40" height="220" rx="12"/>
+                    <g class="fs-tray"><line x1="75" x2="105" y1="170" y2="170"/><line x1="75" x2="105" y1="186" y2="186"/><line x1="75" x2="105" y1="202" y2="202"/><line x1="75" x2="105" y1="218" y2="218"/><line x1="75" x2="105" y1="234" y2="234"/><line x1="75" x2="105" y1="250" y2="250"/><line x1="75" x2="105" y1="266" y2="266"/><line x1="75" x2="105" y1="282" y2="282"/><line x1="75" x2="105" y1="298" y2="298"/><line x1="75" x2="105" y1="314" y2="314"/><line x1="75" x2="105" y1="330" y2="330"/><line x1="75" x2="105" y1="346" y2="346"/></g>
+                    <text x="120" y="190" class="fs-title">C-101</text>
+                    <text x="120" y="208" class="fs-strong">LP 1.1 bar</text>
+                    <text x="120" y="224">17 stages</text>
+                    <path class="fs-line" d="M90 370V404" marker-end="url(#fsc-arrow)"/>
+                    <path class="fs-flow fs-flow--water" d="M90 370V404"/>
+                    <text x="90" y="428" text-anchor="middle" class="fs-title fs-water">WATER</text>
+                    <text x="90" y="446" text-anchor="middle" class="fs-strong">99.915 mol%</text>
+                    <rect class="fs-unit" x="240" y="150" width="40" height="220" rx="12"/>
+                    <g class="fs-tray"><line x1="245" x2="275" y1="170" y2="170"/><line x1="245" x2="275" y1="186" y2="186"/><line x1="245" x2="275" y1="202" y2="202"/><line x1="245" x2="275" y1="218" y2="218"/><line x1="245" x2="275" y1="234" y2="234"/><line x1="245" x2="275" y1="250" y2="250"/><line x1="245" x2="275" y1="266" y2="266"/><line x1="245" x2="275" y1="282" y2="282"/><line x1="245" x2="275" y1="298" y2="298"/><line x1="245" x2="275" y1="314" y2="314"/><line x1="245" x2="275" y1="330" y2="330"/><line x1="245" x2="275" y1="346" y2="346"/></g>
+                    <text x="290" y="190" class="fs-title">C-102</text>
+                    <text x="290" y="208" class="fs-strong">HP 7.9 bar</text>
+                    <text x="290" y="224">17 stages</text>
+                    <path class="fs-line" d="M260 370V404" marker-end="url(#fsc-arrow)"/>
+                    <path class="fs-flow fs-flow--thf" d="M260 370V404"/>
+                    <text x="260" y="428" text-anchor="middle" class="fs-title fs-thf">THF</text>
+                    <text x="260" y="446" text-anchor="middle" class="fs-strong">99.9986 mol%</text>
+                  </svg>
+                  <svg class="flowsheet flowsheet--wide" viewBox="0 0 720 420" role="img" aria-labelledby="fs-title">
+                  <title id="fs-title">Two-column pressure-swing distillation. Feed enters the low-pressure column at 1.1 bar, which produces water at 99.915 mol% as bottoms. Its distillate is pumped to the high-pressure column at 7.9 bar, which produces THF at 99.9986 mol% as bottoms. The high-pressure distillate recycles to the first column, fixed in an open loop.</title>
+                  <defs>
+                    <marker id="fs-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0 0.5 7.5 4 0 7.5" fill="none" stroke="rgba(209,232,226,0.6)" stroke-width="1.2"/>
+                    </marker>
+                  </defs>
+                  <g transform="translate(0 22)">
+                    <path class="fs-recycle" d="M562 48H604V12H150V150H176" marker-end="url(#fs-arrow)"/>
+                    <text x="377" y="2" text-anchor="middle" class="fs-muted">RECYCLE &nbsp;HP distillate, fixed (open loop)</text>
+                    <path class="fs-line" d="M24 215H176" marker-end="url(#fs-arrow)"/>
+                    <path class="fs-flow fs-flow--mix" d="M24 215H176"/>
+                    <text x="24" y="203" class="fs-title">FEED</text>
+                    <text x="24" y="233">THF + water</text>
+                    <path class="fs-line" d="M210 80V48H252"/>
+                    <path class="fs-line" d="M262 58V100H244" marker-end="url(#fs-arrow)"/>
+                    <path class="fs-line" d="M210 320V352H252"/>
+                    <path class="fs-line" d="M262 342V300H244" marker-end="url(#fs-arrow)"/>
+                    <rect class="fs-unit" x="180" y="80" width="60" height="240" rx="16"/>
+                    <g class="fs-tray">
+                      <line x1="186" x2="234" y1="104" y2="104"/><line x1="186" x2="234" y1="122" y2="122"/><line x1="186" x2="234" y1="140" y2="140"/><line x1="186" x2="234" y1="158" y2="158"/><line x1="186" x2="234" y1="176" y2="176"/><line x1="186" x2="234" y1="194" y2="194"/><line x1="186" x2="234" y1="212" y2="212"/><line x1="186" x2="234" y1="230" y2="230"/><line x1="186" x2="234" y1="248" y2="248"/><line x1="186" x2="234" y1="266" y2="266"/><line x1="186" x2="234" y1="284" y2="284"/><line x1="186" x2="234" y1="302" y2="302"/>
+                    </g>
+                    <circle class="fs-unit" cx="262" cy="48" r="10"/>
+                    <path class="fs-line" d="M256 52 259 44 262 52 265 44 268 52"/>
+                    <circle class="fs-unit" cx="262" cy="352" r="10"/>
+                    <path class="fs-line" d="M256 356 259 348 262 356 265 348 268 356"/>
+                    <text x="256" y="194" class="fs-title">C-101</text>
+                    <text x="256" y="212" class="fs-strong">LP &nbsp;1.1 bar</text>
+                    <text x="256" y="228">17 stages</text>
+                    <path class="fs-line" d="M272 48H420V171"/>
+                    <path class="fs-line" d="M429 180H466" marker-end="url(#fs-arrow)"/>
+                    <path class="fs-flow fs-flow--mix" d="M272 48H420V171"/>
+                    <circle class="fs-unit" cx="420" cy="180" r="9"/>
+                    <path class="fs-line" d="M415 177H425L420 185Z"/>
+                    <text x="408" y="184" text-anchor="end" class="fs-muted">P-101</text>
+                    <text x="300" y="38" class="fs-muted">D1, near LP azeotrope</text>
+                    <path class="fs-line" d="M272 352H352" marker-end="url(#fs-arrow)"/>
+                    <path class="fs-flow fs-flow--water" d="M272 352H352"/>
+                    <text x="362" y="348" class="fs-title fs-water">WATER</text>
+                    <text x="362" y="366" class="fs-strong">99.915 mol%</text>
+                    <path class="fs-line" d="M500 80V48H542"/>
+                    <path class="fs-line" d="M552 58V100H534" marker-end="url(#fs-arrow)"/>
+                    <path class="fs-line" d="M500 320V352H542"/>
+                    <path class="fs-line" d="M552 342V300H534" marker-end="url(#fs-arrow)"/>
+                    <rect class="fs-unit" x="470" y="80" width="60" height="240" rx="16"/>
+                    <g class="fs-tray">
+                      <line x1="476" x2="524" y1="104" y2="104"/><line x1="476" x2="524" y1="122" y2="122"/><line x1="476" x2="524" y1="140" y2="140"/><line x1="476" x2="524" y1="158" y2="158"/><line x1="476" x2="524" y1="176" y2="176"/><line x1="476" x2="524" y1="194" y2="194"/><line x1="476" x2="524" y1="212" y2="212"/><line x1="476" x2="524" y1="230" y2="230"/><line x1="476" x2="524" y1="248" y2="248"/><line x1="476" x2="524" y1="266" y2="266"/><line x1="476" x2="524" y1="284" y2="284"/><line x1="476" x2="524" y1="302" y2="302"/>
+                    </g>
+                    <circle class="fs-unit" cx="552" cy="48" r="10"/>
+                    <path class="fs-line" d="M546 52 549 44 552 52 555 44 558 52"/>
+                    <circle class="fs-unit" cx="552" cy="352" r="10"/>
+                    <path class="fs-line" d="M546 356 549 348 552 356 555 348 558 356"/>
+                    <text x="546" y="194" class="fs-title">C-102</text>
+                    <text x="546" y="212" class="fs-strong">HP &nbsp;7.9 bar</text>
+                    <text x="546" y="228">17 stages</text>
+                    <path class="fs-line" d="M562 352H628" marker-end="url(#fs-arrow)"/>
+                    <path class="fs-flow fs-flow--thf" d="M562 352H628"/>
+                    <text x="638" y="348" class="fs-title fs-thf">THF</text>
+                    <text x="638" y="366" class="fs-strong">99.9986 mol%</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <figcaption><span class="label">Fig. 05</span><span>Simplified diagram of <code>flowsheets/psd_1.1bar_7.9bar.dwxmz</code>.</span></figcaption>
+          </figure>
+
+          <div class="spec-table" data-reveal>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Result</th>
+                    <th scope="col" class="num">Value</th>
+                    <th scope="col">Comparison</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>LP column bottoms</td>
+                    <td class="num">99.915 mol% water</td>
+                    <td>Above the 99.9 mol% target</td>
+                  </tr>
+                  <tr>
+                    <td>HP column bottoms</td>
+                    <td class="num">99.9986 mol% THF</td>
+                    <td>Above the 99.9 mol% target</td>
+                  </tr>
+                  <tr class="is-key">
+                    <td>LP reboiler duty</td>
+                    <td class="num">24.53 MW</td>
+                    <td>24.57 MW in ChemSep&rsquo;s design (UNIQUAC), 0.2% apart</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="cs-section" id="limitations" aria-labelledby="limitations-title">
+          <p class="cs-section__label label" data-reveal><span class="num">05</span><span>Limitations</span></p>
+          <h2 id="limitations-title" data-reveal>What this study does not show</h2>
+          <ul class="bullets prose" data-reveal>
+            <li>The reference is an Aspen Plus NRTL result, so the model check compares model with model. I found no measured azeotrope above 1 atm.</li>
+            <li>Above 100 &deg;C, DWSIM reports temperature to 0.001 &deg;C, so the azeotrope composition from 4 bar up is good to about &plusmn;0.002.</li>
+            <li>The reflux grid is coarse, with nothing between 0.75 and 1, so a finer grid could move the 2 bar result.</li>
+            <li>Why the required reflux ratio falls with pressure is unconfirmed.</li>
+            <li>The comparison covers reboiler duty only: no column sizing, cost or other feed compositions.</li>
+          </ul>
+        </section>
+
+        <!-- 06 -->
+        <section class="cs-section" id="sources" aria-labelledby="sources-title">
+          <p class="cs-section__label label" data-reveal><span class="num">06</span><span>Sources</span></p>
+          <h2 id="sources-title" data-reveal>References</h2>
+          <ol class="sources" data-reveal>
+            <li><span>AIDIC, <em>Chemical Engineering Transactions</em>, Vol. 61. <a class="text-link" href="https://www.aidic.it/cet/17/61/235.pdf" target="_blank" rel="noopener">aidic.it/cet/17/61/235.pdf</a></span></li>
+            <li><span>Luyben, W. L. <em>Ind. Eng. Chem. Res.</em> 2008, 47, 2681. ChemSep example flowsheet of the same design. <a class="text-link" href="http://www.chemsep.com/downloads" target="_blank" rel="noopener">chemsep.com/downloads</a></span></li>
+            <li><span>Wilson, G. M. <em>J. Am. Chem. Soc.</em> 1964, 86, 127. <a class="text-link" href="https://doi.org/10.1021/ja01056a002" target="_blank" rel="noopener">doi.org/10.1021/ja01056a002</a></span></li>
+            <li><span>Matou&scaron;, J. et al. <em>Collect. Czech. Chem. Commun.</em> 1972, 37, 2653. <a class="text-link" href="https://doi.org/10.1135/cccc19722653" target="_blank" rel="noopener">doi.org/10.1135/cccc19722653</a></span></li>
+            <li><span><em>J. Chem. Eng. Data</em> 2023, 68, 349. <a class="text-link" href="https://doi.org/10.1021/acs.jced.2c00593" target="_blank" rel="noopener">doi.org/10.1021/acs.jced.2c00593</a></span></li>
+            <li><span>Smith, M. D. et al. <em>J. Phys. Chem. B</em> 2016, 120. <a class="text-link" href="https://doi.org/10.1021/acs.jpcb.5b09770" target="_blank" rel="noopener">doi.org/10.1021/acs.jpcb.5b09770</a></span></li>
+            <li><span>IAPWS-IF97 steam tables. <a class="text-link" href="http://www.iapws.org/relguide/IF97-Rev.html" target="_blank" rel="noopener">iapws.org/relguide/IF97-Rev.html</a></span></li>
+          </ol>
+        </section>
+      </article>
+    </div>
+
+    <nav class="next-project" aria-label="Next project">
+      <a class="container" href="../houston-air-quality/">
+        <span class="label">Next project &nbsp;02</span>
+        <span class="next-project__title">
+          <span>Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</span>
+          <svg class="icon" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12h46M37 3l9 9-9 9"/></svg>
+        </span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="label">&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
+      <span class="label">Kuwait</span>
+      <a class="label" href="#main">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/charts.js" defer></script>
+</body>
+</html>
