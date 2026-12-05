@@ -221,30 +221,8 @@
         })
       },
       aria: "Dot chart with 95 percent block-bootstrap ranges. In every year from 2021 to 2025, the median same-day NO2 difference between Ship Channel and other Houston monitors is positive, from 0.65 to 1.46 ppb, and the ozone difference is negative, from minus 0.27 to minus 1.13 ppb."
-    },
-
-    "aqs-ox-share": {
-      type: "bar",
-      margin: { t: 8, r: 64, b: 36, l: 0 },
-      rowH: 58,
-      x: { domain: [0, 100], ticks: [0, 25, 50, 75, 100], format: function (v) { return v + "%"; } },
-      color: C.teal,
-      rows: [
-        { name: "Main site groups", value: 52.1 },
-        { name: "Without Harvard Street", value: 98.6 },
-        { name: "Without hours after the NO₂ method change", value: 63.4 },
-        { name: "Without Deer Park #2 after its move", value: 54.1 }
-      ],
-      tip: function (row) {
-        return { title: row.name, rows: [{ color: C.teal, value: row.value.toFixed(1) + "%", name: "of the ozone gap closed by Ox" }] };
-      },
-      table: {
-        head: ["Check", "Share of ozone gap closed"],
-        num: [false, true],
-        rows: [["Main site groups", "52.1%"], ["Without Harvard Street", "98.6%"], ["Without hours after the NO₂ method change", "63.4%"], ["Without Deer Park #2 after its move", "54.1%"]]
-      },
-      aria: "Bar chart. Adding NO2 back to ozone closes 52.1 percent of the Ship Channel ozone gap with the main site groups, 98.6 percent without Harvard Street, 63.4 percent without hours after the NO2 method change, and 54.1 percent without Deer Park number 2 after its move."
     }
+
   };
 
   /* ------------------------------------------------------------------ */

@@ -76,7 +76,6 @@
           <li><a class="nav__link" href="#work">Work</a></li>
           <li><a class="nav__link" href="#research">Research</a></li>
           <li><a class="nav__link" href="#skills">Skills</a></li>
-          <li><a class="nav__link" href="#credentials">Credentials</a></li>
           <li><a class="nav__link" href="#education">Education</a></li>
           <li><a class="nav__link" href="#contact">Contact</a></li>
           <li><a class="btn btn--small" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
@@ -93,9 +92,8 @@
       <li><a href="#work"><span class="label">01</span>Work</a></li>
       <li><a href="#research"><span class="label">02</span>Research</a></li>
       <li><a href="#skills"><span class="label">03</span>Skills</a></li>
-      <li><a href="#credentials"><span class="label">04</span>Credentials</a></li>
-      <li><a href="#education"><span class="label">05</span>Education</a></li>
-      <li><a href="#contact"><span class="label">06</span>Contact</a></li>
+      <li><a href="#education"><span class="label">04</span>Education</a></li>
+      <li><a href="#contact"><span class="label">05</span>Contact</a></li>
     </ul>
     <div class="menu__foot">
       <a class="link" href="assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -116,7 +114,7 @@
             <span>Shamsaldeen</span>
           </h1>
           <p class="hero__lead" data-load style="--d:180">
-            Chemical engineering student at the American University of the Middle East. I build process models in <strong>DWSIM, Python and R</strong>, check them against published data before relying on them, and report where they hold and where they break down.
+            Chemical engineering student at the American University of the Middle East. I build process models in <strong>DWSIM, Python and R</strong> and check them against published data.
           </p>
           <div class="hero__actions" data-load style="--d:270">
             <a class="btn btn--solid" href="#work">
@@ -169,34 +167,13 @@
       </div>
     </section>
 
-    <!-- Profile -->
-    <section class="section section--tight" aria-label="Profile">
-      <div class="container statement">
-        <p class="label" data-reveal>Profile</p>
-        <div>
-          <p class="statement__text" data-reveal style="--d:80">
-            Third-year chemical engineering student, on the Dean&rsquo;s Honor List every semester. I pair <em>process simulation</em> with <em>careful data analysis</em>, and every project starts by reproducing a published or official result.
-          </p>
-          <ul class="focus-list" aria-label="Areas of interest" data-reveal style="--d:160">
-            <li class="tag">Separations and distillation</li>
-            <li class="tag">Process simulation</li>
-            <li class="tag">Thermodynamic modeling</li>
-            <li class="tag">Pharmaceutical manufacturing</li>
-            <li class="tag">Environmental data</li>
-            <li class="tag">Process safety</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- Work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head" data-reveal>
           <p class="section-head__index label"><span class="num">01</span><span>Work</span></p>
           <div>
-            <h2 class="section-head__title" id="work-title">Engineering projects, documented end to end.</h2>
-            <p class="section-head__intro">Each project validates its method against a published or regulatory benchmark first. Code, data and full write-ups are public on GitHub.</p>
+            <h2 class="section-head__title" id="work-title">Selected projects</h2>
           </div>
         </header>
 
@@ -207,33 +184,24 @@
               <p class="project__index label" data-reveal><span class="num">01</span><span>Process simulation</span><span class="rule"></span><span>Nov 2026</span></p>
               <h3 class="project__title" id="p1-title" data-reveal style="--d:60"><a href="projects/thf-solvent-recovery/">Pharmaceutical Solvent Recovery</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">THF-water pressure-swing distillation</p>
-              <p class="project__summary" data-reveal style="--d:140">THF is a common pharmaceutical solvent that forms a minimum-boiling azeotrope with water, so one column cannot purify it. I mapped how pressure moves the azeotrope, automated 162 column simulations from Python, and built the two-column pressure-swing process that brings both products above 99.9 mol%.</p>
+              <p class="project__summary" data-reveal style="--d:140">THF and water form an azeotrope, so one column cannot separate them. I mapped how pressure moves the azeotrope, ran 162 DWSIM simulations from Python, and designed the two-column process that recovers both above 99.9 mol%.</p>
 
               <dl class="metrics" data-reveal style="--d:180">
                 <div class="metric">
                   <dt class="visually-hidden">Column simulations</dt>
-                  <dd><span class="metric__value">162</span><span class="metric__label">Column runs automated from Python and logged to SQLite</span></dd>
+                  <dd><span class="metric__value">162</span><span class="metric__label">Column runs, automated</span></dd>
                 </div>
                 <div class="metric">
                   <dt class="visually-hidden">Model error</dt>
-                  <dd><span class="metric__value">&lt;1%</span><span class="metric__label">Wilson model error against published azeotropes</span></dd>
+                  <dd><span class="metric__value">&lt;1%</span><span class="metric__label">Model error against published data</span></dd>
                 </div>
                 <div class="metric">
                   <dt class="visually-hidden">Energy saving</dt>
-                  <dd><span class="metric__value">6.1%</span><span class="metric__label">Lower reboiler duty at 2 bar than at 1 atm</span></dd>
-                </div>
-                <div class="metric">
-                  <dt class="visually-hidden">Design check</dt>
-                  <dd><span class="metric__value">0.2%</span><span class="metric__label">LP column duty against a published ChemSep design</span></dd>
+                  <dd><span class="metric__value">6.1%</span><span class="metric__label">Lower duty at 2 bar than 1 atm</span></dd>
                 </div>
               </dl>
 
-              <div class="project__tools" data-reveal style="--d:220">
-                <span class="label">Tools</span>
-                <p>DWSIM, Python, SQLite, SQL</p>
-              </div>
-
-              <div class="project__links" data-reveal style="--d:260">
+              <div class="project__links" data-reveal style="--d:220">
                 <a class="btn" href="projects/thf-solvent-recovery/">
                   Read case study
                   <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg>
@@ -383,43 +351,30 @@
               <p class="project__index label" data-reveal><span class="num">02</span><span>Environmental data</span><span class="rule"></span><span>Nov 2026</span></p>
               <h3 class="project__title" id="p2-title" data-reveal style="--d:60"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">EPA Air Quality System data, 2021 to 2025</p>
-              <p class="project__summary" data-reveal style="--d:140">An R pipeline that cleans 8.9 million EPA monitoring records and compares air near the Houston Ship Channel, lined with refineries and chemical plants, with the rest of Houston and with Dallas-Fort Worth. Published as a 29-page technical report with 43 figures.</p>
+              <p class="project__summary" data-reveal style="--d:140">An R pipeline over 8.9 million EPA records comparing air near the refinery-lined Houston Ship Channel with the rest of Houston and Dallas-Fort Worth, written up as a 29-page technical report.</p>
 
               <dl class="metrics" data-reveal style="--d:180">
                 <div class="metric">
                   <dt class="visually-hidden">Records</dt>
-                  <dd><span class="metric__value">8.9M</span><span class="metric__label">EPA AQS records cleaned and validated</span></dd>
+                  <dd><span class="metric__value">8.9M</span><span class="metric__label">EPA records cleaned and validated</span></dd>
                 </div>
                 <div class="metric">
                   <dt class="visually-hidden">Regulatory check</dt>
-                  <dd><span class="metric__value">61 / 66</span><span class="metric__label">Ozone design values matching EPA exactly (40 CFR 50, App. U)</span></dd>
+                  <dd><span class="metric__value">61/66</span><span class="metric__label">Ozone design values matching EPA</span></dd>
                 </div>
                 <div class="metric">
                   <dt class="visually-hidden">NO2 difference</dt>
-                  <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">NO<sub>2</sub> near the channel on the same day, in all 5 years</span></dd>
-                </div>
-                <div class="metric">
-                  <dt class="visually-hidden">Ox balance</dt>
-                  <dd><span class="metric__value">52%</span><span class="metric__label">Of the ozone gap closed by an O<sub>x</sub> balance, consistent with NO titration</span></dd>
+                  <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">NO<sub>2</sub> near the channel, every year</span></dd>
                 </div>
               </dl>
 
-              <div class="project__tools" data-reveal style="--d:220">
-                <span class="label">Tools</span>
-                <p>R (tidyverse, ggplot2, fitdistrplus), R Markdown</p>
-              </div>
-
-              <div class="project__links" data-reveal style="--d:260">
+              <div class="project__links" data-reveal style="--d:220">
                 <a class="btn" href="projects/houston-air-quality/">
                   Read case study
                   <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg>
                 </a>
                 <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality/blob/main/houston_dfw_air_quality.pdf" target="_blank" rel="noopener">
                   Report (PDF)
-                  <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
-                </a>
-                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality" target="_blank" rel="noopener">
-                  Repository
                   <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
                 </a>
               </div>
@@ -452,17 +407,12 @@
               <div data-reveal style="--d:60">
                 <p class="label status" style="margin-bottom:14px">In progress</p>
                 <h3 class="project-minor__title" id="p3-title">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
-                <p>A Green Energy Club team build in which reaction kinetics control when the car stops, so reactant concentration sets the distance it travels.</p>
               </div>
               <div data-reveal style="--d:120">
-                <ul class="bullets" style="font-size:var(--fs-small);color:var(--ink-2)">
-                  <li>Built the fuel cell drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of custom fuel cell mounts.</li>
-                  <li>Demonstrated the car to 30+ visitors at NEXUS 2026 in Kuwait, explaining how reactant concentration sets stopping distance.</li>
-                </ul>
+                <p>Built the fuel cell drivetrain for a Green Energy Club car whose stopping distance is set by reactant concentration, and demonstrated it to 30+ visitors at NEXUS 2026.</p>
                 <ul class="tags" style="margin-top:20px" aria-label="Tools">
                   <li class="tag">MATLAB</li>
                   <li class="tag">3D printing</li>
-                  <li class="tag">Fuel cells</li>
                 </ul>
               </div>
             </div>
@@ -484,10 +434,6 @@
         <div class="research">
           <dl class="research__meta" data-reveal>
             <div>
-              <dt class="label">Role</dt>
-              <dd>Undergraduate Researcher</dd>
-            </div>
-            <div>
               <dt class="label">Supervisor</dt>
               <dd>Dr. Emil Obeid, AUM</dd>
             </div>
@@ -498,35 +444,25 @@
           </dl>
 
           <div>
-            <h3 class="research__title" data-reveal style="--d:60">Independent validation of a machine-learning model for photocatalytic dye removal</h3>
-            <p class="research__lead" data-reveal style="--d:120">The published study combines lab experiments, DFT calculations and regression on green Ag/TiO<sub>2</sub> photocatalysts that degrade Acid Orange 10 azo dye under white LED light. I tested its 21-term polynomial Ridge regression model, which predicts dye removal from five process inputs (Halfadji and Obeid, <cite>Environmental Science and Pollution Research</cite>, 2026).</p>
+            <h3 class="research__title" data-reveal style="--d:60">Validating a machine-learning model for photocatalytic dye removal</h3>
+            <p class="research__lead" data-reveal style="--d:120">I tested a published Ridge regression model that predicts azo dye removal from five process inputs (Halfadji and Obeid, <cite>Environ. Sci. Pollut. Res.</cite>, 2026), in Python and in Excel, against all 135 experimental trials. Parity and residual plots showed where it fails: near-complete removal and pH 5.5.</p>
 
             <div class="research__stats" data-reveal style="--d:160">
               <div>
                 <span class="metric__value">135</span>
-                <span class="metric__label">Experimental trials cross-referenced</span>
+                <span class="metric__label">Trials checked</span>
               </div>
               <div>
                 <span class="metric__value">0.866</span>
-                <span class="metric__label">R<sup>2</sup>, within the paper&rsquo;s train and test range</span>
+                <span class="metric__label">R<sup>2</sup>, within the paper&rsquo;s range</span>
               </div>
               <div>
                 <span class="metric__value">0.118</span>
-                <span class="metric__label">RMSE across all trials</span>
-              </div>
-              <div>
-                <span class="metric__value">2</span>
-                <span class="metric__label">Independent implementations, Python and Excel</span>
+                <span class="metric__label">RMSE</span>
               </div>
             </div>
 
-            <ul class="bullets" data-reveal style="--d:200">
-              <li>Implemented the model twice, independently, in <strong>Python (pandas)</strong> and <strong>Excel</strong>, and cross-referenced both against all 135 experimental trials.</li>
-              <li>Used parity and residual plots to locate where the model fails: it <strong>underestimates near-complete removal</strong> (84% predicted against 97% measured, on average).</li>
-              <li>It also <strong>overestimates removal at pH 5.5</strong>, predicting up to 45% where the experiments measured 1%.</li>
-            </ul>
-
-            <a class="link" href="https://doi.org/10.1007/s11356-026-38209-6" target="_blank" rel="noopener" data-reveal style="--d:240">
+            <a class="link" href="https://doi.org/10.1007/s11356-026-38209-6" target="_blank" rel="noopener" data-reveal style="--d:200">
               Read the published study
               <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
             </a>
@@ -542,85 +478,90 @@
           <p class="section-head__index label"><span class="num">03</span><span>Skills</span></p>
           <div>
             <h2 class="section-head__title" id="skills-title">Technical skills</h2>
-            <p class="section-head__intro">Software, programming and laboratory methods used across my projects, research and coursework.</p>
           </div>
         </header>
 
         <div class="skills">
           <div class="skill-group" data-reveal>
-            <div class="skill-group__head"><h3>Process simulation</h3><span class="label num">A</span></div>
+            <h3>Process simulation</h3>
             <ul class="skill-list">
-              <li><span>DWSIM</span><span>Columns, Txy, Python API</span></li>
-              <li><span>Aspen HYSYS</span><span></span></li>
-              <li><span>Property-model selection</span><span>Wilson, NRTL, UNIQUAC</span></li>
-              <li><span>Pressure-swing distillation</span><span>Two-column design</span></li>
+              <li>DWSIM</li>
+              <li>Aspen HYSYS</li>
+              <li>Thermodynamic model selection</li>
             </ul>
           </div>
           <div class="skill-group" data-reveal style="--d:60">
-            <div class="skill-group__head"><h3>Programming</h3><span class="label num">B</span></div>
+            <h3>Programming</h3>
             <ul class="skill-list">
-              <li><span>Python</span><span>pandas, NumPy, matplotlib</span></li>
-              <li><span>R</span><span>tidyverse, ggplot2</span></li>
-              <li><span>SQL</span><span>SQLite</span></li>
-              <li><span>MATLAB</span><span></span></li>
-              <li><span>C</span><span></span></li>
+              <li>Python (pandas, NumPy)</li>
+              <li>R (tidyverse, ggplot2)</li>
+              <li>SQL, MATLAB, C</li>
+              <li>Git and GitHub</li>
             </ul>
           </div>
           <div class="skill-group" data-reveal style="--d:120">
-            <div class="skill-group__head"><h3>Data and statistics</h3><span class="label num">C</span></div>
+            <h3>Data analysis</h3>
             <ul class="skill-list">
-              <li><span>Cleaning and validating large datasets</span><span>8.9M rows</span></li>
-              <li><span>Regression and model validation</span><span>Parity, residuals</span></li>
-              <li><span>Distribution fitting</span><span>AIC ranking</span></li>
-              <li><span>Block-bootstrap intervals</span><span>95% ranges</span></li>
-              <li><span>Design of experiments</span><span>2<sup>2</sup> factorial</span></li>
+              <li>Regression and model validation</li>
+              <li>Distribution fitting</li>
+              <li>Design of experiments</li>
             </ul>
           </div>
-          <div class="skill-group" data-reveal>
-            <div class="skill-group__head"><h3>Laboratory</h3><span class="label num">D</span></div>
+          <div class="skill-group" data-reveal style="--d:180">
+            <h3>Lab and safety</h3>
             <ul class="skill-list">
-              <li><span>Fractional distillation</span><span></span></li>
-              <li><span>IR and NMR spectral interpretation</span><span></span></li>
-              <li><span>TLC and column chromatography</span><span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal style="--d:60">
-            <div class="skill-group__head"><h3>Process safety</h3><span class="label num">E</span></div>
-            <ul class="skill-list">
-              <li><span>CCPS Process Safety Fundamentals</span><span>AIChE</span></li>
-              <li><span>SAChE courses completed</span><span>24 of 24</span></li>
-              <li><span>Toxicology and reactivity</span><span></span></li>
-              <li><span>Fire and explosion hazards</span><span></span></li>
-              <li><span>Source models</span><span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal style="--d:120">
-            <div class="skill-group__head"><h3>Tools and reporting</h3><span class="label num">F</span></div>
-            <ul class="skill-list">
-              <li><span>Git and GitHub</span><span></span></li>
-              <li><span>Excel</span><span></span></li>
-              <li><span>LaTeX and R Markdown</span><span>Technical reports</span></li>
-              <li><span>Adobe After Effects</span><span>Motion design</span></li>
+              <li>Fractional distillation</li>
+              <li>IR and NMR interpretation</li>
+              <li>TLC and chromatography</li>
+              <li>CCPS process safety</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Credentials -->
-    <section class="section section--raised" id="credentials" aria-labelledby="credentials-title">
+    <!-- Education -->
+    <section class="section" id="education" aria-labelledby="education-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-head__index label"><span class="num">04</span><span>Credentials</span></p>
+          <p class="section-head__index label"><span class="num">04</span><span>Education</span></p>
           <div>
-            <h2 class="section-head__title" id="credentials-title">Certifications</h2>
+            <h2 class="section-head__title" id="education-title">American University of the Middle East</h2>
+            <p class="section-head__intro">B.S. Chemical Engineering, expected June 2028.</p>
           </div>
         </header>
 
-        <ul class="creds">
+        <div class="edu">
+          <div class="edu__block" data-reveal>
+            <span class="label">Relevant coursework</span>
+            <ul class="coursework">
+              <li class="tag">Design of Staged Separation Processes</li>
+              <li class="tag">Thermodynamics</li>
+              <li class="tag">Fluid Mechanics</li>
+              <li class="tag">Physical Chemistry</li>
+              <li class="tag">Statistical Modeling and Quality Enhancement</li>
+            </ul>
+          </div>
+
+          <aside class="edu__aside" data-reveal style="--d:120">
+            <div class="edu__gpa">
+              <span class="label">Cumulative GPA</span>
+              <span class="value">3.96<small>/ 4.0</small></span>
+            </div>
+            <ul class="edu__facts">
+              <li>Dean&rsquo;s Honor List, every semester</li>
+              <li>1st Place, Product Design and Marketing Pitch Competition</li>
+              <li>AIChE Student Member</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="edu__certs" id="credentials" data-reveal>
+          <span class="label">Certifications</span>
+          <ul class="creds">
           <li class="cred" data-reveal>
             <span class="cred__date label">Nov 2026</span>
-            <span class="cred__name">CCPS Process Safety Fundamentals Certificate (CCPSf)<span class="cred__note">Center for Chemical Process Safety</span></span>
+            <span class="cred__name">CCPS Process Safety Fundamentals (CCPSf)</span>
             <span class="cred__issuer">AIChE</span>
             <span class="cred__action"></span>
           </li>
@@ -635,7 +576,7 @@
           </li>
           <li class="cred" data-reveal style="--d:120">
             <span class="cred__date label">Sep 2026</span>
-            <span class="cred__name">IBM Data Analytics with Excel and R Professional Certificate</span>
+            <span class="cred__name">IBM Data Analytics with Excel and R</span>
             <span class="cred__issuer">IBM, via Coursera</span>
             <a class="cred__action link" href="https://coursera.org/verify/professional-cert/7EM5YWBKPGGF" target="_blank" rel="noopener" aria-label="Verify the IBM Data Analytics with Excel and R Professional Certificate">
               Verify
@@ -644,7 +585,7 @@
           </li>
           <li class="cred" data-reveal style="--d:180">
             <span class="cred__date label">Apr 2026</span>
-            <span class="cred__name">Microsoft Python Development Professional Certificate</span>
+            <span class="cred__name">Microsoft Python Development</span>
             <span class="cred__issuer">Microsoft, via Coursera</span>
             <a class="cred__action link" href="https://coursera.org/verify/professional-cert/HGZZQDISK2XL" target="_blank" rel="noopener" aria-label="Verify the Microsoft Python Development Professional Certificate">
               Verify
@@ -652,56 +593,6 @@
             </a>
           </li>
         </ul>
-        <p class="creds-extra" data-reveal>Also completed: <span>MathWorks MATLAB Onramp</span> and <span>Statistics Onramp</span>.</p>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section class="section" id="education" aria-labelledby="education-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="section-head__index label"><span class="num">05</span><span>Education</span></p>
-          <div>
-            <h2 class="section-head__title" id="education-title">American University of the Middle East</h2>
-            <p class="section-head__intro">Bachelor of Science in Chemical Engineering. Egaila, Kuwait. Expected June 2028.</p>
-          </div>
-        </header>
-
-        <div class="edu">
-          <div>
-            <div class="edu__block" data-reveal>
-              <span class="label">Relevant coursework</span>
-              <ul class="coursework">
-                <li class="tag">Design of Staged Separation Processes</li>
-                <li class="tag">Thermodynamics</li>
-                <li class="tag">Fluid Mechanics</li>
-                <li class="tag">Physical Chemistry</li>
-                <li class="tag">Statistical Modeling and Quality Enhancement</li>
-                <li class="tag">Differential Equations</li>
-              </ul>
-            </div>
-            <div class="edu__block" data-reveal style="--d:60">
-              <span class="label">Honors and activities</span>
-              <ul class="edu__facts">
-                <li><span class="label">Honors</span><span>Dean&rsquo;s Honor List, 4 of 4 semesters</span></li>
-                <li><span class="label">Award</span><span>1st Place, Product Design and Marketing Pitch Competition, AUM</span></li>
-                <li><span class="label">Affiliation</span><span>AIChE Student Member</span></li>
-                <li><span class="label">Club</span><span>Green Energy Club, Hydrogen car team</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <aside class="edu__aside" data-reveal style="--d:120">
-            <div class="edu__gpa">
-              <span class="label">Cumulative GPA</span>
-              <span class="value">3.96<small>/ 4.0</small></span>
-            </div>
-            <dl class="edu__facts">
-              <div><dt class="label">Degree</dt><dd>B.S. Chemical Engineering</dd></div>
-              <div><dt class="label">Standing</dt><dd>Third year</dd></div>
-              <div><dt class="label">Graduation</dt><dd>June 2028</dd></div>
-            </dl>
-          </aside>
         </div>
       </div>
     </section>
@@ -710,7 +601,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="section-head contact__head">
-          <p class="section-head__index label" data-reveal><span class="num">06</span><span>Contact</span></p>
+          <p class="section-head__index label" data-reveal><span class="num">05</span><span>Contact</span></p>
           <div>
             <h2 class="contact__title" id="contact-title" data-reveal style="--d:60">Open to summer 2027 internships in chemical and process engineering.</h2>
             <div data-reveal style="--d:120">

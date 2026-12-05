@@ -49,7 +49,6 @@
           <li><a class="nav__link is-active" href="../../#work">Work</a></li>
           <li><a class="nav__link" href="../../#research">Research</a></li>
           <li><a class="nav__link" href="../../#skills">Skills</a></li>
-          <li><a class="nav__link" href="../../#credentials">Credentials</a></li>
           <li><a class="nav__link" href="../../#education">Education</a></li>
           <li><a class="nav__link" href="../../#contact">Contact</a></li>
           <li><a class="btn btn--small" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
@@ -66,9 +65,8 @@
       <li><a href="../../#work"><span class="label">01</span>Work</a></li>
       <li><a href="../../#research"><span class="label">02</span>Research</a></li>
       <li><a href="../../#skills"><span class="label">03</span>Skills</a></li>
-      <li><a href="../../#credentials"><span class="label">04</span>Credentials</a></li>
-      <li><a href="../../#education"><span class="label">05</span>Education</a></li>
-      <li><a href="../../#contact"><span class="label">06</span>Contact</a></li>
+      <li><a href="../../#education"><span class="label">04</span>Education</a></li>
+      <li><a href="../../#contact"><span class="label">05</span>Contact</a></li>
     </ul>
     <div class="menu__foot">
       <a class="link" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -123,20 +121,16 @@
     <section class="container" aria-label="Key results">
       <dl class="kpis" data-reveal>
         <div class="kpi">
-          <dt class="visually-hidden">Clean records</dt>
-          <dd><span class="metric__value">5.56M</span><span class="metric__label">Records kept from 8.93M raw daily rows after cleaning</span></dd>
+          <dt class="visually-hidden">Records</dt>
+          <dd><span class="metric__value">8.9M</span><span class="metric__label">Raw EPA records cleaned to 5.56M</span></dd>
         </div>
         <div class="kpi">
           <dt class="visually-hidden">Design values</dt>
-          <dd><span class="metric__value">61 / 66</span><span class="metric__label">Ozone design values matching EPA exactly under 40 CFR 50, App. U</span></dd>
-        </div>
-        <div class="kpi">
-          <dt class="visually-hidden">NO2 gap</dt>
-          <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">Ship Channel NO<sub>2</sub> over the rest of Houston (95% range 0.81 to 1.41)</span></dd>
+          <dd><span class="metric__value">61/66</span><span class="metric__label">Ozone design values matching EPA exactly</span></dd>
         </div>
         <div class="kpi">
           <dt class="visually-hidden">Ox balance</dt>
-          <dd><span class="metric__value">52%</span><span class="metric__label">Of the ozone gap closed by the O<sub>x</sub> balance, 99% without Harvard Street</span></dd>
+          <dd><span class="metric__value">52%</span><span class="metric__label">Of the ozone gap closed by the O<sub>x</sub> balance</span></dd>
         </div>
       </dl>
     </section>
@@ -149,8 +143,7 @@
           <li><a href="#data"><span class="mono">02</span>Data and validation</a></li>
           <li><a href="#findings"><span class="mono">03</span>Findings</a></li>
           <li><a href="#conclusions"><span class="mono">04</span>Conclusions</a></li>
-          <li><a href="#engineering"><span class="mono">05</span>Engineering basis</a></li>
-          <li><a href="#limitations"><span class="mono">06</span>Limitations</a></li>
+          <li><a href="#limitations"><span class="mono">05</span>Limitations</a></li>
         </ol>
       </aside>
 
@@ -160,15 +153,14 @@
           <p class="cs-section__label label" data-reveal><span class="num">01</span><span>Question</span></p>
           <h2 id="question-title" data-reveal>Is the air different next to the refineries?</h2>
           <div class="prose" data-reveal>
-            <p>How do pollutant levels and NAAQS compliance near the Houston Ship Channel, lined with refineries and chemical plants in east Harris County, compare with the rest of Harris County and with Dallas-Fort Worth?</p>
-            <p>Ship Channel sites are Harris County monitors within <strong>7.5 km of the channel</strong>. Comparing within Houston keeps the weather about the same, and Dallas-Fort Worth helps separate an industrial signal from general city pollution. The study covers PM<sub>2.5</sub>, ozone, NO<sub>2</sub>, SO<sub>2</sub> and CO nationally, and adds hourly pollutant and weather data for 16 monitors at 9 case-study sites.</p>
+            <p>How does air near the Houston Ship Channel, lined with refineries and chemical plants, compare with the rest of Houston and with Dallas-Fort Worth? Ship Channel sites are monitors within <strong>7.5 km of the channel</strong>. Comparing within Houston holds the weather roughly constant, and Dallas-Fort Worth separates an industrial signal from general city pollution.</p>
           </div>
 
           <figure class="figure" data-reveal>
             <button class="plate zoomable" type="button" data-zoom="../../assets/img/aqs-case-study-sites.webp" aria-label="Enlarge figure: case-study monitor map" style="display:block;width:100%;border:0">
               <img src="../../assets/img/aqs-case-study-sites.webp" alt="Two maps. Houston shows seven monitoring sites, with Clinton, Houston East, Park Place and Deer Park number 2 inside a shaded band within 7.5 km of the Ship Channel, and Harvard Street, Bayland Park and Croquet outside it. Dallas-Fort Worth shows Grapevine Fairway and Dallas Redbird." width="1800" height="969" loading="lazy" decoding="async">
             </button>
-            <figcaption><span class="label">Fig. 01</span><span>Original project figure. Case-study monitors; the shaded band marks the 7.5 km Ship Channel cutoff. Channel shape from the USACE National Channel Framework.</span></figcaption>
+            <figcaption><span class="label">Fig. 01</span><span>Case-study monitors. Shaded: within 7.5 km of the Ship Channel.</span></figcaption>
           </figure>
         </section>
 
@@ -176,41 +168,40 @@
         <section class="cs-section" id="data" aria-labelledby="data-title">
           <p class="cs-section__label label" data-reveal><span class="num">02</span><span>Data and validation</span></p>
           <h2 id="data-title" data-reveal>From 8.9 million raw rows to a checked dataset</h2>
-          <div class="prose" data-reveal>
-            <p>An R pipeline imports EPA AirData files, cleans them, and saves checkpoints that every later step reads. Groups are compared on the same day or hour with <strong>95% block-bootstrap ranges</strong>, and every result is rerun under each robustness check that applies.</p>
-          </div>
 
           <ol class="steps" data-reveal>
             <li class="step">
-              <span class="label">Phase 1, import</span>
+              <span class="label">Import</span>
               <span class="step__value">8,930,992</span>
-              <p>Raw daily records for five pollutants nationwide, 2021 to 2025.</p>
+              <p>Raw daily records, five pollutants</p>
             </li>
             <li class="step">
-              <span class="label">Phase 1, clean</span>
+              <span class="label">Clean</span>
               <span class="step__value">5,557,574</span>
-              <p>Rows kept. Most of the 37.8% removed were repeat summaries of the same monitor and day.</p>
+              <p>Rows kept after removing repeats</p>
             </li>
             <li class="step">
-              <span class="label">Phases 2 and 3</span>
+              <span class="label">Case study</span>
               <span class="step__value">661,545</span>
-              <p>Case-study monitor-hours with pollutants and weather, plus distribution fits.</p>
+              <p>Monitor-hours with weather</p>
             </li>
             <li class="step">
-              <span class="label">Phase 4, report</span>
+              <span class="label">Report</span>
               <span class="step__value">29 pages</span>
-              <p>R Markdown report, 43 figures. The knit stops if any headline number is missing.</p>
+              <p>R Markdown, 43 figures</p>
             </li>
           </ol>
 
-          <h3 data-reveal>Validation</h3>
           <ul class="bullets prose" data-reveal>
-            <li>Ozone design values recomputed under 40 CFR Part 50, Appendix U match EPA&rsquo;s official file at <strong>61 of 66 site-windows</strong>; each miss is 0.001 ppm low.</li>
+            <li>Ozone design values recomputed under 40 CFR Part 50, Appendix U match EPA&rsquo;s file at <strong>61 of 66 site-windows</strong>; each miss is 0.001 ppm low.</li>
             <li>The hourly data rebuild all <strong>27,747 daily maximums</strong> exactly.</li>
-            <li>Methods are checked against EPA&rsquo;s FRM/FEM table, and 313,057 raw T640/T640X PM<sub>2.5</sub> rows were replaced by EPA&rsquo;s corrected versions.</li>
-            <li>22 sourced events (smoke, dust, storms) are labelled under one rule that a script rechecks.</li>
-            <li>Named assertions, a data dictionary and checkpoint MD5 hashes guard each step. A site move, a method change and five sensor replacements are checked against neighbours and flagged.</li>
           </ul>
+
+          <div class="equation" data-reveal>
+            <span class="label">Ozone design value, Houston Aldine, 2023 to 2025</span>
+            <span class="eq">DV = trunc[(0.078 + 0.097 + 0.073) / 3] = 0.082 ppm</span>
+            <span class="eq eq--note">matches EPA; standard 0.070 ppm</span>
+          </div>
         </section>
 
         <!-- 03 -->
@@ -218,55 +209,34 @@
           <p class="cs-section__label label" data-reveal><span class="num">03</span><span>Findings</span></p>
           <h2 id="findings-title" data-reveal>More NO<sub>2</sub>, less ozone, year after year</h2>
           <div class="prose" data-reveal>
-            <p>On the same days, the Ship Channel runs <strong>1.15 ppb above</strong> the rest of Houston in NO<sub>2</sub> (95% range 0.81 to 1.41), in every year, at all 24 hours and under every check, consistent with nearby NO<sub>x</sub> sources. Ozone runs <strong>0.97 ppb lower</strong>, and Houston as a whole sits 4.0 ppb below Dallas-Fort Worth. SO<sub>2</sub> and PM<sub>2.5</sub> show no useful gap.</p>
+            <p>On the same days, NO<sub>2</sub> near the channel runs <strong>1.15 ppb above</strong> the rest of Houston in every year, consistent with nearby NO<sub>x</sub> sources. Ozone runs <strong>0.97 ppb lower</strong>.</p>
           </div>
 
           <figure class="figure" data-reveal>
             <div class="panel">
               <div class="panel__body">
                 <p class="chart-title">NO<sub>2</sub> higher and ozone lower near the channel in every year</p>
-                <p class="chart-sub">Median same-day difference, Ship Channel minus the rest of Houston, with 95% block-bootstrap ranges</p>
+                <p class="chart-sub">Median same-day difference, Ship Channel minus the rest of Houston, with 95% ranges</p>
                 <div data-chart="aqs-years"></div>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 02</span><span>Daily data, five-year sites. In 2023 the ozone range reaches zero. Data: <code>case_study_paired_differences.csv</code>.</span></figcaption>
+            <figcaption><span class="label">Fig. 02</span><span>Data: <code>case_study_paired_differences.csv</code>.</span></figcaption>
           </figure>
 
-          <h3 data-reveal>Why ozone is lower: the O<sub>x</sub> balance</h3>
           <div class="prose" data-reveal>
-            <p>Fresh NO from combustion reacts with ozone to form NO<sub>2</sub>. If this titration explains the ozone deficit, the sum O<sub>x</sub> = O<sub>3</sub> + NO<sub>2</sub> should show a much smaller gap than ozone alone. It does: O<sub>x</sub> closes <strong>52%</strong> of the Ship Channel&rsquo;s ozone gap over the year, and <strong>99%</strong> without Harvard Street, the Houston other site nearest the channel. The rest shows up in wind from the channel, consistent with ozone forming downwind.</p>
+            <p>Fresh NO reacts with ozone to form NO<sub>2</sub>, so if titration explains the deficit, O<sub>x</sub> = O<sub>3</sub> + NO<sub>2</sub> should show a smaller gap. It does: O<sub>x</sub> closes <strong>52%</strong> of the ozone gap, and <strong>99%</strong> without Harvard Street, the comparison site nearest the channel.</p>
           </div>
 
           <figure class="figure" data-reveal>
             <div class="panel">
               <div class="panel__body">
                 <p class="chart-title">Adding NO<sub>2</sub> back to ozone closes much of the gap</p>
-                <p class="chart-sub">Hourly gap, Ship Channel minus Houston other (ppb), ordinary hours with both pollutants at the same site</p>
+                <p class="chart-sub">Hourly gap, Ship Channel minus the rest of Houston (ppb)</p>
                 <div data-chart="aqs-hourly"></div>
               </div>
             </div>
-            <figcaption><span class="label">Fig. 03</span><span>Two sites per group, each group the mean of its sites. Data: <code>case_study_ox_hour_gaps.csv</code>.</span></figcaption>
+            <figcaption><span class="label">Fig. 03</span><span>Data: <code>case_study_ox_hour_gaps.csv</code>.</span></figcaption>
           </figure>
-
-          <figure class="figure" data-reveal>
-            <div class="panel">
-              <div class="panel__body">
-                <p class="chart-title">The O<sub>x</sub> result holds under every check</p>
-                <p class="chart-sub">Share of the ozone gap closed by O<sub>x</sub>, all year</p>
-                <div data-chart="aqs-ox-share"></div>
-              </div>
-            </div>
-            <figcaption><span class="label">Fig. 04</span><span>Data: <code>case_study_ox_checks.csv</code>.</span></figcaption>
-          </figure>
-
-          <h3 data-reveal>Other results</h3>
-          <ul class="bullets prose" data-reveal>
-            <li><strong>SO<sub>2</sub> spikes</strong> (an hour at 5 ppb or more) last about an hour and rarely hit two sites at once, consistent with local plumes.</li>
-            <li><strong>Calm air.</strong> Houston is calm 4 to 6 times as often as Dallas-Fort Worth, and calm hours carry 3.0 to 6.8 ppb more NO<sub>2</sub> and 3.8 to 9.0 ppb less ozone on average than windy hours at the same site, hour and month.</li>
-            <li><strong>National screening.</strong> In 2023, 42.7% of five-year ozone sites and 39.0% of annual PM<sub>2.5</sub> sites were above the standard. Smoke, dust and storm days hold 39.9% of PM<sub>2.5</sub> exceedance days.</li>
-            <li><strong>Rankings.</strong> Houston and Dallas-Fort Worth rank 6th and 8th of 353 metros with an ozone exceedance, by exceedance site-days.</li>
-            <li><strong>Distributions.</strong> Lognormal, gamma and Weibull fits ranked by AIC: a lognormal wins at most SO<sub>2</sub> (188 of 249) and CO (82 of 132) sites, yet best-fit curves land within 25% of the actual top 1% of days at only 23% to 32% of sites.</li>
-          </ul>
         </section>
 
         <!-- 04 -->
@@ -302,7 +272,7 @@
 
           <div class="callout" data-reveal>
             <span class="label">Compliance</span>
-            <p>Lower ozone near the channel does not bring it into compliance: all <strong>22 case-study ozone sites</strong>, Ship Channel sites included, are above the 0.070 ppm standard for 2023 to 2025.</p>
+            <p>All <strong>22 case-study ozone sites</strong>, Ship Channel sites included, are above the 0.070 ppm standard for 2023 to 2025.</p>
           </div>
 
           <a class="report-card" href="https://github.com/Yousef-sham5/houston-dfw-air-quality/blob/main/houston_dfw_air_quality.pdf" target="_blank" rel="noopener" data-reveal>
@@ -320,47 +290,15 @@
         </section>
 
         <!-- 05 -->
-        <section class="cs-section" id="engineering" aria-labelledby="engineering-title">
-          <p class="cs-section__label label" data-reveal><span class="num">05</span><span>Engineering basis</span></p>
-          <h2 id="engineering-title" data-reveal>The chemistry and regulation behind the numbers</h2>
-
-          <div class="equation" data-reveal>
-            <span class="label">Unit conversion, ideal gas law at 25 &deg;C and 1 atm</span>
-            <span class="eq">C (&micro;g/m&sup3;) = C (ppb) &times; M / 24.465</span>
-            <span class="eq eq--note">where RT/P = 24.465 L/mol</span>
-          </div>
-
-          <div class="equation" data-reveal>
-            <span class="label">Titration of ozone by fresh NO, and the O<sub>x</sub> balance</span>
-            <span class="eq">NO + O<sub>3</sub> &rarr; NO<sub>2</sub> + O<sub>2</sub></span>
-            <span class="eq">O<sub>x</sub> = O<sub>3</sub> + NO<sub>2</sub></span>
-            <span class="eq eq--note">O<sub>x</sub> is unchanged by titration</span>
-          </div>
-
-          <div class="equation" data-reveal>
-            <span class="label">Ozone design value, Houston Aldine, 2023 to 2025</span>
-            <span class="eq">DV = trunc[(0.078 + 0.097 + 0.073) / 3] = 0.082 ppm</span>
-            <span class="eq eq--note">matches EPA&rsquo;s file; standard 0.070 ppm</span>
-          </div>
-
-          <div class="prose" data-reveal>
-            <p>The design value averages three annual fourth-highest daily maximum 8-hour ozone concentrations and truncates to three decimals, as 40 CFR Part 50, Appendix U requires.</p>
-          </div>
-        </section>
-
-        <!-- 06 -->
         <section class="cs-section" id="limitations" aria-labelledby="limitations-title">
-          <p class="cs-section__label label" data-reveal><span class="num">06</span><span>Limitations</span></p>
+          <p class="cs-section__label label" data-reveal><span class="num">05</span><span>Limitations</span></p>
           <h2 id="limitations-title" data-reveal>What this study does not show</h2>
           <ul class="bullets prose" data-reveal>
-            <li>Five years is too short to separate a trend from year-to-year weather, so the project does not test trends.</li>
-            <li>The network changed: from 2021 to 2025, PM<sub>2.5</sub> rows grew 23.6% while SO<sub>2</sub> and CO rows fell about 18%, so levels use five-year sites only.</li>
-            <li>Distance to the channel stands in for distance to the plants along it, and wind direction alone does not prove a source.</li>
-            <li>Each hourly group has two ozone and NO<sub>2</sub> sites, so the hourly results describe those sites.</li>
-            <li>Without NO or NO<sub>x</sub> data, the part of the ozone gap that O<sub>x</sub> leaves unexplained cannot be split into local and regional parts.</li>
-            <li>Dozens of ranges are reported without multiple-comparison correction, so results that hold under every check are the safest to cite.</li>
+            <li>Five years is too short to separate a trend from year-to-year weather, so trends are not tested.</li>
+            <li>Distance to the channel stands in for distance to the plants, and wind direction alone does not prove a source.</li>
+            <li>Each hourly group has two sites, so the hourly results describe those sites.</li>
           </ul>
-          <p class="chart-sub" data-reveal style="margin-top:32px">Data: U.S. EPA Air Quality System (AQS), AirData files dated 25 June 2026. Public domain.</p>
+          <p class="chart-sub" data-reveal style="margin-top:24px">Data: U.S. EPA Air Quality System, AirData files dated 25 June 2026.</p>
         </section>
       </article>
     </div>
