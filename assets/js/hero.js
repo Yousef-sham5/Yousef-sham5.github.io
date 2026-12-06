@@ -120,9 +120,9 @@
 
     var defs = make("defs", {}, svg);
     var glow = make("radialGradient", { id: "txy-glow" }, defs);
-    make("stop", { offset: "0%", "stop-color": "#ff7a1a", "stop-opacity": "0.55" }, glow);
-    make("stop", { offset: "45%", "stop-color": "#e8651a", "stop-opacity": "0.14" }, glow);
-    make("stop", { offset: "100%", "stop-color": "#e8651a", "stop-opacity": "0" }, glow);
+    make("stop", { offset: "0%", "stop-color": "#cc6329", "stop-opacity": "0.55" }, glow);
+    make("stop", { offset: "45%", "stop-color": "#cc6329", "stop-opacity": "0.14" }, glow);
+    make("stop", { offset: "100%", "stop-color": "#cc6329", "stop-opacity": "0" }, glow);
     var lens = make("linearGradient", { id: "txy-lens", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
     make("stop", { offset: "0%", "stop-color": "#6fd3c4", "stop-opacity": "0.16" }, lens);
     make("stop", { offset: "100%", "stop-color": "#116466", "stop-opacity": "0.04" }, lens);
@@ -184,17 +184,17 @@
       fill: "none", stroke: "#6fd3c4", "stroke-width": 2, "stroke-linejoin": "round"
     }, svg);
 
-    nodes.guideX = make("line", { stroke: "rgba(255,122,26,0.35)", "stroke-width": 1, "stroke-dasharray": "2 4" }, svg);
-    nodes.guideY = make("line", { stroke: "rgba(255,122,26,0.35)", "stroke-width": 1, "stroke-dasharray": "2 4" }, svg);
+    nodes.guideX = make("line", { stroke: "rgba(204,99,41,0.35)", "stroke-width": 1, "stroke-dasharray": "2 4" }, svg);
+    nodes.guideY = make("line", { stroke: "rgba(204,99,41,0.35)", "stroke-width": 1, "stroke-dasharray": "2 4" }, svg);
     nodes.glow = make("circle", { r: small ? 26 : 34, fill: "url(#txy-glow)" }, svg);
-    nodes.dot = make("circle", { r: 4.5, fill: "#ff7a1a", stroke: "#0b1110", "stroke-width": 2 }, svg);
+    nodes.dot = make("circle", { r: 4.5, fill: "#cc6329", stroke: "#0b1110", "stroke-width": 2 }, svg);
 
     // Key
     var key = make("g", { transform: "translate(" + (M.l + 14) + "," + (M.t + 16) + ")" }, svg);
     var items = [
       { t: "Bubble point", c: "#6fd3c4", type: "line", w: 2 },
       { t: "Dew point", c: "#d1e8e2", type: "line", w: 1.5 },
-      { t: "Azeotrope", c: "#ff7a1a", type: "dot" }
+      { t: "Azeotrope", c: "#cc6329", type: "dot" }
     ];
     items.forEach(function (it, i) {
       var g = make("g", { transform: "translate(0," + i * 18 + ")" }, key);
