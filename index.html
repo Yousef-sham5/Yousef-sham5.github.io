@@ -152,6 +152,19 @@
 
     </section>
 
+    <!-- About -->
+    <section class="section section--tight" id="about" aria-label="About">
+      <div class="container">
+        <div class="section-head about">
+        <p class="section-head__index label" data-reveal>About</p>
+        <div>
+          <p class="about__text" data-reveal style="--d:60">I&rsquo;m a third-year chemical engineering student in Kuwait, most interested in <strong>separations, process simulation and pharmaceutical manufacturing</strong>. My projects follow one habit: reproduce a published or official result before building on it.</p>
+          <p class="about__note" data-reveal style="--d:120">AIChE student member and part of the Green Energy Club&rsquo;s hydrogen car team.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
@@ -159,6 +172,7 @@
           <p class="section-head__index label">Work</p>
           <div>
             <h2 class="section-head__title" id="work-title">Selected projects</h2>
+            <p class="section-head__intro">Two independent projects, each checked against published or regulatory data. Code, data and full write-ups are on GitHub.</p>
           </div>
         </header>
 
@@ -169,7 +183,7 @@
               <p class="project__index label" data-reveal>Process simulation &middot; Nov 2026</p>
               <h3 class="project__title" id="p1-title" data-reveal style="--d:60"><a href="projects/thf-solvent-recovery/">Pharmaceutical Solvent Recovery</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">THF-water pressure-swing distillation</p>
-              <p class="project__summary" data-reveal style="--d:140">THF and water form an azeotrope, so one column cannot separate them. I mapped how pressure moves the azeotrope, ran 162 DWSIM simulations from Python, and designed the two-column process that recovers both above 99.9 mol%.</p>
+              <p class="project__summary" data-reveal style="--d:140">THF and water form an azeotrope, so one column cannot separate them. I checked which thermodynamic model reproduces published data, mapped how pressure moves the azeotrope, ran 162 DWSIM simulations from Python, and designed the two-column process that recovers both above 99.9 mol%.</p>
 
               <dl class="metrics" data-reveal style="--d:180">
                 <div class="metric">
@@ -185,6 +199,11 @@
                   <dd><span class="metric__value">6.1%</span><span class="metric__label">Lower duty at 2 bar than 1 atm</span></dd>
                 </div>
               </dl>
+
+              <div class="project__tools" data-reveal style="--d:200">
+                <span class="label">Tools</span>
+                <p>DWSIM, Python, SQLite, SQL</p>
+              </div>
 
               <div class="project__links" data-reveal style="--d:220">
                 <a class="btn" href="projects/thf-solvent-recovery/">
@@ -326,7 +345,7 @@
               <p class="project__index label" data-reveal>Environmental data &middot; Nov 2026</p>
               <h3 class="project__title" id="p2-title" data-reveal style="--d:60"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">EPA Air Quality System data, 2021 to 2025</p>
-              <p class="project__summary" data-reveal style="--d:140">An R pipeline over 8.9 million EPA records comparing air near the refinery-lined Houston Ship Channel with the rest of Houston and Dallas-Fort Worth, written up as a 29-page technical report.</p>
+              <p class="project__summary" data-reveal style="--d:140">An R pipeline over 8.9 million EPA records comparing air near the refinery-lined Houston Ship Channel with the rest of Houston and Dallas-Fort Worth. It is validated against EPA&rsquo;s own ozone design values and written up as a 29-page technical report.</p>
 
               <dl class="metrics" data-reveal style="--d:180">
                 <div class="metric">
@@ -342,6 +361,11 @@
                   <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">NO<sub>2</sub> near the channel, every year</span></dd>
                 </div>
               </dl>
+
+              <div class="project__tools" data-reveal style="--d:200">
+                <span class="label">Tools</span>
+                <p>R (tidyverse, ggplot2, fitdistrplus), R Markdown</p>
+              </div>
 
               <div class="project__links" data-reveal style="--d:220">
                 <a class="btn" href="projects/houston-air-quality/">
@@ -371,12 +395,17 @@
             <div class="project-minor__grid">
               <h3 class="project-minor__title" id="p3-title" data-reveal style="--d:60">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
               <div data-reveal style="--d:120">
-                <p>Built the fuel cell drivetrain for a Green Energy Club car whose stopping distance is set by reactant concentration, and demonstrated it to 30+ visitors at NEXUS 2026.</p>
+                <p>A Green Energy Club car whose stopping distance is set by reactant concentration. I built the fuel cell drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of the fuel cell mounts. We demonstrated it to 30+ visitors at NEXUS 2026 in Kuwait.</p>
                 <p class="project-minor__tools">MATLAB, 3D printing</p>
               </div>
             </div>
           </article>
         </div>
+
+        <a class="link link--muted work-more" href="https://github.com/Yousef-sham5" target="_blank" rel="noopener" data-reveal>
+          All repositories on GitHub
+          <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+        </a>
       </div>
     </section>
 
@@ -404,7 +433,7 @@
 
           <div>
             <h3 class="research__title" data-reveal style="--d:60">Validating a machine-learning model for photocatalytic dye removal</h3>
-            <p class="research__lead" data-reveal style="--d:120">I tested a published Ridge regression model that predicts azo dye removal from five process inputs (Halfadji and Obeid, <cite>Environ. Sci. Pollut. Res.</cite>, 2026), in Python and in Excel, against all 135 experimental trials. Parity and residual plots showed where it fails: near-complete removal and pH 5.5.</p>
+            <p class="research__lead" data-reveal style="--d:120">The published study pairs lab experiments and DFT calculations with regression on green Ag/TiO<sub>2</sub> photocatalysts that degrade Acid Orange 10 dye under white LED light (Halfadji and Obeid, <cite>Environ. Sci. Pollut. Res.</cite>, 2026). I tested its Ridge regression model, which predicts removal from five process inputs, in Python and in Excel against all 135 experimental trials.</p>
 
             <div class="research__stats" data-reveal style="--d:160">
               <div>
@@ -421,7 +450,12 @@
               </div>
             </div>
 
-            <a class="link" href="https://doi.org/10.1007/s11356-026-38209-6" target="_blank" rel="noopener" data-reveal style="--d:200">
+            <ul class="bullets" data-reveal style="--d:200">
+              <li>Parity and residual plots show it <strong>underestimates near-complete removal</strong>: 84% predicted against 97% measured, on average.</li>
+              <li>It <strong>overestimates removal at pH 5.5</strong>, predicting up to 45% where the experiments measured 1%.</li>
+            </ul>
+
+            <a class="link" href="https://doi.org/10.1007/s11356-026-38209-6" target="_blank" rel="noopener" data-reveal style="--d:240">
               Read the published study
               <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
             </a>
@@ -447,6 +481,7 @@
               <li>DWSIM</li>
               <li>Aspen HYSYS</li>
               <li>Thermodynamic model selection</li>
+              <li>Pressure-swing distillation</li>
             </ul>
           </div>
           <div class="skill-group" data-reveal style="--d:60">
@@ -456,13 +491,16 @@
               <li>R (tidyverse, ggplot2)</li>
               <li>SQL, MATLAB, C</li>
               <li>Git and GitHub</li>
+              <li>LaTeX and R Markdown</li>
             </ul>
           </div>
           <div class="skill-group" data-reveal style="--d:120">
             <h3>Data analysis</h3>
             <ul class="skill-list">
+              <li>Cleaning large datasets (8.9M rows)</li>
               <li>Regression and model validation</li>
               <li>Distribution fitting</li>
+              <li>Bootstrap confidence intervals</li>
               <li>Design of experiments</li>
             </ul>
           </div>
@@ -472,7 +510,8 @@
               <li>Fractional distillation</li>
               <li>IR and NMR interpretation</li>
               <li>TLC and chromatography</li>
-              <li>CCPS process safety</li>
+              <li>CCPS Process Safety Fundamentals</li>
+              <li>SAChE safety courses, 24 of 24</li>
             </ul>
           </div>
         </div>
@@ -499,6 +538,7 @@
               <li>Fluid Mechanics</li>
               <li>Physical Chemistry</li>
               <li>Statistical Modeling and Quality Enhancement</li>
+              <li>Differential Equations</li>
             </ul>
           </div>
 
@@ -511,6 +551,7 @@
               <li>Dean&rsquo;s Honor List, every semester</li>
               <li>1st Place, Product Design and Marketing Pitch Competition</li>
               <li>AIChE Student Member</li>
+              <li>Green Energy Club, hydrogen car team</li>
             </ul>
           </aside>
         </div>
@@ -552,6 +593,7 @@
             </a>
           </li>
         </ul>
+          <p class="creds-extra">Also completed MathWorks MATLAB Onramp and Statistics Onramp.</p>
         </div>
       </div>
     </section>

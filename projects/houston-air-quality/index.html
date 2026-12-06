@@ -170,6 +170,10 @@
             </li>
           </ol>
 
+          <div class="prose" data-reveal>
+            <p>The hourly data rebuild all <strong>27,747 daily maximums</strong> exactly.</p>
+          </div>
+
           <div class="equation" data-reveal>
             <span class="label">Ozone design value, Houston Aldine, 2023 to 2025</span>
             <span class="eq">DV = trunc[(0.078 + 0.097 + 0.073) / 3] = 0.082 ppm</span>
@@ -181,7 +185,22 @@
         <section class="cs-section" id="findings" aria-labelledby="findings-title">
           <h2 id="findings-title" data-reveal>More NO<sub>2</sub>, less ozone, year after year</h2>
           <div class="prose" data-reveal>
-            <p>On the same days, NO<sub>2</sub> near the channel runs <strong>1.15 ppb above</strong> the rest of Houston in every year, and ozone <strong>0.97 ppb lower</strong>. Adding NO<sub>2</sub> back to ozone (O<sub>x</sub>) closes <strong>52%</strong> of that gap, consistent with fresh NO consuming ozone.</p>
+            <p>On the same days, NO<sub>2</sub> near the channel runs <strong>1.15 ppb above</strong> the rest of Houston in every year, consistent with nearby NO<sub>x</sub> sources, and ozone runs <strong>0.97 ppb lower</strong>.</p>
+          </div>
+
+          <figure class="figure" data-reveal>
+            <div class="panel">
+              <div class="panel__body">
+                <p class="chart-title">NO<sub>2</sub> higher and ozone lower near the channel in every year</p>
+                <p class="chart-sub">Median same-day difference, Ship Channel minus the rest of Houston, with 95% ranges</p>
+                <div data-chart="aqs-years"></div>
+              </div>
+            </div>
+            <figcaption>Data: <code>case_study_paired_differences.csv</code>.</figcaption>
+          </figure>
+
+          <div class="prose" data-reveal>
+            <p>Adding NO<sub>2</sub> back to ozone (O<sub>x</sub>) closes <strong>52%</strong> of the ozone gap, consistent with fresh NO consuming ozone.</p>
           </div>
 
           <figure class="figure" data-reveal>

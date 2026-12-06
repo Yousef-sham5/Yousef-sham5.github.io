@@ -184,6 +184,17 @@
             </div>
           </div>
 
+          <figure class="figure" data-reveal>
+            <div class="panel">
+              <div class="panel__body">
+                <p class="chart-title">The azeotrope moves from 83.4 to 64.9 mol% THF between 1.013 and 8 bar</p>
+                <p class="chart-sub">Azeotrope composition by pressure, Wilson model in DWSIM, with the published reference points</p>
+                <div data-chart="thf-azeotrope"></div>
+              </div>
+            </div>
+            <figcaption>Data: <code>data/azeotrope_by_pressure.csv</code>.</figcaption>
+          </figure>
+
           <div class="prose" data-reveal>
             <p>Wilson also matches the IAPWS-IF97 steam tables at the water end (170.5 against 170.41 &deg;C at 8 bar) and the measured 1 atm azeotrope within 0.7 &deg;C.</p>
           </div>
@@ -332,7 +343,7 @@
           <h3 data-reveal>Limitations</h3>
           <ul class="bullets prose" data-reveal>
             <li>The reference is an Aspen Plus result, so the model check compares model with model.</li>
-            <li>The reflux grid is coarse, and only reboiler duty is compared: no sizing or cost.</li>
+            <li>The reflux grid is coarse, with nothing between 0.75 and 1, and only reboiler duty is compared: no sizing or cost.</li>
           </ul>
 
           <ol class="sources" data-reveal style="margin-top:28px">
