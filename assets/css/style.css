@@ -546,7 +546,7 @@ sup {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(48% 56% at 74% 46%, rgba(17, 100, 102, 0.32), transparent 72%), var(--bg);
+  background: radial-gradient(40% 40% at 10% 64%, rgba(184, 90, 38, 0.0800) 0%, rgba(184, 90, 38, 0.0656) 18%, rgba(184, 90, 38, 0.0464) 34%, rgba(184, 90, 38, 0.0272) 50%, rgba(184, 90, 38, 0.0128) 64%, rgba(184, 90, 38, 0.0040) 78%, rgba(184, 90, 38, 0.0000) 90%), radial-gradient(48% 56% at 74% 46%, rgba(17, 100, 102, 0.32), transparent 72%), var(--bg);
 }
 
 .hero__grid {
@@ -1427,7 +1427,7 @@ a.panel:hover,
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(50% 70% at 85% 100%, rgba(17, 100, 102, 0.28), transparent 70%);
+  background: radial-gradient(40% 46% at 6% 54%, rgba(184, 90, 38, 0.0700) 0%, rgba(184, 90, 38, 0.0574) 18%, rgba(184, 90, 38, 0.0406) 34%, rgba(184, 90, 38, 0.0238) 50%, rgba(184, 90, 38, 0.0112) 64%, rgba(184, 90, 38, 0.0035) 78%, rgba(184, 90, 38, 0.0000) 90%), radial-gradient(50% 70% at 85% 100%, rgba(17, 100, 102, 0.28), transparent 70%);
   pointer-events: none;
 }
 
