@@ -546,7 +546,7 @@ sup {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(48% 56% at 74% 46%, rgba(17, 100, 102, 0.32), transparent 72%), radial-gradient(22% 26% at 82% 60%, rgba(184, 90, 38, 0.05), transparent 70%), var(--bg);
+  background: radial-gradient(48% 56% at 74% 46%, rgba(17, 100, 102, 0.32), transparent 72%), var(--bg);
 }
 
 .hero__grid {
@@ -572,12 +572,6 @@ sup {
 
 .hero__title .dim {
   color: var(--ink-2);
-}
-
-.name-dot {
-  display: inline !important;
-  color: var(--peach);
-  text-shadow: 0 0 22px rgba(184, 90, 38, 0.3);
 }
 
 .hero__lead {
@@ -727,7 +721,7 @@ sup {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--peach);
+  background: var(--teal-bright);
   flex: none;
 }
 
@@ -787,7 +781,7 @@ sup {
 }
 
 .project__title a {
-  background-image: linear-gradient(var(--tan), var(--tan));
+  background-image: linear-gradient(var(--ink), var(--ink));
   background-size: 0% 1px;
   background-repeat: no-repeat;
   background-position: 0 96%;
@@ -857,14 +851,6 @@ sup {
   font-size: var(--fs-xs);
   line-height: 1.45;
   color: var(--ink-3);
-}
-
-.metric .metric__value {
-  color: var(--tan);
-}
-
-.kpi .metric__value {
-  color: var(--tan);
 }
 
 .about {
@@ -1163,7 +1149,7 @@ a.panel:hover,
 }
 
 .band-light .section-head__index::before {
-  background: var(--copper);
+  background: var(--teal-deep);
   box-shadow: none;
 }
 
@@ -1453,10 +1439,6 @@ a.panel:hover,
   margin-bottom: clamp(28px, 3.5vw, 44px);
 }
 
-.contact__title .accent {
-  color: var(--peach);
-}
-
 .contact__email {
   display: inline-flex;
   align-items: center;
@@ -1469,7 +1451,7 @@ a.panel:hover,
   padding-bottom: 10px;
   max-width: 100%;
   overflow-wrap: anywhere;
-  background-image: linear-gradient(var(--line-3), var(--line-3)), linear-gradient(90deg, var(--teal-bright), var(--peach));
+  background-image: linear-gradient(var(--line-3), var(--line-3)), linear-gradient(var(--tan), var(--tan));
   background-size: 100% 1px, 0% 1px;
   background-repeat: no-repeat;
   background-position: 0 100%, 0 100%;
