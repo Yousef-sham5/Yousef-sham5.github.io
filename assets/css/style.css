@@ -1120,7 +1120,7 @@ a.panel:hover,
    -------------------------------------------------------------------------- */
 
 .band-light {
-  background: var(--paper);
+  background: radial-gradient(46% 62% at 60% 46%, rgba(184, 90, 38, 0.1300) 0%, rgba(184, 90, 38, 0.1066) 18%, rgba(184, 90, 38, 0.0754) 34%, rgba(184, 90, 38, 0.0442) 50%, rgba(184, 90, 38, 0.0208) 64%, rgba(184, 90, 38, 0.0065) 78%, rgba(184, 90, 38, 0.0000) 90%), var(--paper);
   color: var(--paper-ink);
   color-scheme: light;
 }
