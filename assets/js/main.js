@@ -192,18 +192,6 @@
     });
   }
 
-  /* Soft light that follows the cursor across figure panels */
-  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-    var lit = document.querySelectorAll(".panel, .report-card");
-    Array.prototype.forEach.call(lit, function (el) {
-      el.addEventListener("pointermove", function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        el.style.setProperty("--my", (e.clientY - r.top) + "px");
-      });
-    });
-  }
-
   /* Year */
   var year = document.querySelectorAll("[data-year]");
   Array.prototype.forEach.call(year, function (el) {

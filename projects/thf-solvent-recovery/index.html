@@ -107,7 +107,7 @@
         </div>
         <div class="kpi">
           <dt class="visually-hidden">Design check</dt>
-          <dd><span class="metric__value">0.2%</span><span class="metric__label">LP column duty against the published design</span></dd>
+          <dd><span class="metric__value">0.2%</span><span class="metric__label">Low-pressure column duty vs the published design</span></dd>
         </div>
       </dl>
     </section>
@@ -126,17 +126,17 @@
       <article class="cs-content">
         <!-- 01 -->
         <section class="cs-section" id="overview" aria-labelledby="overview-title">
-          <h2 id="overview-title" data-reveal>A solvent that one column cannot purify</h2>
+          <h2 id="overview-title" data-reveal>Overview</h2>
           <div class="prose" data-reveal>
-            <p>THF is a common pharmaceutical solvent that comes back mixed with water. The pair forms a <strong>minimum-boiling azeotrope</strong> that moves with pressure, so two columns at different pressures can recover both. Basis: 2,000 kmol/h at 6 mol% THF, from Luyben&rsquo;s 2008 design.</p>
+            <p>THF is a common pharmaceutical solvent that often ends up mixed with water. The two form a <strong>minimum-boiling azeotrope</strong>, so one column can&rsquo;t produce pure THF. The azeotrope shifts with pressure, though, which is what pressure-swing distillation uses. Before designing that process, I mapped what a single column can do at each pressure. The basis is Luyben&rsquo;s 2008 design: 2,000 kmol/h of feed at 6 mol% THF.</p>
           </div>
         </section>
 
         <!-- 02 -->
         <section class="cs-section" id="model" aria-labelledby="model-title">
-          <h2 id="model-title" data-reveal>Checking the thermodynamics first</h2>
+          <h2 id="model-title" data-reveal>Model selection</h2>
           <div class="prose" data-reveal>
-            <p>A wrong property model still converges, and every result after it is quietly wrong. I tested DWSIM&rsquo;s models against a published azeotrope of 0.829 at 1.0 bar and 0.655 at 8.0 bar.</p>
+            <p>If the thermodynamic model is wrong, the column still converges and every result is quietly wrong, so I checked the azeotrope first. I compared DWSIM&rsquo;s models with a published azeotrope of 0.829 at 1.0 bar and 0.655 at 8.0 bar.</p>
           </div>
 
           <div class="spec-table" data-reveal>
@@ -196,15 +196,15 @@
           </figure>
 
           <div class="prose" data-reveal>
-            <p>Wilson also matches the IAPWS-IF97 steam tables at the water end (170.5 against 170.41 &deg;C at 8 bar) and the measured 1 atm azeotrope within 0.7 &deg;C.</p>
+            <p>I went with Wilson. It ties NRTL on composition without NRTL&rsquo;s false liquid split, and it also matches the steam tables at the water end (170.5 vs 170.41 &deg;C at 8 bar) and the measured 1 atm azeotrope (64.07 vs 63.43 &deg;C).</p>
           </div>
         </section>
 
         <!-- 03 -->
         <section class="cs-section" id="sweep" aria-labelledby="sweep-title">
-          <h2 id="sweep-title" data-reveal>162 simulations, driven from Python</h2>
+          <h2 id="sweep-title" data-reveal>Column sweep</h2>
           <div class="prose" data-reveal>
-            <p>A Python script ran 9 pressures, 9 reflux ratios and 2 stage counts through DWSIM&rsquo;s API into SQLite, with a THF balance check on every run. It reproduces 8 manual runs to every displayed digit.</p>
+            <p>I wrote a Python script that runs the column through DWSIM&rsquo;s API at 9 pressures, 9 reflux ratios and 2 stage counts, 162 runs in total. Every run, failures included, goes into SQLite with a THF balance check, and the sweep matches my 8 manual DWSIM runs to every displayed digit.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -220,17 +220,17 @@
 
           <ul class="bullets prose" data-reveal>
             <li><strong>Reflux past the plateau wastes energy.</strong> At 2 bar, reflux ratio 12 costs 5.9 times the duty of 0.75 for the last 0.1%.</li>
-            <li><strong>Pressure cuts both ways.</strong> Higher pressure reaches the plateau at lower reflux but needs more distillate. The two balance at 2 bar.</li>
+            <li><strong>Pressure has two competing effects.</strong> Higher pressure reaches the plateau at a lower reflux ratio but needs a larger distillate for the same recovery. They balance at 2 bar.</li>
           </ul>
 
-          <p class="result" data-reveal><strong>2,831 kW at 2 bar, 25 stages, reflux ratio 0.75</strong>: 6.1% below the best at 1.013 bar and 10.3% below the best at 8 bar.</p>
+          <p class="result" data-reveal>The lowest duty that reaches the plateau is <strong>2,831 kW at 2 bar, 25 stages and reflux ratio 0.75</strong>, which is 6.1% below the best at 1.013 bar and 10.3% below the best at 8 bar.</p>
         </section>
 
         <!-- 04 -->
         <section class="cs-section" id="design" aria-labelledby="design-title">
-          <h2 id="design-title" data-reveal>Two columns, two pure products</h2>
+          <h2 id="design-title" data-reveal>Pressure-swing design</h2>
           <div class="prose" data-reveal>
-            <p>Water leaves the bottom of a 1.1 bar column, and its distillate is pumped to 7.9 bar, where nearly pure THF leaves the bottom. Both products exceed 99.9 mol%, and the LP reboiler duty of <strong>24.53 MW is within 0.2%</strong> of the published 24.57 MW.</p>
+            <p>I then built the two-column process in DWSIM. Water leaves the bottom of the 1.1 bar column, and its distillate is pumped to 7.9 bar, where nearly pure THF leaves the bottom of the second column. I fixed the recycle at ChemSep&rsquo;s values instead of closing the loop. Both products come out above 99.9 mol%, and the low-pressure reboiler duty of <strong>24.53 MW is within 0.2%</strong> of ChemSep&rsquo;s published 24.57 MW.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -343,7 +343,7 @@
           <h3 data-reveal>Limitations</h3>
           <ul class="bullets prose" data-reveal>
             <li>The reference is an Aspen Plus result, so the model check compares model with model.</li>
-            <li>The reflux grid is coarse, with nothing between 0.75 and 1, and only reboiler duty is compared: no sizing or cost.</li>
+            <li>The reflux grid is coarse, with nothing between 0.75 and 1, so a finer grid could move the 2 bar result. I also only compared reboiler duty, not column sizing or cost.</li>
           </ul>
 
           <ol class="sources" data-reveal style="margin-top:28px">

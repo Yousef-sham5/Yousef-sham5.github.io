@@ -146,7 +146,7 @@
               </div>
             </div>
           </div>
-          <figcaption class="hero__caption">THF-water phase envelope from 1.013 to 8 bar, Wilson model in DWSIM</figcaption>
+          <figcaption class="hero__caption">Txy diagram from my THF project: Wilson model in DWSIM, cycling from 1.013 to 8 bar</figcaption>
         </figure>
       </div>
 
@@ -158,7 +158,7 @@
         <div class="section-head about">
         <p class="section-head__index label" data-reveal>About</p>
         <div>
-          <p class="about__text" data-reveal style="--d:60">I&rsquo;m a third-year chemical engineering student in Kuwait, most interested in <strong>separations, process simulation and pharmaceutical manufacturing</strong>. My projects follow one habit: reproduce a published or official result before building on it.</p>
+          <p class="about__text" data-reveal style="--d:60">I&rsquo;m a third-year chemical engineering student at AUM in Kuwait, mostly interested in <strong>separations, process simulation and pharmaceutical manufacturing</strong>. In each project I start by reproducing a published or official result, so I know the model holds up before I build on it.</p>
           <p class="about__note" data-reveal style="--d:120">AIChE student member and part of the Green Energy Club&rsquo;s hydrogen car team.</p>
         </div>
         </div>
@@ -172,7 +172,7 @@
           <p class="section-head__index label">Work</p>
           <div>
             <h2 class="section-head__title" id="work-title">Selected projects</h2>
-            <p class="section-head__intro">Two independent projects, each checked against published or regulatory data. Code, data and full write-ups are on GitHub.</p>
+            <p class="section-head__intro">Two independent projects, both checked against published or regulatory data. The code, data and full write-ups are on GitHub.</p>
           </div>
         </header>
 
@@ -192,7 +192,7 @@
                 </div>
                 <div class="metric">
                   <dt class="visually-hidden">Model error</dt>
-                  <dd><span class="metric__value">&lt;1%</span><span class="metric__label">Model error against published data</span></dd>
+                  <dd><span class="metric__value">&lt;1%</span><span class="metric__label">Model error vs published data</span></dd>
                 </div>
                 <div class="metric">
                   <dt class="visually-hidden">Energy saving</dt>
@@ -345,7 +345,7 @@
               <p class="project__index label" data-reveal>Environmental data &middot; Nov 2026</p>
               <h3 class="project__title" id="p2-title" data-reveal style="--d:60"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
               <p class="project__subtitle" data-reveal style="--d:100">EPA Air Quality System data, 2021 to 2025</p>
-              <p class="project__summary" data-reveal style="--d:140">An R pipeline over 8.9 million EPA records comparing air near the refinery-lined Houston Ship Channel with the rest of Houston and Dallas-Fort Worth. It is validated against EPA&rsquo;s own ozone design values and written up as a 29-page technical report.</p>
+              <p class="project__summary" data-reveal style="--d:140">I built an R pipeline that cleans 8.9 million EPA records and compares air near the Houston Ship Channel, which is lined with refineries and chemical plants, with the rest of Houston and Dallas-Fort Worth. I checked it against EPA&rsquo;s own ozone design values and wrote it up as a 29-page report.</p>
 
               <dl class="metrics" data-reveal style="--d:180">
                 <div class="metric">
@@ -395,7 +395,7 @@
             <div class="project-minor__grid">
               <h3 class="project-minor__title" id="p3-title" data-reveal style="--d:60">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
               <div data-reveal style="--d:120">
-                <p>A Green Energy Club car whose stopping distance is set by reactant concentration. I built the fuel cell drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of the fuel cell mounts. We demonstrated it to 30+ visitors at NEXUS 2026 in Kuwait.</p>
+                <p>Our Green Energy Club car runs on a hydrogen fuel cell, and reactant concentration sets how far it goes before it stops. I worked on the drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of the fuel cell mounts. We showed it to 30+ visitors at NEXUS 2026 in Kuwait.</p>
                 <p class="project-minor__tools">MATLAB, 3D printing</p>
               </div>
             </div>
@@ -433,7 +433,7 @@
 
           <div>
             <h3 class="research__title" data-reveal style="--d:60">Validating a machine-learning model for photocatalytic dye removal</h3>
-            <p class="research__lead" data-reveal style="--d:120">The published study pairs lab experiments and DFT calculations with regression on green Ag/TiO<sub>2</sub> photocatalysts that degrade Acid Orange 10 dye under white LED light (Halfadji and Obeid, <cite>Environ. Sci. Pollut. Res.</cite>, 2026). I tested its Ridge regression model, which predicts removal from five process inputs, in Python and in Excel against all 135 experimental trials.</p>
+            <p class="research__lead" data-reveal style="--d:120">The study combined lab experiments, DFT calculations and ML-guided regression on green Ag/TiO<sub>2</sub> photocatalysts that break down Acid Orange 10 dye under white LED light (Halfadji and Obeid, <cite>Environ. Sci. Pollut. Res.</cite>, 2026). I validated its Ridge regression model, which predicts removal from five process inputs, by implementing it in Python and in Excel and checking it against all 135 experimental trials.</p>
 
             <div class="research__stats" data-reveal style="--d:160">
               <div>
@@ -451,7 +451,7 @@
             </div>
 
             <ul class="bullets" data-reveal style="--d:200">
-              <li>Parity and residual plots show it <strong>underestimates near-complete removal</strong>: 84% predicted against 97% measured, on average.</li>
+              <li>Parity and residual plots show it <strong>underestimates near-complete removal</strong>: 84% predicted vs 97% measured, on average.</li>
               <li>It <strong>overestimates removal at pH 5.5</strong>, predicting up to 45% where the experiments measured 1%.</li>
             </ul>
 

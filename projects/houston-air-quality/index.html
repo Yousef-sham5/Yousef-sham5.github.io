@@ -120,7 +120,7 @@
       <aside class="toc" aria-label="On this page">
         <span class="label">On this page</span>
         <ol>
-          <li><a href="#question">Question</a></li>
+          <li><a href="#question">Research question</a></li>
           <li><a href="#data">Data and validation</a></li>
           <li><a href="#findings">Findings</a></li>
           <li><a href="#conclusions">Conclusions</a></li>
@@ -130,9 +130,9 @@
       <article class="cs-content">
         <!-- 01 -->
         <section class="cs-section" id="question" aria-labelledby="question-title">
-          <h2 id="question-title" data-reveal>Is the air different next to the refineries?</h2>
+          <h2 id="question-title" data-reveal>Research question</h2>
           <div class="prose" data-reveal>
-            <p>How does air near the refinery-lined Houston Ship Channel compare with the rest of Houston and with Dallas-Fort Worth?</p>
+            <p>How do pollutant levels near the Houston Ship Channel, which is lined with refineries and chemical plants, compare with the rest of Houston and with Dallas-Fort Worth? I counted Ship Channel sites as Harris County monitors within 7.5 km of the channel. Comparing within Houston keeps the weather about the same, and Dallas-Fort Worth helps separate an industrial signal from general city pollution.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -145,7 +145,7 @@
 
         <!-- 02 -->
         <section class="cs-section" id="data" aria-labelledby="data-title">
-          <h2 id="data-title" data-reveal>From 8.9 million raw rows to a checked dataset</h2>
+          <h2 id="data-title" data-reveal>Data and validation</h2>
 
           <ol class="steps" data-reveal>
             <li class="step">
@@ -171,7 +171,7 @@
           </ol>
 
           <div class="prose" data-reveal>
-            <p>The hourly data rebuild all <strong>27,747 daily maximums</strong> exactly.</p>
+            <p>Two checks back up the data. The hourly data rebuild all <strong>27,747 daily maximums</strong> exactly, and the ozone design values I recomputed under 40 CFR Part 50, Appendix U match EPA&rsquo;s file at <strong>61 of 66 site-windows</strong> (each miss is 0.001 ppm low). One example:</p>
           </div>
 
           <div class="equation" data-reveal>
@@ -183,7 +183,7 @@
 
         <!-- 03 -->
         <section class="cs-section" id="findings" aria-labelledby="findings-title">
-          <h2 id="findings-title" data-reveal>More NO<sub>2</sub>, less ozone, year after year</h2>
+          <h2 id="findings-title" data-reveal>Findings</h2>
           <div class="prose" data-reveal>
             <p>On the same days, NO<sub>2</sub> near the channel runs <strong>1.15 ppb above</strong> the rest of Houston in every year, consistent with nearby NO<sub>x</sub> sources, and ozone runs <strong>0.97 ppb lower</strong>.</p>
           </div>
@@ -200,7 +200,7 @@
           </figure>
 
           <div class="prose" data-reveal>
-            <p>Adding NO<sub>2</sub> back to ozone (O<sub>x</sub>) closes <strong>52%</strong> of the ozone gap, consistent with fresh NO consuming ozone.</p>
+            <p>Fresh NO from combustion reacts with ozone to make NO<sub>2</sub>, so I added NO<sub>2</sub> back to ozone (O<sub>x</sub> = O<sub>3</sub> + NO<sub>2</sub>). That closes <strong>52%</strong> of the ozone gap, which is consistent with NO titration.</p>
           </div>
 
           <figure class="figure" data-reveal>
@@ -217,7 +217,7 @@
 
         <!-- 04 -->
         <section class="cs-section" id="conclusions" aria-labelledby="conclusions-title">
-          <h2 id="conclusions-title" data-reveal>Three hypotheses, tested</h2>
+          <h2 id="conclusions-title" data-reveal>Conclusions</h2>
           <ul class="hypotheses" data-reveal>
             <li>
               <span class="label">H1</span>
@@ -230,7 +230,7 @@
             <li>
               <span class="label">H2</span>
               <div>
-                <h4>Less ozone because fresh NO consumes it</h4>
+                <h4>Less ozone because fresh NO uses it up</h4>
                 <p>O<sub>x</sub> closes 52% of the ozone gap, or 99% without Harvard Street. The rest shows up in wind from the channel, consistent with ozone forming downwind.</p>
               </div>
               <span class="verdict verdict--partial label">In part</span>
@@ -246,7 +246,7 @@
           </ul>
 
           <div class="prose" data-reveal>
-            <p>All 22 case-study ozone sites exceed the 0.070 ppm standard for 2023 to 2025.</p>
+            <p>Lower ozone near the channel doesn&rsquo;t mean cleaner air: all 22 case-study ozone sites, including the Ship Channel ones, are above the 0.070 ppm standard for 2023 to 2025.</p>
           </div>
 
           <a class="report-card" href="https://github.com/Yousef-sham5/houston-dfw-air-quality/blob/main/houston_dfw_air_quality.pdf" target="_blank" rel="noopener" data-reveal>
@@ -264,7 +264,7 @@
 
           <h3 data-reveal>Limitations</h3>
           <ul class="bullets prose" data-reveal>
-            <li>Five years is too short to separate a trend from weather, so trends are not tested.</li>
+            <li>Five years is too short to separate a trend from year-to-year weather, so I didn&rsquo;t test trends.</li>
             <li>Distance to the channel stands in for distance to the plants along it.</li>
           </ul>
         </section>
