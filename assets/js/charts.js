@@ -5,7 +5,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var C = {
     teal: "#2c9f92",
-    copper: "#c47e4e",
+    copper: "#d9732c",
     neutral: "#8a9c96",
     surface: "#131b1a"
   };
@@ -467,7 +467,7 @@
       var hl = spec.highlight;
       var hs = spec.series.filter(function (q) { return q.id === hl.series; })[0];
       var hp = hs.data[hl.index];
-      var ring = make("circle", { cx: sx(hp.x), cy: sy(hp.y), r: 9, fill: "none", stroke: "#ffcb9a", "stroke-width": 1 }, svg);
+      var ring = make("circle", { cx: sx(hp.x), cy: sy(hp.y), r: 9, fill: "none", stroke: "#e8843a", "stroke-width": 1 }, svg);
       make("line", { class: "annot-line", x1: sx(hp.x), x2: sx(hp.x), y1: sy(hp.y) + 10, y2: sy(hp.y) + hl.dy - 12 }, svg);
       var ht = text(svg, sx(hp.x) + hl.dx, sy(hp.y) + hl.dy, hl.text, "direct-label direct-label--strong", narrow ? "start" : hl.anchor, "middle");
       if (narrow) ht.setAttribute("x", sx(hp.x) - 10);
