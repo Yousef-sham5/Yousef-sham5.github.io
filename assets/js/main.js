@@ -4,23 +4,132 @@
   var doc = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Load sequence */
+  /* Split headline text so it can rise in letter by letter (hero) or word by word (case studies) */
+  function splitChars(line) {
+    var text = line.textContent;
+    line.textContent = "";
+    Array.prototype.forEach.call(text, function (ch, i) {
+      var c = document.createElement("span");
+      c.className = "char";
+      c.setAttribute("aria-hidden", "true");
+      c.style.setProperty("--i", i);
+      c.textContent = ch;
+      line.appendChild(c);
+    });
+  }
+
+  function splitWords(el) {
+    var parts = [];
+    Array.prototype.forEach.call(el.childNodes, function (n) { parts.push(n); });
+    var i = 0;
+    el.textContent = "";
+    parts.forEach(function (n) {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(" ")); return; }
+          var outer = document.createElement("span");
+          outer.className = "word";
+          var inner = document.createElement("span");
+          inner.className = "word__in";
+          inner.style.setProperty("--i", i++);
+          inner.textContent = w;
+          outer.appendChild(inner);
+          el.appendChild(outer);
+        });
+      } else {
+        var o = document.createElement("span");
+        o.className = "word";
+        var inn = document.createElement("span");
+        inn.className = "word__in";
+        inn.style.setProperty("--i", i++);
+        inn.appendChild(n);
+        o.appendChild(inn);
+        el.appendChild(o);
+      }
+    });
+  }
+
+  if (!reduce) {
+    var h1 = document.querySelector(".hero__title");
+    if (h1) h1.setAttribute("aria-label", h1.textContent.trim().replace(/\s+/g, " "));
+    Array.prototype.forEach.call(document.querySelectorAll(".hero__title > span"), splitChars);
+    var cst = document.querySelector(".cs-title");
+    if (cst) splitWords(cst);
+  }
+
+  /* Load sequence, with a short boot screen on the first visit to the home page */
   function loaded() {
     window.requestAnimationFrame(function () {
       doc.classList.add("is-loaded");
     });
   }
-  if (document.fonts && document.fonts.ready) {
-    var done = false;
+
+  function whenFonts(cb) {
+    var fired = false;
     var go = function () {
-      if (done) return;
-      done = true;
-      loaded();
+      if (fired) return;
+      fired = true;
+      cb();
     };
-    document.fonts.ready.then(go);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     window.setTimeout(go, 900);
+  }
+
+  function seenBoot() {
+    try { return window.sessionStorage.getItem("ys-boot") === "1"; } catch (e) { return true; }
+  }
+
+  function boot() {
+    try { window.sessionStorage.setItem("ys-boot", "1"); } catch (e) {}
+    var lines = [
+      ["Loading property package", "WILSON"],
+      ["Solving THF-water azeotrope", "0.8336 @ 1.013 bar"],
+      ["Checking against literature", "\u0394 0.68%"],
+      ["Mounting portfolio", "READY"]
+    ];
+    var el = document.createElement("div");
+    el.className = "boot";
+    el.setAttribute("aria-hidden", "true");
+    var html = '<div class="boot__inner"><div class="boot__head">' +
+      '<svg viewBox="0 0 26 26" width="22" height="22"><path d="M4 6.5C9 8 14 14 17.5 19C19 18 20.5 16 22 14.5" fill="none" stroke="#d1e8e2" stroke-width="1.1"/>' +
+      '<path d="M4 6.5C4.8 15 9 18.8 17.5 19C19.6 19 21 17 22 14.5" fill="none" stroke="#6fd3c4" stroke-width="1.3"/><circle cx="17.5" cy="19" r="1.9" fill="#c76a30"/></svg>' +
+      '<span>YS / Process engineering</span><span class="boot__time"></span></div><ol class="boot__log">';
+    lines.forEach(function (l) {
+      html += "<li><span>" + l[0] + '</span><i></i><b>' + l[1] + "</b></li>";
+    });
+    html += '</ol><div class="boot__bar"><span></span></div><p class="boot__skip">Click to skip</p></div>';
+    el.innerHTML = html;
+    document.body.appendChild(el);
+    doc.classList.add("is-booting");
+
+    var items = el.querySelectorAll("li");
+    var timers = [];
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      timers.forEach(window.clearTimeout);
+      el.classList.add("is-done");
+      doc.classList.remove("is-booting");
+      loaded();
+      window.setTimeout(function () { el.remove(); }, 900);
+    }
+    window.requestAnimationFrame(function () { el.classList.add("is-run"); });
+    Array.prototype.forEach.call(items, function (li, i) {
+      timers.push(window.setTimeout(function () { li.classList.add("is-in"); }, 160 + i * 230));
+    });
+    timers.push(window.setTimeout(finish, 1500));
+    el.addEventListener("click", finish);
+    document.addEventListener("keydown", finish, { once: true });
+  }
+
+  if (document.querySelector(".hero") && !reduce && !seenBoot()) {
+    boot();
+    doc.classList.remove("will-boot");
   } else {
-    loaded();
+    doc.classList.remove("will-boot");
+    whenFonts(loaded);
   }
 
   /* Navigation state */

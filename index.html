@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026120703">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2026120801">
+  <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("ys-boot")!=="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("will-boot");setTimeout(function(){d.classList.remove("will-boot")},3000)}}catch(e){}})(document.documentElement);</script>
 
   <script type="application/ld+json">
   {
@@ -108,7 +108,7 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title" data-load style="--d:0">
+          <h1 class="hero__title" id="hero-title">
             <span>Yousef</span>
             <span>Shamsaldeen</span>
           </h1>
@@ -150,6 +150,15 @@
         </figure>
       </div>
 
+      <div class="hud" data-load style="--d:480" aria-hidden="true">
+        <div class="container hud__inner">
+          <span class="hud__item hud__item--live"><span class="hud__dot"></span><span data-scramble>Available, summer 2027</span></span>
+          <span class="hud__item hud__item--wide">29.38&deg; N &nbsp;47.98&deg; E</span>
+          <span class="hud__item">Kuwait <b data-clock>--:--:--</b></span>
+          <span class="hud__item hud__item--wide">THF / H<sub>2</sub>O &middot; Wilson</span>
+          <span class="hud__item">P <b data-hud-p>1.013</b> bar &middot; x<sub>az</sub> <b class="hud__accent" data-hud-x>0.8336</b></span>
+        </div>
+      </div>
     </section>
 
     <!-- About -->
@@ -635,8 +644,10 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026120703" defer></script>
-  <script src="assets/js/hero.js?v=2026120703" defer></script>
-  <script src="assets/js/charts.js?v=2026120703" defer></script>
+  <script src="assets/js/main.js?v=2026120801" defer></script>
+
+  <script src="assets/js/fx.js?v=2026120801" defer></script>
+  <script src="assets/js/hero.js?v=2026120801" defer></script>
+  <script src="assets/js/charts.js?v=2026120801" defer></script>
 </body>
 </html>

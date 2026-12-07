@@ -126,6 +126,12 @@
     var lens = make("linearGradient", { id: "txy-lens", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
     make("stop", { offset: "0%", "stop-color": "#6fd3c4", "stop-opacity": "0.16" }, lens);
     make("stop", { offset: "100%", "stop-color": "#116466", "stop-opacity": "0.04" }, lens);
+    var scanG = make("linearGradient", { id: "txy-scan", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
+    make("stop", { offset: "0%", "stop-color": "#6fd3c4", "stop-opacity": "0" }, scanG);
+    make("stop", { offset: "85%", "stop-color": "#6fd3c4", "stop-opacity": "0.10" }, scanG);
+    make("stop", { offset: "100%", "stop-color": "#6fd3c4", "stop-opacity": "0.55" }, scanG);
+    var clip = make("clipPath", { id: "txy-plot" }, defs);
+    make("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b }, clip);
 
     var grid = make("g", {}, svg);
     T_TICKS.forEach(function (t) {
@@ -210,8 +216,70 @@
       tx.textContent = it.t;
     });
 
+    // radar-style scan across the plot
+    nodes.scan = make("rect", { x: M.l - 90, y: M.t, width: 90, height: H - M.t - M.b, fill: "url(#txy-scan)",
+      "clip-path": "url(#txy-plot)", opacity: reduce ? 0 : 1 }, svg);
+
+    // probe: crosshair that reads the current bubble and dew curves
+    var mono = { "font-family": "IBM Plex Mono, monospace", "font-size": small ? 10 : 11 };
+    nodes.probe = make("g", { opacity: 0, "pointer-events": "none" }, svg);
+    nodes.pv = make("line", { y1: M.t, y2: H - M.b, stroke: "rgba(209,232,226,0.45)", "stroke-width": 1 }, nodes.probe);
+    nodes.ph = make("line", { x1: M.l, x2: W - M.r, stroke: "rgba(111,211,196,0.28)", "stroke-width": 1, "stroke-dasharray": "2 4" }, nodes.probe);
+    nodes.pd = make("circle", { r: 3.5, fill: "#d1e8e2", stroke: "#0b1110", "stroke-width": 2 }, nodes.probe);
+    nodes.pb = make("circle", { r: 4.5, fill: "#6fd3c4", stroke: "#0b1110", "stroke-width": 2 }, nodes.probe);
+    nodes.plg = make("g", {}, nodes.probe);
+    nodes.plbg = make("rect", { width: small ? 128 : 150, height: small ? 54 : 60, rx: 2, fill: "rgba(11,17,16,0.92)",
+      stroke: "rgba(111,211,196,0.4)", "stroke-width": 1 }, nodes.plg);
+    nodes.pl = [0, 1, 2].map(function (i) {
+      return make("text", Object.assign({ x: 10, y: (small ? 16 : 18) + i * (small ? 15 : 17), fill: i === 0 ? "#e4efeb" : "#a9bcb6" }, mono), nodes.plg);
+    });
+
     draw(state);
   }
+
+  var probeX = null;
+
+  function updateProbe() {
+    if (probeX === null || !nodes.probe) return;
+    var i = Math.round(probeX * (N - 1));
+    var b = curveAt(state, "b")[i];
+    var d = curveAt(state, "d")[i];
+    var x = sx(i / (N - 1));
+    nodes.pv.setAttribute("x1", x);
+    nodes.pv.setAttribute("x2", x);
+    nodes.ph.setAttribute("y1", sy(b));
+    nodes.ph.setAttribute("y2", sy(b));
+    nodes.pb.setAttribute("cx", x);
+    nodes.pb.setAttribute("cy", sy(b));
+    nodes.pd.setAttribute("cx", x);
+    nodes.pd.setAttribute("cy", sy(d));
+    nodes.pl[0].textContent = "x THF  " + (i / (N - 1)).toFixed(2);
+    nodes.pl[1].textContent = "T bub  " + b.toFixed(1) + " \u00b0C";
+    nodes.pl[2].textContent = "T dew  " + d.toFixed(1) + " \u00b0C";
+    var bw = parseFloat(nodes.plbg.getAttribute("width"));
+    var lx = x + 14 + bw > W - M.r ? x - 14 - bw : x + 14;
+    nodes.plg.setAttribute("transform", "translate(" + lx + "," + (M.t + 34) + ")");
+  }
+
+  function onProbe(e) {
+    var r = stage.getBoundingClientRect();
+    var px = e.clientX - r.left;
+    if (px < M.l || px > W - M.r) {
+      probeX = null;
+      nodes.probe.setAttribute("opacity", 0);
+      return;
+    }
+    probeX = (px - M.l) / (W - M.l - M.r);
+    nodes.probe.setAttribute("opacity", 1);
+    updateProbe();
+  }
+
+  stage.addEventListener("pointermove", onProbe);
+  stage.addEventListener("pointerdown", onProbe);
+  stage.addEventListener("pointerleave", function () {
+    probeX = null;
+    if (nodes.probe) nodes.probe.setAttribute("opacity", 0);
+  });
 
   function draw(s) {
     var b = curveAt(s, "b");
@@ -234,6 +302,7 @@
     nodes.guideY.setAttribute("x2", cx - 6);
     nodes.guideY.setAttribute("y1", cy);
     nodes.guideY.setAttribute("y2", cy);
+    updateProbe();
   }
 
   function setReadout(i) {
@@ -242,6 +311,10 @@
     out.p.textContent = a.p + " bar";
     out.x.textContent = a.x.toFixed(4);
     out.t.textContent = a.t.toFixed(2) + " °C";
+    var hp = document.querySelector("[data-hud-p]");
+    var hx = document.querySelector("[data-hud-x]");
+    if (hp) hp.textContent = a.p;
+    if (hx) hx.textContent = a.x.toFixed(4);
     root.classList.remove("is-switching");
   }
 
@@ -251,6 +324,10 @@
 
   function tick(now) {
     if (!running) return;
+    if (nodes.scan) {
+      var span = W - M.l - M.r + 90;
+      nodes.scan.setAttribute("x", M.l - 90 + ((now % 6500) / 6500) * span);
+    }
     if (!phaseStart) phaseStart = now;
     var el = now - phaseStart;
 
