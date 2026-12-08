@@ -2916,7 +2916,7 @@ html.is-booting {
   font-family: var(--font-mono);
   color: var(--ink-2);
   clip-path: inset(0 0 0 0);
-  transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: clip-path 1.3s cubic-bezier(0.5, 0, 0.15, 1);
   cursor: pointer;
 }
 
@@ -2938,6 +2938,12 @@ html.is-booting {
 .boot__inner {
   position: relative;
   width: min(720px, 100%);
+  transition: opacity 0.7s var(--ease), transform 1s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.boot.is-done .boot__inner {
+  opacity: 0;
+  transform: translateY(-28px);
 }
 
 .boot__head {

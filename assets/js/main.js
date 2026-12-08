@@ -113,7 +113,7 @@
       el.classList.add("is-done");
       doc.classList.remove("is-booting");
       loaded();
-      window.setTimeout(function () { el.remove(); }, 900);
+      window.setTimeout(function () { el.remove(); }, 1400);
     }
     window.requestAnimationFrame(function () { el.classList.add("is-run"); });
     Array.prototype.forEach.call(items, function (li, i) {
