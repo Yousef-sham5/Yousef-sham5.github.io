@@ -85,7 +85,6 @@
     var comma = raw.indexOf(",") > -1;
     var start = null;
     var dur = 1400;
-    el.classList.add("is-counting");
     function frame(now) {
       if (!start) start = now;
       var p = Math.min(1, (now - start) / dur);
@@ -95,10 +94,7 @@
       if (comma) s = Number(s).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       node.textContent = pre + s + post;
       if (p < 1) window.requestAnimationFrame(frame);
-      else {
-        node.textContent = pre + raw + post;
-        el.classList.remove("is-counting");
-      }
+      else node.textContent = pre + raw + post;
     }
     window.requestAnimationFrame(frame);
   }

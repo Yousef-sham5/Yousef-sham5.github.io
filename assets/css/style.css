@@ -3155,11 +3155,6 @@ html.is-booting {
   transform: translateX(120%);
 }
 
-/* Counting numbers keep their width steady */
-.is-counting {
-  font-variant-numeric: tabular-nums;
-}
-
 /* Flowsheet labels fade in after the lines draw */
 .flowsheet.is-armed text {
   opacity: 0;
