@@ -59,12 +59,18 @@
   function spread(el, k) {
     var chars = el.querySelectorAll(".ch");
     if (!chars.length) return;
-    var r = el.getBoundingClientRect();
-    var mid = r.left + r.width / 2;
-    var max = r.width / 2 || 1;
+    /* centre on the letters themselves, not the full-width box */
+    var lo = Infinity, hi = -Infinity, rects = [];
     each(chars, function (c) {
       var cr = c.getBoundingClientRect();
-      var off = cr.left + cr.width / 2 - mid;
+      rects.push(cr);
+      lo = Math.min(lo, cr.left);
+      hi = Math.max(hi, cr.right);
+    });
+    var mid = (lo + hi) / 2;
+    var max = (hi - lo) / 2 || 1;
+    each(chars, function (c, i) {
+      var off = rects[i].left + rects[i].width / 2 - mid;
       c.style.setProperty("--dx", (off * k).toFixed(1) + "px");
       c.style.setProperty("--o", Math.round(Math.abs(off) / max * 520) + "ms");
     });
@@ -115,7 +121,7 @@
 
   function playTitle(el, delay) {
     if (!el) return;
-    spread(el, 0.55);
+    spread(el, window.innerWidth < 700 ? -0.12 : 0.55);
     el.classList.add("is-assembling");
     el.style.setProperty("--sd", (delay || 0) + "ms");
     el.getBoundingClientRect();

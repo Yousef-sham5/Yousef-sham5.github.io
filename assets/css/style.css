@@ -898,6 +898,13 @@ html.nav-open {
   will-change: auto;
 }
 
+@media (max-width: 700px) {
+  .js .is-assembling .ch {
+    transform: translate3d(var(--dx, 0), 0.12em, 0) scale(1.04);
+    filter: blur(8px);
+  }
+}
+
 .boot__rule {
   position: absolute;
   height: 1px;
