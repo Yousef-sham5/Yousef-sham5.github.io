@@ -21,7 +21,7 @@
     Array.prototype.forEach.call(nodes, function (n) { io.observe(n); });
   }
 
-  /* Live local time in Kuwait for the telemetry strip */
+  /* Live local time in Kuwait for the header clock */
   var clocks = document.querySelectorAll("[data-clock]");
   if (clocks.length) {
     var fmt;
@@ -62,7 +62,7 @@
       }
     }, 34);
   }
-  onView(document.querySelectorAll(".section-head__index, .project__index, [data-scramble]"), scramble, 0.6);
+  onView(document.querySelectorAll("[data-scramble]"), scramble, 0.6);
 
   /* Numbers count up the first time they appear */
   function countUp(el) {

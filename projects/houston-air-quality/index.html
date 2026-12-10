@@ -19,58 +19,107 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="icon" href="../../assets/img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="../../assets/img/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=3">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=2026120803">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2026121001">
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body class="cs-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav" role="banner">
     <div class="container nav__inner">
       <a class="wordmark" href="../../" aria-label="Yousef Shamsaldeen, home">
-        <svg class="wordmark__mark" viewBox="0 0 26 26" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="25" height="25" fill="none" stroke="rgba(209,232,226,0.32)"/>
-          <path d="M4 6.5C9 8 14 14 17.5 19C19 18 20.5 16 22 14.5" fill="none" stroke="#d1e8e2" stroke-width="1.1"/>
-          <path d="M4 6.5C4.8 15 9 18.8 17.5 19C19.6 19 21 17 22 14.5" fill="none" stroke="#6fd3c4" stroke-width="1.3"/>
-          <circle cx="17.5" cy="19" r="1.9" fill="#c76a30"/>
-        </svg>
+        <img src="../../assets/img/logo.svg?v=3" alt="" width="30" height="30">
         <span>Yousef Shamsaldeen</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav__links">
-          <li><a class="nav__link is-active" href="../../#work">Work</a></li>
-          <li><a class="nav__link" href="../../#research">Research</a></li>
-          <li><a class="nav__link" href="../../#skills">Skills</a></li>
-          <li><a class="nav__link" href="../../#education">Education</a></li>
-          <li><a class="nav__link" href="../../#contact">Contact</a></li>
-          <li><a class="btn btn--small" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-        </ul>
-      </nav>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
+      <p class="nav__clock" aria-hidden="true">Kuwait <b data-clock>--:--:--</b></p>
+      <div class="nav__right">
+        <a class="nav__resume" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <span class="nav__toggle-text"><span>Menu</span><span>Close</span></span>
+          <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
-    <ul class="menu__links">
-      <li><a href="../../#work">Work</a></li>
-      <li><a href="../../#research">Research</a></li>
-      <li><a href="../../#skills">Skills</a></li>
-      <li><a href="../../#education">Education</a></li>
-      <li><a href="../../#contact">Contact</a></li>
-    </ul>
-    <div class="menu__foot">
-      <a class="link" href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="link link--muted" href="https://www.linkedin.com/in/yshamsaldeen/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="link link--muted" href="https://github.com/Yousef-sham5" target="_blank" rel="noopener">GitHub</a>
+  <div class="menu" id="menu" aria-hidden="true" inert>
+    <div class="container menu__inner">
+      <div class="menu__preview" aria-hidden="true">
+        <div class="menu__pv is-active" data-pv="work">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke-linecap="round">
+                <path d="M30 120C110 150 200 260 270 330C300 310 330 280 370 250" stroke="#d1e8e2" stroke-width="2" opacity=".85"/>
+                <path d="M30 120C46 270 120 326 270 330C312 330 342 296 370 250" stroke="#6fd3c4" stroke-width="2.5"/>
+                <path d="M30 170C110 200 190 300 250 370C285 350 320 320 370 296" stroke="#d1e8e2" stroke-width="1" opacity=".25"/>
+                <path d="M30 170C46 310 110 366 250 370C300 370 336 336 370 296" stroke="#6fd3c4" stroke-width="1" opacity=".3"/>
+              </g>
+              <circle cx="270" cy="330" r="7" fill="#c76a30"/>
+            </svg>
+            <p>Pressure-swing distillation of THF and water</p>
+        </div>
+        <div class="menu__pv" data-pv="research">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g stroke="rgba(209,232,226,0.1)"><line x1="40" x2="40" y1="90" y2="330"/><line x1="200" x2="200" y1="90" y2="330"/><line x1="360" x2="360" y1="90" y2="330"/></g>
+              <line x1="309" x2="360" y1="160" y2="160" stroke="#7a8d87" stroke-width="2" stroke-linecap="round"/>
+              <line x1="43" x2="184" y1="260" y2="260" stroke="#7a8d87" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="309" cy="160" r="8" fill="#0f1716" stroke="#c76a30" stroke-width="2.5"/>
+              <circle cx="349" cy="160" r="8" fill="#2c9f92"/>
+              <circle cx="184" cy="260" r="8" fill="#0f1716" stroke="#c76a30" stroke-width="2.5"/>
+              <circle cx="43" cy="260" r="8" fill="#2c9f92"/>
+            </svg>
+            <p>A published Ridge regression model, re-tested on all 135 trials</p>
+        </div>
+        <div class="menu__pv" data-pv="skills">
+            <pre aria-hidden="true"><b>SELECT</b> pressure, reflux,
+       <b>MIN</b>(duty_kw) <b>AS</b> duty
+<b>FROM</b> runs
+<b>WHERE</b> converged = <i>1</i>
+<b>GROUP BY</b> pressure;
+
+<b>library</b>(tidyverse)
+aqs |&gt; <b>filter</b>(site %in% channel)
+
+<b>import</b> pandas <b>as</b> pd</pre>
+            <p>SQL, Python and R</p>
+        </div>
+        <div class="menu__pv" data-pv="education">
+            <span class="menu__pv-big" aria-hidden="true">3.96</span>
+            <p>Cumulative GPA, American University of the Middle East</p>
+        </div>
+        <div class="menu__pv" data-pv="contact">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g stroke="rgba(209,232,226,0.12)"><circle cx="200" cy="230" r="60" fill="none"/><circle cx="200" cy="230" r="120" fill="none"/><circle cx="200" cy="230" r="180" fill="none"/></g>
+              <g stroke="rgba(209,232,226,0.35)"><line x1="200" x2="200" y1="60" y2="400"/><line x1="20" x2="380" y1="230" y2="230"/></g>
+              <circle cx="200" cy="230" r="6" fill="#c76a30"/>
+            </svg>
+            <p>Kuwait, 29.38&deg; N 47.98&deg; E</p>
+        </div>
+      </div>
+      <ul class="menu__links">
+        <li><a class="menu__link" href="../../#work" data-pv="work" style="--i:0"><span>Work</span><span>01</span></a></li>
+        <li><a class="menu__link" href="../../#research" data-pv="research" style="--i:1"><span>Research</span><span>02</span></a></li>
+        <li><a class="menu__link" href="../../#skills" data-pv="skills" style="--i:2"><span>Skills</span><span>03</span></a></li>
+        <li><a class="menu__link" href="../../#education" data-pv="education" style="--i:3"><span>Education</span><span>04</span></a></li>
+        <li><a class="menu__link" href="../../#contact" data-pv="contact" style="--i:4"><span>Contact</span><span>05</span></a></li>
+      </ul>
+      <div class="menu__foot">
+        <a class="link" href="mailto:yousefshams.yh@gmail.com">yousefshams.yh@gmail.com</a>
+        <div class="menu__social">
+          <a href="https://www.linkedin.com/in/yshamsaldeen/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Yousef-sham5" target="_blank" rel="noopener">GitHub</a>
+          <a href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -118,7 +167,6 @@
 
     <div class="container cs-layout">
       <aside class="toc" aria-label="On this page">
-        <span class="label">On this page</span>
         <ol>
           <li><a href="#question">Research question</a></li>
           <li><a href="#data">Data and validation</a></li>
@@ -273,7 +321,7 @@
 
     <nav class="next-project" aria-label="Next project">
       <a class="container" href="../thf-solvent-recovery/">
-        <span class="label">Next project</span>
+        
         <span class="next-project__title">
           <span>Pharmaceutical Solvent Recovery</span>
           <svg class="icon" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12h46M37 3l9 9-9 9"/></svg>
@@ -283,15 +331,55 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <span>&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
-      <a href="#main">Back to top</a>
+    <div class="container footer__cols">
+      <div class="footer__col">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="../../#work">Work</a></li>
+          <li><a href="../../#research">Research</a></li>
+          <li><a href="../../#skills">Skills</a></li>
+          <li><a href="../../#education">Education</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="../../projects/thf-solvent-recovery/">Solvent recovery</a></li>
+          <li><a href="../../projects/houston-air-quality/">Houston air quality</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/yshamsaldeen/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/Yousef-sham5" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="../../assets/docs/Yousef_Shamsaldeen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:yousefshams.yh@gmail.com">yousefshams.yh@gmail.com</a></li>
+          <li><p>Kuwait</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="stairs" data-reveal="none" aria-hidden="true"><span class="stair" style="--h:18;--k:4"></span><span class="stair" style="--h:34;--k:3"></span><span class="stair" style="--h:50;--k:2"></span><span class="stair" style="--h:68;--k:1"></span><span class="stair" style="--h:100;--k:0"></span><span class="stair" style="--h:68;--k:1"></span><span class="stair" style="--h:50;--k:2"></span><span class="stair" style="--h:34;--k:3"></span><span class="stair" style="--h:18;--k:4"></span></div>
+    <div class="footer__base">
+      <canvas class="stipple" data-stipple="footer" aria-hidden="true"></canvas>
+      <div class="container footer__mark">
+        <img src="../../assets/img/logo.svg?v=3" alt="" width="48" height="48">
+        <p>Yousef Shamsaldeen<span>Kuwait, 29.38&deg; N 47.98&deg; E</span></p>
+      </div>
+      <div class="container footer__bottom">
+        <span>&copy; <span data-year>2026</span> Yousef Shamsaldeen</span>
+        <a href="#main">Back to top</a>
+      </div>
     </div>
   </footer>
 
-  <script src="../../assets/js/main.js?v=2026120803" defer></script>
-
-  <script src="../../assets/js/fx.js?v=2026120803" defer></script>
-  <script src="../../assets/js/charts.js?v=2026120803" defer></script>
+  <script src="../../assets/js/main.js?v=2026121001" defer></script>
+  <script src="../../assets/js/fx.js?v=2026121001" defer></script>
+  <script src="../../assets/js/charts.js?v=2026121001" defer></script>
 </body>
 </html>
