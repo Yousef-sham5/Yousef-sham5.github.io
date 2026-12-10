@@ -82,7 +82,7 @@
       t.setAttribute("aria-label", t.textContent.trim());
       splitChars(t, 0);
       each(t.querySelectorAll(".ch"), function (c) { c.setAttribute("aria-hidden", "true"); });
-      t.classList.add("is-assembling");
+      t.classList.add("is-rising");
     });
     var cst = document.querySelector(".cs-title");
     if (cst) splitWords(cst);
@@ -226,43 +226,6 @@
     var timer = window.setTimeout(finish, DUR + 250);
     el.addEventListener("click", function () { window.clearTimeout(timer); finish(); });
     document.addEventListener("keydown", function () { window.clearTimeout(timer); finish(); }, { once: true });
-  }
-
-  whenFonts(function () {
-    each(sectionTitles, function (t) { spread(t, 0.5); });
-  }, 1500);
-  each(sectionTitles, function (t) {
-    t.addEventListener("mouseenter", function () {
-      if (!t.classList.contains("is-visible")) return;
-      t.classList.remove("is-waving");
-      t.getBoundingClientRect();
-      t.classList.add("is-waving");
-    });
-    t.addEventListener("animationend", function (e) {
-      if (e.target === t.lastElementChild) t.classList.remove("is-waving");
-    });
-  });
-
-  /* Validation log beside the skills title: checks print one by one */
-  var vlog = document.querySelector("[data-vlog]");
-  if (vlog) {
-    var lines = vlog.querySelectorAll("li");
-    var status = vlog.querySelector("[data-vlog-status]");
-    var run = function () {
-      vlog.classList.add("is-run");
-      var total = reduce ? 0 : lines.length * 420 + 700;
-      window.setTimeout(function () {
-        if (status) status.textContent = lines.length + " checks, done";
-        vlog.classList.add("is-done");
-      }, total);
-    };
-    if (reduce || !("IntersectionObserver" in window)) run();
-    else {
-      var vio = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { run(); vio.disconnect(); }
-      }, { threshold: 0.35 });
-      vio.observe(vlog);
-    }
   }
 
   var canBoot = heroTitle && !reduce && doc.classList.contains("will-boot") && (window.scrollY || 0) < 10;
