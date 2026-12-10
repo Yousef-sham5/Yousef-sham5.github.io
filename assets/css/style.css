@@ -2540,8 +2540,8 @@ a.panel:hover {
   position: relative;
   display: flex;
   gap: 12px;
-  padding: 8px 0 8px 18px;
-  font-size: var(--fs-4);
+  padding: 9px 0 9px 20px;
+  font-size: var(--fs-3);
   color: var(--ink-3);
   transition: color 0.3s var(--ease);
 }
