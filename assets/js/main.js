@@ -494,6 +494,139 @@
   }
 
   /* ------------------------------------------------------------------
+     Skills graphic: a dot grid where a scatter lights up and a fitted
+     line draws through it; the cursor brightens nearby dots
+     ------------------------------------------------------------------ */
+
+  var viz = document.querySelector("[data-skills-viz]");
+  if (viz) {
+    var vctx = viz.getContext("2d");
+    var vw = 0, vh = 0, cols = 0, rows = 0, gap = 14;
+    var pts = [], fit = null, t0v = null, playing = false, mouse = null, vraf = 0;
+    var vr = rng(5);
+
+    function vLayout() {
+      var w = viz.clientWidth, h = viz.clientHeight;
+      if (!w || !h) return false;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vw = w; vh = h;
+      viz.width = Math.round(w * dpr);
+      viz.height = Math.round(h * dpr);
+      vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.floor(w / gap);
+      rows = Math.floor(h / gap);
+      var ox = (w - (cols - 1) * gap) / 2, oy = (h - (rows - 1) * gap) / 2;
+      vr = rng(5);
+      pts = [];
+      var seen = {};
+      for (var i = 0; i < 46; i++) {
+        var u = 0.08 + vr() * 0.84;
+        var noise = (vr() + vr() + vr() - 1.5) * 0.16;
+        var v = 0.2 + 0.58 * u + noise;
+        var c = Math.round(u * (cols - 1)), r = Math.round((1 - Math.max(0.04, Math.min(0.96, v))) * (rows - 1));
+        if (seen[c + "," + r]) continue;
+        seen[c + "," + r] = 1;
+        pts.push({ x: ox + c * gap, y: oy + r * gap, u: u });
+      }
+      pts.sort(function (a, b) { return a.u - b.u; });
+      var n = pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      pts.forEach(function (p) { sx += p.x; sy += p.y; sxx += p.x * p.x; sxy += p.x * p.y; });
+      var m = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+      var b = (sy - m * sx) / n;
+      var res = 0;
+      pts.forEach(function (p) { res += Math.pow(p.y - (m * p.x + b), 2); });
+      fit = { m: m, b: b, s: Math.sqrt(res / n), ox: ox, oy: oy };
+      return true;
+    }
+
+    function vDraw(now) {
+      var el = t0v === null ? 99 : (now - t0v) / 1000;
+      vctx.clearRect(0, 0, vw, vh);
+      var i, j, x, y, d, a;
+      for (i = 0; i < cols; i++) {
+        for (j = 0; j < rows; j++) {
+          x = fit.ox + i * gap; y = fit.oy + j * gap;
+          a = 0.09;
+          if (mouse) {
+            d = Math.hypot(x - mouse.x, y - mouse.y);
+            if (d < 110) a += 0.32 * (1 - d / 110);
+          }
+          vctx.fillStyle = "rgba(209,232,226," + a.toFixed(3) + ")";
+          vctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+        }
+      }
+      var p = Math.max(0, Math.min(1, (el - 0.9) / 1.3));
+      var e = 1 - Math.pow(1 - p, 3);
+      var x0 = fit.ox, x1 = fit.ox + (cols - 1) * gap, xe = x0 + (x1 - x0) * e;
+      if (e > 0) {
+        var band = fit.s * 1.6;
+        vctx.fillStyle = "rgba(44,159,146,0.07)";
+        vctx.beginPath();
+        vctx.moveTo(x0, fit.m * x0 + fit.b - band);
+        vctx.lineTo(xe, fit.m * xe + fit.b - band);
+        vctx.lineTo(xe, fit.m * xe + fit.b + band);
+        vctx.lineTo(x0, fit.m * x0 + fit.b + band);
+        vctx.closePath();
+        vctx.fill();
+      }
+      pts.forEach(function (pt, k) {
+        var q = Math.max(0, Math.min(1, (el - k * 0.018) / 0.5));
+        if (!q) return;
+        var near = mouse ? Math.max(0, 1 - Math.hypot(pt.x - mouse.x, pt.y - mouse.y) / 90) : 0;
+        vctx.fillStyle = "rgba(111,211,196," + (0.85 * q).toFixed(3) + ")";
+        vctx.beginPath();
+        vctx.arc(pt.x, pt.y, 2.1 + near * 1.4 + (1 - q) * 3, 0, Math.PI * 2);
+        vctx.fill();
+      });
+      if (e > 0) {
+        vctx.strokeStyle = "#c76a30";
+        vctx.lineWidth = 2;
+        vctx.lineCap = "round";
+        vctx.beginPath();
+        vctx.moveTo(x0, fit.m * x0 + fit.b);
+        vctx.lineTo(xe, fit.m * xe + fit.b);
+        vctx.stroke();
+      }
+      if (playing && el < 2.4) vraf = window.requestAnimationFrame(vDraw);
+      else playing = false;
+    }
+
+    function vRender() {
+      window.cancelAnimationFrame(vraf);
+      vraf = window.requestAnimationFrame(vDraw);
+    }
+
+    var vStart = function () {
+      if (!vLayout()) return;
+      if (reduce) { t0v = null; vRender(); return; }
+      t0v = performance.now();
+      playing = true;
+      vRender();
+    };
+    if ("IntersectionObserver" in window) {
+      var vio2 = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { vStart(); vio2.disconnect(); }
+      }, { threshold: 0.4 });
+      vio2.observe(viz);
+    } else vStart();
+
+    viz.addEventListener("pointermove", function (ev) {
+      var r = viz.getBoundingClientRect();
+      mouse = { x: ev.clientX - r.left, y: ev.clientY - r.top };
+      if (!playing && fit) vRender();
+    });
+    viz.addEventListener("pointerleave", function () {
+      mouse = null;
+      if (!playing && fit) vRender();
+    });
+    window.addEventListener("resize", function () {
+      if (!fit) return;
+      window.clearTimeout(viz._rz);
+      viz._rz = window.setTimeout(function () { if (vLayout() && !playing) vRender(); }, 200);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Active section in the menu and the case-study contents
      ------------------------------------------------------------------ */
 
