@@ -146,7 +146,10 @@
   if (heroTitle) {
     fitTitle(heroTitle);
     var fitTimer = null;
+    var fitW = window.innerWidth;
     window.addEventListener("resize", function () {
+      if (window.innerWidth === fitW) return;
+      fitW = window.innerWidth;
       window.clearTimeout(fitTimer);
       fitTimer = window.setTimeout(function () { fitTitle(heroTitle); }, 120);
     });
@@ -190,11 +193,6 @@
     bloom.style.setProperty("--by", "50%");
     el.insertBefore(bloom, el.firstChild);
 
-    var dot = document.createElement("i");
-    dot.className = "boot__dot";
-    dot.style.top = rule.style.top;
-    el.appendChild(dot);
-
     document.body.appendChild(el);
     document.body.appendChild(name);
     doc.classList.add("is-booting");
@@ -210,6 +208,7 @@
       var p = Math.min(1, (now - t0) / DUR);
       var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       pct.textContent = String(Math.round(e * 100));
+      rule.style.setProperty("--p", e.toFixed(4));
       if (p < 1) window.requestAnimationFrame(count);
     }
     window.requestAnimationFrame(count);
@@ -220,6 +219,7 @@
       if (finished) return;
       finished = true;
       pct.textContent = "100";
+      rule.style.setProperty("--p", "1");
       settle(name);
       el.classList.add("is-done");
       var frame = document.createElement("i");
@@ -501,7 +501,10 @@
       each(stipples, drawStipple);
     }
     var rz = null;
+    var rzW = window.innerWidth;
     window.addEventListener("resize", function () {
+      if (window.innerWidth === rzW) return;
+      rzW = window.innerWidth;
       window.clearTimeout(rz);
       rz = window.setTimeout(function () {
         each(stipples, function (cv) { if (cv._w) drawStipple(cv); });
@@ -761,13 +764,18 @@
       rvOpener = e.currentTarget;
       if (doc.classList.contains("nav-open")) setMenu(false);
       doc.classList.add("rv-open");
+      rv.classList.remove("is-settled");
       rv.getBoundingClientRect();
       rv.classList.add("is-open");
+      window.clearTimeout(rv._t);
+      rv._t = window.setTimeout(function () { rv.classList.add("is-settled"); }, 900);
       window.setTimeout(function () { rv.querySelector(".rv__close").focus(); }, 300);
     }
 
     function closeViewer() {
       if (!rv || !rv.classList.contains("is-open")) return;
+      window.clearTimeout(rv._t);
+      rv.classList.remove("is-settled");
       rv.classList.remove("is-open");
       doc.classList.remove("rv-open");
       if (rvOpener) rvOpener.focus();
