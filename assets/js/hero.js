@@ -22,8 +22,8 @@
   var NS = "http://www.w3.org/2000/svg";
   var X_DOMAIN = [0, 1];
   var T_DOMAIN = [55, 178];
-  var X_TICKS = [0, 0.2, 0.4, 0.6, 0.8, 1];
-  var T_TICKS = [60, 90, 120, 150];
+  var X_TICKS = [0, 0.5, 1];
+  var T_TICKS = [60, 100, 140];
   var N = TXY[0].b.length;
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -124,7 +124,7 @@
     make("stop", { offset: "45%", "stop-color": "#c76a30", "stop-opacity": "0.14" }, glow);
     make("stop", { offset: "100%", "stop-color": "#c76a30", "stop-opacity": "0" }, glow);
     var lens = make("linearGradient", { id: "txy-lens", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-    make("stop", { offset: "0%", "stop-color": "#6fd3c4", "stop-opacity": "0.16" }, lens);
+    make("stop", { offset: "0%", "stop-color": "#6fd3c4", "stop-opacity": "0.1" }, lens);
     make("stop", { offset: "100%", "stop-color": "#116466", "stop-opacity": "0.04" }, lens);
     var scanG = make("linearGradient", { id: "txy-scan", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
     make("stop", { offset: "0%", "stop-color": "#6fd3c4", "stop-opacity": "0" }, scanG);
@@ -137,7 +137,7 @@
     T_TICKS.forEach(function (t) {
       make("line", {
         x1: M.l, x2: W - M.r, y1: Math.round(sy(t)) + 0.5, y2: Math.round(sy(t)) + 0.5,
-        stroke: "rgba(209,232,226,0.07)", "stroke-width": 1
+        stroke: "rgba(209,232,226,0.045)", "stroke-width": 1
       }, grid);
       var lbl = make("text", {
         x: M.l - 10, y: sy(t), "text-anchor": "end", "dominant-baseline": "middle",
@@ -146,10 +146,6 @@
       lbl.textContent = t;
     });
     X_TICKS.forEach(function (x) {
-      make("line", {
-        x1: Math.round(sx(x)) + 0.5, x2: Math.round(sx(x)) + 0.5, y1: M.t, y2: H - M.b,
-        stroke: "rgba(209,232,226,0.05)", "stroke-width": 1
-      }, grid);
       var lbl = make("text", {
         x: sx(x), y: H - M.b + 20, "text-anchor": "middle",
         "font-family": "IBM Plex Mono, monospace", "font-size": small ? 10 : 11, fill: "#7a8d87"
@@ -158,7 +154,7 @@
     });
     make("line", {
       x1: M.l, x2: W - M.r, y1: H - M.b + 0.5, y2: H - M.b + 0.5,
-      stroke: "rgba(209,232,226,0.28)", "stroke-width": 1
+      stroke: "rgba(209,232,226,0.14)", "stroke-width": 1
     }, grid);
 
     var yt = make("text", {
@@ -172,14 +168,7 @@
       "font-family": "IBM Plex Mono, monospace", "font-size": small ? 10 : 11, fill: "#7a8d87",
       "letter-spacing": "0.04em"
     }, grid);
-    xt.textContent = "x, y THF (mole fraction)";
-
-    // Static family of all nine pressures
-    var ghosts = make("g", { class: "txy-ghosts" }, svg);
-    TXY.forEach(function (c) {
-      make("path", { d: pathFrom(c.d), fill: "none", stroke: "rgba(209,232,226,0.09)", "stroke-width": 1 }, ghosts);
-      make("path", { d: pathFrom(c.b), fill: "none", stroke: "rgba(111,211,196,0.12)", "stroke-width": 1 }, ghosts);
-    });
+    xt.textContent = "x THF";
 
     // Active envelope
     nodes.lens = make("path", { fill: "url(#txy-lens)" }, svg);
@@ -194,31 +183,6 @@
     nodes.guideY = make("line", { stroke: "rgba(199,106,48,0.35)", "stroke-width": 1, "stroke-dasharray": "2 4" }, svg);
     nodes.glow = make("circle", { r: small ? 26 : 34, fill: "url(#txy-glow)" }, svg);
     nodes.dot = make("circle", { r: 4.5, fill: "#c76a30", stroke: "#0b1110", "stroke-width": 2 }, svg);
-
-    // Key
-    var key = make("g", { transform: "translate(" + (M.l + 14) + "," + (M.t + 16) + ")" }, svg);
-    var items = [
-      { t: "Bubble point", c: "#6fd3c4", type: "line", w: 2 },
-      { t: "Dew point", c: "#d1e8e2", type: "line", w: 1.5 },
-      { t: "Azeotrope", c: "#c76a30", type: "dot" }
-    ];
-    items.forEach(function (it, i) {
-      var g = make("g", { transform: "translate(0," + i * 18 + ")" }, key);
-      if (it.type === "line") {
-        make("line", { x1: 0, x2: 16, y1: 0, y2: 0, stroke: it.c, "stroke-width": it.w }, g);
-      } else {
-        make("circle", { cx: 8, cy: 0, r: 3.5, fill: it.c }, g);
-      }
-      var tx = make("text", {
-        x: 24, y: 0, "dominant-baseline": "middle",
-        "font-family": "IBM Plex Mono, monospace", "font-size": small ? 10 : 11, fill: "#a9bcb6"
-      }, g);
-      tx.textContent = it.t;
-    });
-
-    // radar-style scan across the plot
-    nodes.scan = make("rect", { x: M.l - 90, y: M.t, width: 90, height: H - M.t - M.b, fill: "url(#txy-scan)",
-      "clip-path": "url(#txy-plot)", opacity: reduce ? 0 : 1 }, svg);
 
     // probe: crosshair that reads the current bubble and dew curves
     var mono = { "font-family": "IBM Plex Mono, monospace", "font-size": small ? 10 : 11 };

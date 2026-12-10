@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026121002">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026121003">
   <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("ys-boot")!=="1"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("will-boot");setTimeout(function(){d.classList.remove("will-boot")},4000)}}catch(e){}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -175,8 +175,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
           <div class="txy" role="img" aria-label="Animated phase diagram of THF and water. As pressure rises from 1.013 to 8 bar, the azeotrope moves from 0.8336 to 0.6490 mole fraction THF."></div>
           <figcaption class="txy__readout" aria-hidden="true">
             <span>P <b data-txy-p>1.013 bar</b></span>
-            <span>Azeotrope x <b class="is-accent" data-txy-x>0.8336</b></span>
+            <span><i class="k k--az"></i>Azeotrope x <b class="is-accent" data-txy-x>0.8336</b></span>
             <span>T <b data-txy-t>64.07 &deg;C</b></span>
+            <span class="txy__keys"><span><i class="k k--bub"></i>Bubble</span><span><i class="k k--dew"></i>Dew</span></span>
           </figcaption>
         </figure>
       </div>
@@ -199,7 +200,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title rise" id="work-title" data-reveal="none">Work</h2>
+          <h2 class="section-title" id="work-title" data-reveal="none">Work</h2>
           <p class="section-head__intro" data-reveal style="--d:200">Two independent projects and one team build. The code, data and full write-ups are on GitHub.</p>
         </header>
 
@@ -278,7 +279,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
             <span class="proj__num">02</span>
             <div class="proj__main">
               <h3 class="proj__title" id="p2-title"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
-              <p class="proj__desc">I built an R pipeline that cleans 8.9 million EPA records and compares air near the Houston Ship Channel, which is lined with refineries and chemical plants, with the rest of Houston and Dallas-Fort Worth. I checked it against EPA&rsquo;s own ozone design values and wrote it up as a 29-page report.</p>
+              <p class="proj__desc">I built an R pipeline that cleans 8.9 million EPA records and compares air near the Houston Ship Channel, which is lined with refineries and chemical plants, with the rest of Houston and Dallas-Fort Worth. I checked the pipeline against EPA&rsquo;s own ozone design values before trusting any comparison.</p>
               <dl class="proj__metrics">
                 <div>
                   <dt class="visually-hidden">Regulatory check</dt>
@@ -291,7 +292,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
               </dl>
               <div class="proj__links">
                 <a class="link" href="projects/houston-air-quality/">Read case study</a>
-                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality/blob/main/houston_dfw_air_quality.pdf" target="_blank" rel="noopener">Report (PDF) <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality" target="_blank" rel="noopener">Repository <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
               </div>
             </div>
             <ul class="proj__tags" aria-label="Tools">
@@ -328,7 +329,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     <section class="section band-light" id="research" aria-labelledby="research-title">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title rise" id="research-title" data-reveal="none">Research</h2>
+          <h2 class="section-title" id="research-title" data-reveal="none">Research</h2>
           <p class="section-head__intro" data-reveal style="--d:200">Undergraduate research with Dr. Emil Obeid at AUM, October 2026 to present.</p>
         </header>
 
@@ -430,7 +431,17 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title rise" id="skills-title" data-reveal="none">Skills</h2>
+          <h2 class="section-title" id="skills-title" data-reveal="none">Skills</h2>
+          <div class="vlog" data-vlog role="group" aria-label="Checks against published and official values">
+            <div class="vlog__bar"><span>validation.log</span><span data-vlog-status>running</span></div>
+            <ol class="vlog__lines">
+              <li style="--k:0"><span class="vlog__ok">&#10003;</span><span class="vlog__name">Wilson vs published azeotrope</span><span class="vlog__dots"></span><span class="vlog__val">0.68%</span></li>
+              <li style="--k:1"><span class="vlog__ok">&#10003;</span><span class="vlog__name">LP duty vs ChemSep design</span><span class="vlog__dots"></span><span class="vlog__val">0.2%</span></li>
+              <li style="--k:2"><span class="vlog__ok">&#10003;</span><span class="vlog__name">Daily maxima rebuilt from hourly</span><span class="vlog__dots"></span><span class="vlog__val">27,747/27,747</span></li>
+              <li style="--k:3"><span class="vlog__ok vlog__ok--near">&asymp;</span><span class="vlog__name">EPA ozone design values</span><span class="vlog__dots"></span><span class="vlog__val">61/66</span></li>
+              <li style="--k:4"><span class="vlog__ok">&#10003;</span><span class="vlog__name">Ridge model R&sup2;, 135 trials</span><span class="vlog__dots"></span><span class="vlog__val">0.866</span></li>
+            </ol>
+          </div>
         </header>
         <div class="skills">
           <canvas class="skills__grain" data-stipple="skills" aria-hidden="true"></canvas>
@@ -460,7 +471,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title rise" id="education-title" data-reveal="none">Education</h2>
+          <h2 class="section-title" id="education-title" data-reveal="none">Education</h2>
         </header>
 
         <div class="edu">
@@ -535,7 +546,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title rise" id="contact-title" data-reveal="none">Contact</h2>
+          <h2 class="section-title" id="contact-title" data-reveal="none">Contact</h2>
         </header>
         <div class="contact__grid">
           <p class="contact__line" data-reveal>Open to summer 2027 internships in data science and analytics.</p>
@@ -601,9 +612,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026121002" defer></script>
-  <script src="assets/js/fx.js?v=2026121002" defer></script>
-  <script src="assets/js/hero.js?v=2026121002" defer></script>
-  <script src="assets/js/charts.js?v=2026121002" defer></script>
+  <script src="assets/js/main.js?v=2026121003" defer></script>
+  <script src="assets/js/fx.js?v=2026121003" defer></script>
+  <script src="assets/js/hero.js?v=2026121003" defer></script>
+  <script src="assets/js/charts.js?v=2026121003" defer></script>
 </body>
 </html>

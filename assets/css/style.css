@@ -810,59 +810,87 @@ html.nav-open {
 }
 
 /* --------------------------------------------------------------------------
-   Headline slices: each letter arrives in three offset strips
+   Title assembly: letters converge from the centre, unblur and settle
    -------------------------------------------------------------------------- */
 
-.slice-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.slice {
-  position: relative;
+.ch {
   display: inline-block;
 }
 
-.slice i {
-  font-style: normal;
-  display: block;
-}
-
-.slice i + i {
-  position: absolute;
-  inset: 0;
-}
-
-.slice i:nth-child(1) {
-  clip-path: inset(-20% -5% 63.5% -5%);
-}
-
-.slice i:nth-child(2) {
-  clip-path: inset(35.5% -5% 31.5% -5%);
-}
-
-.slice i:nth-child(3) {
-  clip-path: inset(67.5% -5% -20% -5%);
-}
-
-.is-settled .slice i:first-child {
-  clip-path: none;
-}
-
-.is-settled .slice i + i {
-  display: none;
-}
-
-.js .is-sliced .slice i {
+.js .is-assembling .ch {
   opacity: 0;
-  transform: translateX(var(--sx, 0));
-  transition: transform 1.3s var(--ease-out), opacity 0.55s var(--ease);
-  transition-delay: calc(var(--i) * 46ms + var(--sd, 0ms));
+  filter: blur(14px);
+  transform: translate3d(var(--dx, 0), 0.16em, 0) scale(1.14);
+  will-change: transform, filter, opacity;
 }
 
-.js .is-sliced.is-in .slice i {
+.js .is-assembling.is-in .ch,
+.js .is-assembling.is-visible .ch {
   opacity: 1;
+  filter: blur(0);
   transform: none;
+  transition:
+    transform 2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.1s var(--ease);
+  transition-delay: calc(var(--o, 0ms) + var(--sd, 0ms));
+}
+
+.js .is-settled .ch {
+  will-change: auto;
+}
+
+.boot__rule {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(209, 232, 226, 0.55) 20%, rgba(209, 232, 226, 0.55) 80%, transparent);
+  transform: scaleX(0);
+  transition: transform 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, opacity 0.6s var(--ease);
+}
+
+.boot.is-run .boot__rule {
+  transform: scaleX(1);
+}
+
+.boot.is-done .boot__rule {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* Section titles ripple on hover */
+.section-title.is-waving .ch {
+  animation: title-wave 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--k) * 45ms);
+}
+
+@keyframes title-wave {
+  0% {
+    transform: none;
+  }
+  38% {
+    transform: translateY(-0.09em);
+    color: var(--teal-bright);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.band-light .section-title.is-waving .ch {
+  animation-name: title-wave-light;
+}
+
+@keyframes title-wave-light {
+  0% {
+    transform: none;
+  }
+  38% {
+    transform: translateY(-0.09em);
+    color: var(--paper-teal);
+  }
+  100% {
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -954,6 +982,8 @@ html.nav-open {
   position: relative;
   aspect-ratio: 16 / 10;
   cursor: crosshair;
+  -webkit-mask-image: radial-gradient(130% 120% at 22% 78%, #000 58%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  mask-image: radial-gradient(130% 120% at 22% 78%, #000 58%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
 }
 
 .hero__figure .txy svg {
@@ -964,10 +994,10 @@ html.nav-open {
 
 .txy__readout {
   display: flex;
-  gap: clamp(16px, 3vw, 40px);
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(16px, 2.6vw, 32px);
+  margin-top: 6px;
   font-family: var(--font-mono);
   font-size: var(--fs-4);
   color: var(--ink-3);
@@ -981,6 +1011,38 @@ html.nav-open {
 
 .txy__readout b.is-accent {
   color: var(--accent);
+}
+
+.txy__readout .k {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.k--az {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.k--bub,
+.k--dew {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--teal-bright);
+}
+
+.k--dew {
+  height: 1.5px;
+  background: var(--mint);
+}
+
+.txy__keys {
+  display: inline-flex;
+  gap: 18px;
+  margin-left: auto;
 }
 
 .txy__readout b {
@@ -1582,6 +1644,122 @@ html.nav-open {
   opacity: 0.6;
 }
 
+.vlog {
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(209, 232, 226, 0.03), rgba(209, 232, 226, 0.01));
+  font-family: var(--font-mono);
+  font-size: var(--fs-4);
+  color: var(--ink-2);
+  overflow: hidden;
+}
+
+.vlog__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+.vlog__bar span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+  animation: vlog-pulse 1.2s ease-in-out infinite;
+}
+
+.vlog.is-done .vlog__bar span:first-child::before {
+  background: var(--teal);
+  animation: none;
+}
+
+@keyframes vlog-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.vlog__lines {
+  padding: 12px 16px 14px;
+}
+
+.vlog__lines li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, max-content) minmax(12px, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 5px;
+}
+
+.vlog__ok {
+  color: var(--teal);
+}
+
+.vlog__ok--near {
+  color: var(--accent);
+}
+
+.vlog__name {
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vlog__dots {
+  border-bottom: 1px dotted var(--line-3);
+  transform-origin: 0 50%;
+  height: 0.6em;
+}
+
+.vlog__val {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.js .vlog li > * {
+  opacity: 0;
+}
+
+.js .vlog .vlog__name {
+  clip-path: inset(0 100% 0 0);
+}
+
+.js .vlog .vlog__dots {
+  transform: scaleX(0);
+}
+
+.js .vlog.is-run li > * {
+  opacity: 1;
+  transition: opacity 0.3s var(--ease), clip-path 0.5s steps(22), transform 0.5s var(--ease-out);
+  transition-delay: calc(var(--k) * 420ms);
+}
+
+.js .vlog.is-run .vlog__name {
+  clip-path: inset(0 0 0 0);
+}
+
+.js .vlog.is-run .vlog__dots {
+  transform: none;
+  transition-delay: calc(var(--k) * 420ms + 250ms);
+}
+
+.js .vlog.is-run .vlog__val,
+.js .vlog.is-run .vlog__ok {
+  transition-delay: calc(var(--k) * 420ms + 380ms);
+}
+
 /* --------------------------------------------------------------------------
    Education
    -------------------------------------------------------------------------- */
@@ -1647,7 +1825,7 @@ html.nav-open {
   padding-top: 24px;
   border-top: 1px solid var(--line);
   color: var(--ink-2);
-  font-size: var(--fs-4);
+  font-size: var(--fs-3);
 }
 
 .edu__facts li {
@@ -2639,7 +2817,7 @@ a.panel:hover {
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
   margin-block: 36px;
   counter-reset: step;
@@ -3505,7 +3683,7 @@ a.panel:hover {
   .js [data-reveal],
   .js [data-load],
   .js .rise .word__in,
-  .js .is-sliced .slice i {
+  .js .is-assembling .ch {
     opacity: 1 !important;
     transform: none !important;
   }
