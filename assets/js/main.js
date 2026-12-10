@@ -185,6 +185,16 @@
     rule.style.top = ((window.innerHeight + rect.height) / 2 + Math.max(18, rect.height * 0.22)).toFixed(1) + "px";
     el.appendChild(rule);
 
+    var bloom = document.createElement("i");
+    bloom.className = "boot__bloom";
+    bloom.style.setProperty("--by", "50%");
+    el.insertBefore(bloom, el.firstChild);
+
+    var dot = document.createElement("i");
+    dot.className = "boot__dot";
+    dot.style.top = rule.style.top;
+    el.appendChild(dot);
+
     document.body.appendChild(el);
     document.body.appendChild(name);
     doc.classList.add("is-booting");
@@ -212,6 +222,12 @@
       pct.textContent = "100";
       settle(name);
       el.classList.add("is-done");
+      var frame = document.createElement("i");
+      frame.className = "boot__frame";
+      frame.setAttribute("aria-hidden", "true");
+      document.body.appendChild(frame);
+      window.requestAnimationFrame(function () { frame.classList.add("is-on"); });
+      window.setTimeout(function () { frame.remove(); }, 1900);
       name.style.transition = "transform 1.45s cubic-bezier(0.76, 0, 0.24, 1) 0.12s";
       name.getBoundingClientRect();
       name.style.transform = "none";
@@ -702,6 +718,64 @@
     box.addEventListener("click", shut);
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && box.classList.contains("is-open")) shut();
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Resume viewer: opens in place, the sheet slides in diagonally.
+     Phones keep the normal link, since mobile browsers show only the
+     first page of a PDF inside a frame.
+     ------------------------------------------------------------------ */
+
+  var resumeLinks = document.querySelectorAll("a[data-resume]");
+  var touchOnly = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  if (resumeLinks.length && !touchOnly) {
+    var rv = null, rvFrame = null, rvOpener = null;
+    var pdf = resumeLinks[0].getAttribute("href");
+
+    function buildViewer() {
+      rv = document.createElement("div");
+      rv.className = "rv";
+      rv.setAttribute("role", "dialog");
+      rv.setAttribute("aria-modal", "true");
+      rv.setAttribute("aria-label", "Resume");
+      rv.innerHTML =
+        '<div class="rv__backdrop"></div>' +
+        '<div class="rv__sheet">' +
+        '<div class="rv__bar"><span>Yousef Shamsaldeen, Resume</span>' +
+        '<div class="rv__actions"><a class="link link--muted" href="' + pdf + '" download>Download</a>' +
+        '<a class="link link--muted" href="' + pdf + '" target="_blank" rel="noopener">Open in new tab</a>' +
+        '<button class="rv__close" type="button" aria-label="Close resume">' +
+        '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button></div></div>' +
+        '<iframe title="Resume of Yousef Shamsaldeen"></iframe></div>';
+      document.body.appendChild(rv);
+      rvFrame = rv.querySelector("iframe");
+      rv.querySelector(".rv__backdrop").addEventListener("click", closeViewer);
+      rv.querySelector(".rv__close").addEventListener("click", closeViewer);
+    }
+
+    function openViewer(e) {
+      e.preventDefault();
+      if (!rv) buildViewer();
+      if (!rvFrame.getAttribute("src")) rvFrame.setAttribute("src", pdf + "#view=FitH&navpanes=0");
+      rvOpener = e.currentTarget;
+      if (doc.classList.contains("nav-open")) setMenu(false);
+      doc.classList.add("rv-open");
+      rv.getBoundingClientRect();
+      rv.classList.add("is-open");
+      window.setTimeout(function () { rv.querySelector(".rv__close").focus(); }, 300);
+    }
+
+    function closeViewer() {
+      if (!rv || !rv.classList.contains("is-open")) return;
+      rv.classList.remove("is-open");
+      doc.classList.remove("rv-open");
+      if (rvOpener) rvOpener.focus();
+    }
+
+    each(resumeLinks, function (a) { a.addEventListener("click", openViewer); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeViewer();
     });
   }
 

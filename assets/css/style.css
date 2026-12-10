@@ -857,6 +857,120 @@ html.nav-open {
   transition-delay: 0s;
 }
 
+/* Glow that blooms behind the name while it assembles */
+.boot__bloom {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42vmax 22vmax at 42% var(--by, 50%), rgba(44, 159, 146, 0.2), rgba(44, 159, 146, 0.07) 50%, rgba(44, 159, 146, 0) 100%),
+    radial-gradient(30vmax 17vmax at 63% calc(var(--by, 50%) + 4%), rgba(184, 90, 38, 0.15), rgba(184, 90, 38, 0.05) 50%, rgba(184, 90, 38, 0) 100%);
+  opacity: 0;
+  transition: opacity 2.2s var(--ease);
+}
+
+.boot.is-run .boot__bloom {
+  opacity: 1;
+}
+
+.boot.is-done .boot__bloom {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+
+/* Orange point at the centre of the hairline, like the logo's azeotrope */
+.boot__dot {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.4s var(--ease) 0.25s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+}
+
+.boot.is-run .boot__dot {
+  opacity: 1;
+  transform: none;
+  animation: boot-ping 1.6s ease-out 0.6s infinite;
+}
+
+.boot.is-done .boot__dot {
+  opacity: 0;
+  transition-delay: 0s;
+  animation: none;
+}
+
+@keyframes boot-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(199, 106, 48, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(199, 106, 48, 0);
+  }
+}
+
+/* Thin outline that tracks the opening panel */
+.boot__frame {
+  position: fixed;
+  z-index: 202;
+  top: 70%;
+  right: 50%;
+  bottom: 30%;
+  left: 50%;
+  border: 1px solid rgba(111, 211, 196, 0.7);
+  box-shadow: 0 0 24px rgba(111, 211, 196, 0.25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot__frame.is-on {
+  animation: boot-frame 1.7s var(--ease-wipe) forwards;
+}
+
+@keyframes boot-frame {
+  0% {
+    top: 70%;
+    right: 50%;
+    bottom: 30%;
+    left: 50%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  38% {
+    top: 44%;
+    right: 40%;
+    bottom: 8%;
+    left: 40%;
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    top: -2%;
+    right: -2%;
+    bottom: -2%;
+    left: -2%;
+    opacity: 0;
+  }
+}
+
+/* The assembled name settles in from a slight zoom */
+.boot__name > span {
+  transform: scale(1.06);
+  transform-origin: 50% 60%;
+  transition: transform 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.boot__name.is-in > span {
+  transform: none;
+}
+
 /* Section titles: letters drift up a little and come into focus, left to right */
 .section-title {
   white-space: nowrap;
@@ -914,7 +1028,7 @@ html.nav-open {
   height: 70vmax;
   left: -28vmax;
   bottom: -40vmax;
-  background: radial-gradient(closest-side, rgba(184, 90, 38, 0.2), rgba(184, 90, 38, 0.11) 45%, rgba(184, 90, 38, 0.04) 75%, rgba(184, 90, 38, 0));
+  background: radial-gradient(closest-side, rgba(184, 90, 38, 0.22), rgba(184, 90, 38, 0.12) 45%, rgba(184, 90, 38, 0.04) 75%, rgba(184, 90, 38, 0));
   animation: glow-drift-a 26s ease-in-out infinite alternate;
 }
 
@@ -923,7 +1037,7 @@ html.nav-open {
   height: 80vmax;
   right: -30vmax;
   top: -42vmax;
-  background: radial-gradient(closest-side, rgba(44, 159, 146, 0.3), rgba(44, 159, 146, 0.16) 45%, rgba(44, 159, 146, 0.05) 75%, rgba(44, 159, 146, 0));
+  background: radial-gradient(closest-side, rgba(44, 159, 146, 0.17), rgba(44, 159, 146, 0.09) 45%, rgba(44, 159, 146, 0.03) 75%, rgba(44, 159, 146, 0));
   animation: glow-drift-b 30s ease-in-out infinite alternate;
 }
 
@@ -1680,14 +1794,69 @@ html.nav-open {
   grid-row: 1;
 }
 
+.edu__gpa {
+  position: relative;
+  isolation: isolate;
+}
+
+.edu__gpa::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40% -20% -50% -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(44, 159, 146, 0.16), rgba(44, 159, 146, 0.06) 55%, rgba(44, 159, 146, 0));
+  pointer-events: none;
+}
+
 .edu__gpa .value {
   display: block;
   font-size: var(--fs-1);
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  color: var(--teal-bright);
   font-variant-numeric: tabular-nums;
+}
+
+.gpa-meter {
+  position: relative;
+  display: block;
+  height: 2px;
+  margin-top: 18px;
+  background: var(--line-2);
+  border-radius: 1px;
+}
+
+.gpa-meter i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 99%;
+  background: var(--teal);
+  border-radius: 1px;
+  transform-origin: 0 50%;
+}
+
+.gpa-meter i::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.js .edu__gpa .gpa-meter i {
+  transform: scaleX(0);
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.js .edu__gpa.is-visible .gpa-meter i {
+  transform: none;
 }
 
 .edu__gpa .value small {
@@ -1991,6 +2160,116 @@ html.nav-open {
 /* Small footer on secondary pages */
 .footer--simple .footer__cols {
   padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+/* --------------------------------------------------------------------------
+   Resume viewer: the sheet slides in diagonally and settles
+   -------------------------------------------------------------------------- */
+
+.rv {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vh, 32px) 16px;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.8s;
+}
+
+.rv.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s;
+}
+
+.rv__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 9, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.rv.is-open .rv__backdrop {
+  opacity: 1;
+}
+
+.rv__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  height: min(94vh, 1120px);
+  background: var(--bg-raised);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+  transform-origin: 100% 100%;
+  transform: translate3d(55vw, 75vh, 0) rotate(-16deg);
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.4s var(--ease) 0.35s;
+}
+
+.rv.is-open .rv__sheet {
+  transform: none;
+  opacity: 1;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s var(--ease);
+}
+
+.rv__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-4);
+  color: var(--ink-2);
+}
+
+.rv__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.rv__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.rv__close:hover {
+  transform: rotate(90deg);
+}
+
+.rv__close svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.rv iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+html.rv-open {
+  overflow: hidden;
 }
 
 /* --------------------------------------------------------------------------
