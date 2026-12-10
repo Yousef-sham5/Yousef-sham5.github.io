@@ -108,7 +108,34 @@
       window.requestAnimationFrame(function () { el.classList.add("is-in"); });
     });
     var count = el.querySelectorAll(".slice").length;
-    window.setTimeout(function () { settle(el); }, (delay || 0) + count * 34 + 1300);
+    window.setTimeout(function () { settle(el); }, (delay || 0) + count * 46 + 1450);
+  }
+
+  /* The name fills the content width on one line (two stacked lines on phones) */
+  function fitTitle(el) {
+    if (!el) return;
+    var box = el.parentNode;
+    var cs = window.getComputedStyle(box);
+    var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = "100px";
+    var spans = el.children;
+    var stacked = window.getComputedStyle(el).flexDirection === "column";
+    var w = 0;
+    for (var i = 0; i < spans.length; i++) {
+      var sw = spans[i].getBoundingClientRect().width;
+      w = stacked ? Math.max(w, sw) : w + sw;
+    }
+    if (!stacked) w += parseFloat(window.getComputedStyle(el).columnGap || "0") * (spans.length - 1);
+    if (w > 0) el.style.fontSize = (100 * avail / w * 0.998).toFixed(2) + "px";
+  }
+
+  if (heroTitle) {
+    fitTitle(heroTitle);
+    var fitTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(fitTimer);
+      fitTimer = window.setTimeout(function () { fitTitle(heroTitle); }, 120);
+    });
   }
 
   function boot() {
@@ -118,49 +145,60 @@
     el.className = "boot";
     el.setAttribute("aria-hidden", "true");
     el.innerHTML =
-      '<div class="container boot__meta"><span>Yousef Shamsaldeen</span><span>Kuwait, 29.38&deg; N 47.98&deg; E</span>' +
-      '<span>Loading <b data-boot-pct>0</b>%</span></div><div class="boot__bar"><i></i></div>';
+      '<div class="container boot__meta"><span>Yousef Shamsaldeen<br>Data and chemical engineering</span>' +
+      '<span>Kuwait<br>29.38&deg; N 47.98&deg; E</span>' +
+      '<span>Loading<br><b data-boot-pct>0</b>%</span></div>';
 
+    fitTitle(heroTitle);
     settle(heroTitle);
     var rect = heroTitle.getBoundingClientRect();
-    var clone = heroTitle.cloneNode(true);
-    clone.removeAttribute("id");
-    clone.removeAttribute("aria-label");
-    clone.classList.add("boot__name");
-    clone.style.left = rect.left + "px";
-    clone.style.top = rect.top + "px";
-    clone.style.width = rect.width + "px";
-    el.appendChild(clone);
+
+    /* The name starts in the middle of the screen, then rises to its place in the hero */
+    var name = heroTitle.cloneNode(true);
+    name.removeAttribute("id");
+    name.removeAttribute("aria-label");
+    name.classList.add("boot__name");
+    name.style.left = rect.left + "px";
+    name.style.top = rect.top + "px";
+    name.style.width = rect.width + "px";
+    var startY = (window.innerHeight - rect.height) / 2 - rect.top;
+    name.style.transform = "translateY(" + startY.toFixed(1) + "px)";
+
     document.body.appendChild(el);
+    document.body.appendChild(name);
     doc.classList.add("is-booting");
 
     var pct = el.querySelector("[data-boot-pct]");
-    var bar = el.querySelector(".boot__bar i");
     var t0 = null;
     var finished = false;
-    var DUR = 1900;
+    var DUR = 2100;
 
     function count(now) {
       if (finished) return;
       if (!t0) t0 = now;
       var p = Math.min(1, (now - t0) / DUR);
-      var e = 1 - Math.pow(1 - p, 3);
+      var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       pct.textContent = String(Math.round(e * 100));
-      bar.style.setProperty("--p", e.toFixed(4));
       if (p < 1) window.requestAnimationFrame(count);
     }
     window.requestAnimationFrame(count);
-    playTitle(clone, 150);
+    playTitle(name, 120);
 
     function finish() {
       if (finished) return;
       finished = true;
       pct.textContent = "100";
-      bar.style.setProperty("--p", "1");
+      settle(name);
       el.classList.add("is-done");
+      name.style.transition = "transform 1.45s cubic-bezier(0.76, 0, 0.24, 1) 0.12s";
+      name.getBoundingClientRect();
+      name.style.transform = "none";
       doc.classList.remove("will-boot");
-      doc.classList.remove("is-booting");
       loaded();
+      window.setTimeout(function () {
+        doc.classList.remove("is-booting");
+        name.remove();
+      }, 1650);
       window.setTimeout(function () { el.remove(); }, 1800);
     }
     var timer = window.setTimeout(finish, DUR + 250);
@@ -174,6 +212,7 @@
   } else {
     doc.classList.remove("will-boot");
     whenFonts(function () {
+      fitTitle(heroTitle);
       playTitle(heroTitle, 120);
       loaded();
     });
@@ -269,9 +308,12 @@
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        var repeat = entry.target.hasAttribute("data-repeat");
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+          if (!repeat) io.unobserve(entry.target);
+        } else if (repeat && entry.boundingClientRect.top > 0) {
+          entry.target.classList.remove("is-visible");
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
@@ -339,6 +381,15 @@
       decay: 0.12,
       rgb: "209,232,226",
       alpha: 0.42
+    },
+    skills: {
+      seed: 11,
+      peaks: [[0.42, 0.25, 0.6], [0.82, 0.13, 0.16]],
+      base: 0.02,
+      density: 0.085,
+      decay: 0.22,
+      rgb: "209,232,226",
+      alpha: 0.5
     },
     footer: {
       seed: 23,
