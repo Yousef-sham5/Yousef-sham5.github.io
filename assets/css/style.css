@@ -1795,7 +1795,7 @@ html.nav-open {
   --pa: var(--teal);
   position: relative;
   display: grid;
-  grid-template-columns: 56px minmax(0, 3.3fr) minmax(0, 3.2fr) minmax(0, 4.2fr) 140px;
+  grid-template-columns: 56px minmax(0, 5fr) minmax(0, 5fr) 140px;
   gap: 16px clamp(20px, 2.6vw, 44px);
   align-items: start;
   padding-block: clamp(26px, 3vw, 40px);
@@ -1844,10 +1844,9 @@ html.nav-open {
 
 .sk__tags {
   display: grid;
-  gap: 5px;
-  padding-top: 0.55em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-4);
+  gap: 4px;
+  padding-top: 0.35em;
+  font-size: var(--fs-3);
   line-height: 1.45;
   color: var(--pa);
 }
@@ -1979,15 +1978,12 @@ html.nav-open {
 @media (max-width: 1100px) {
   .sk {
     grid-template-columns: 40px minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-areas:
-      "num name detail"
-      "num tags detail";
+    grid-template-areas: "num name tags";
   }
 
   .sk__num { grid-area: num; }
   .sk__name { grid-area: name; }
   .sk__tags { grid-area: tags; }
-  .sk__detail { grid-area: detail; }
 
   .sk__art {
     display: none;
@@ -2000,7 +1996,6 @@ html.nav-open {
     grid-template-areas:
       "num"
       "name"
-      "detail"
       "tags";
     gap: 12px;
   }
