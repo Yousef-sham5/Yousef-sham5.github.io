@@ -1844,11 +1844,28 @@ html.nav-open {
 
 .sk__tags {
   display: grid;
-  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
   padding-top: 0.35em;
   font-size: var(--fs-3);
-  line-height: 1.45;
-  color: var(--pa);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.sk__tags li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.sk__tags li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pa);
 }
 
 .sk__detail {
@@ -2005,9 +2022,8 @@ html.nav-open {
   }
 
   .sk__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
     padding-top: 2px;
   }
 
