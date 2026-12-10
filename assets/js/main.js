@@ -220,6 +220,7 @@
     }
     window.requestAnimationFrame(count);
     playTitle(name, 140);
+    window.setTimeout(function () { name.classList.add("is-flash"); }, 1650);
     window.requestAnimationFrame(function () { el.classList.add("is-run"); });
 
     function finish() {

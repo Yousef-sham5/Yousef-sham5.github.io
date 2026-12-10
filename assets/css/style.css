@@ -782,6 +782,37 @@ html.nav-open {
   opacity: 1;
 }
 
+/* Zipper: every other column drops instead of rising */
+.boot__cols i:nth-child(even)::after {
+  top: 0;
+  bottom: auto;
+}
+
+.boot.is-done .boot__cols i:nth-child(even) {
+  transform: translate3d(0, 101%, 0);
+}
+
+/* A glint runs across the name once the letters lock in */
+.boot__name.is-flash .ch {
+  animation: name-glint 0.85s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--k) * 38ms);
+}
+
+@keyframes name-glint {
+  0% {
+    color: inherit;
+    text-shadow: none;
+  }
+  35% {
+    color: #fff;
+    text-shadow: 0 0 22px rgba(111, 211, 196, 0.85), 0 0 2px rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
 .boot.is-done .boot__cols i {
   transform: translate3d(0, -101%, 0);
   transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
@@ -1024,6 +1055,11 @@ html.nav-open {
   font-family: var(--font-mono);
   font-size: var(--fs-4);
   color: var(--ink-3);
+}
+
+.hero__meta b {
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .hero__figure {
