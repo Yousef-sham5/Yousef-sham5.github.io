@@ -140,6 +140,7 @@
       w = stacked ? Math.max(w, sw) : w + sw;
     }
     if (!stacked) w += parseFloat(window.getComputedStyle(el).columnGap || "0") * (spans.length - 1);
+    else avail *= 0.76;
     if (w > 0) el.style.fontSize = (100 * avail / w * 0.998).toFixed(2) + "px";
   }
 
@@ -184,7 +185,10 @@
     var rule = document.createElement("i");
     rule.className = "boot__rule";
     rule.style.left = rect.left + "px";
-    rule.style.width = rect.width + "px";
+    var nameW = 0;
+    each(heroTitle.children, function (sp) { nameW = Math.max(nameW, sp.getBoundingClientRect().width); });
+    var stackedName = window.getComputedStyle(heroTitle).flexDirection === "column";
+    rule.style.width = (stackedName ? nameW : rect.width) + "px";
     rule.style.top = ((window.innerHeight + rect.height) / 2 + Math.max(18, rect.height * 0.22)).toFixed(1) + "px";
     el.appendChild(rule);
 
