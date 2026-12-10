@@ -146,6 +146,9 @@
 
   if (heroTitle) {
     fitTitle(heroTitle);
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('400 100px "Gloock"').then(function () { fitTitle(heroTitle); });
+    }
     var fitTimer = null;
     var fitW = window.innerWidth;
     window.addEventListener("resize", function () {
@@ -248,7 +251,10 @@
 
   var canBoot = heroTitle && !reduce && doc.classList.contains("will-boot") && (window.scrollY || 0) < 10;
   if (canBoot) {
-    whenFonts(boot, 1200);
+    var booted = false;
+    var go = function () { if (!booted) { booted = true; boot(); } };
+    if (document.fonts && document.fonts.load) document.fonts.load('400 100px "Gloock"').then(go, go);
+    window.setTimeout(go, 2500);
   } else {
     doc.classList.remove("will-boot");
     whenFonts(function () {

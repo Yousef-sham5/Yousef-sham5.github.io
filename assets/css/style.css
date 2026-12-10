@@ -1153,7 +1153,7 @@ html.nav-open {
   justify-content: space-between;
   gap: 0.26em;
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 7.2vw, 8.5rem);
+  font-size: calc((min(100vw, var(--container)) - 2 * var(--gutter)) / 11.55);
   font-weight: 400;
   line-height: 0.86;
   letter-spacing: -0.005em;
@@ -1783,6 +1783,245 @@ html.nav-open {
 }
 
 /* --------------------------------------------------------------------------
+   Skills: rows in the style of the project list
+   -------------------------------------------------------------------------- */
+
+.sk-list {
+  border-bottom: 1px solid var(--line);
+  perspective: 1400px;
+}
+
+.sk {
+  --pa: var(--teal);
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 3.3fr) minmax(0, 3.2fr) minmax(0, 4.2fr) 140px;
+  gap: 16px clamp(20px, 2.6vw, 44px);
+  align-items: start;
+  padding-block: clamp(26px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+  transform-origin: 50% 0;
+  isolation: isolate;
+}
+
+.sk--orange {
+  --pa: var(--accent);
+}
+
+.sk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(209, 232, 226, 0.025);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.sk:hover::before {
+  opacity: 1;
+}
+
+.sk__num {
+  padding-top: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-4);
+  color: var(--ink-3);
+}
+
+.sk__name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  transition: transform 0.7s var(--ease-out), color 0.4s var(--ease);
+}
+
+.sk:hover .sk__name {
+  transform: translateX(10px);
+}
+
+.sk__tags {
+  display: grid;
+  gap: 5px;
+  padding-top: 0.55em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-4);
+  line-height: 1.45;
+  color: var(--pa);
+}
+
+.sk__detail {
+  padding-top: 0.25em;
+  color: var(--ink-2);
+}
+
+.sk__art {
+  align-self: center;
+  color: var(--pa);
+  opacity: 0.7;
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease-out);
+}
+
+.sk:hover .sk__art {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.sk__art svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sk__art .sk-axis {
+  fill: none;
+  stroke: var(--line-3);
+  stroke-width: 1;
+}
+
+.sk__art .sk-dots circle {
+  fill: currentColor;
+}
+
+.sk__art .sk-line {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.sk__art .sk-bars rect {
+  fill: var(--line-3);
+}
+
+.sk__art .sk-bars rect.hi {
+  fill: currentColor;
+}
+
+.sk__art .sk-col {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.4;
+}
+
+.sk__art .sk-trays path {
+  stroke: var(--line-3);
+  stroke-width: 1;
+}
+
+.sk__art .sk-flow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.sk__art .sk-recycle {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.sk__art .sk-peaks {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* the little drawings trace in as each row lands */
+.js .sk .sk-line,
+.js .sk .sk-peaks,
+.js .sk .sk-flow,
+.js .sk .sk-col {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  transition: stroke-dashoffset 1.6s var(--ease-in-out) 0.5s;
+}
+
+.js .sk.is-visible .sk-line,
+.js .sk.is-visible .sk-peaks,
+.js .sk.is-visible .sk-flow,
+.js .sk.is-visible .sk-col {
+  stroke-dashoffset: 0;
+}
+
+.js .sk .sk-dots circle,
+.js .sk .sk-bars rect {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease-out);
+}
+
+.js .sk.is-visible .sk-dots circle,
+.js .sk.is-visible .sk-bars rect {
+  opacity: 1;
+  transform: none;
+}
+
+.sk-dots circle:nth-child(2), .sk-bars rect:nth-child(2) { transition-delay: 0.36s; }
+.sk-dots circle:nth-child(3), .sk-bars rect:nth-child(3) { transition-delay: 0.42s; }
+.sk-dots circle:nth-child(4), .sk-bars rect:nth-child(4) { transition-delay: 0.48s; }
+.sk-dots circle:nth-child(5), .sk-bars rect:nth-child(5) { transition-delay: 0.54s; }
+.sk-dots circle:nth-child(6), .sk-bars rect:nth-child(6) { transition-delay: 0.6s; }
+.sk-dots circle:nth-child(7), .sk-bars rect:nth-child(7) { transition-delay: 0.66s; }
+.sk-dots circle:nth-child(8), .sk-bars rect:nth-child(8) { transition-delay: 0.72s; }
+.sk-dots circle:nth-child(9), .sk-bars rect:nth-child(9) { transition-delay: 0.78s; }
+.sk-dots circle:nth-child(10) { transition-delay: 0.84s; }
+.sk-dots circle:nth-child(11) { transition-delay: 0.9s; }
+.sk-dots circle:nth-child(12) { transition-delay: 0.96s; }
+.sk-dots circle:nth-child(1), .sk-bars rect:nth-child(1) { transition-delay: 0.3s; }
+
+@media (max-width: 1100px) {
+  .sk {
+    grid-template-columns: 40px minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "num name detail"
+      "num tags detail";
+  }
+
+  .sk__num { grid-area: num; }
+  .sk__name { grid-area: name; }
+  .sk__tags { grid-area: tags; }
+  .sk__detail { grid-area: detail; }
+
+  .sk__art {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "num"
+      "name"
+      "detail"
+      "tags";
+    gap: 12px;
+  }
+
+  .sk__num {
+    padding-top: 0;
+  }
+
+  .sk__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-top: 2px;
+  }
+
+  .sk:hover .sk__name {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Education
    -------------------------------------------------------------------------- */
 
@@ -1826,7 +2065,7 @@ html.nav-open {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -40% -20% -50% -30%;
+  inset: -40% 0 -50% -40%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(44, 159, 146, 0.16), rgba(44, 159, 146, 0.06) 55%, rgba(44, 159, 146, 0));
   pointer-events: none;
@@ -1915,8 +2154,8 @@ html.nav-open {
   padding-block: 20px;
   border-block: 1px solid var(--line);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 
 .ribbon__track {
@@ -1925,9 +2164,6 @@ html.nav-open {
   animation: ribbon 46s linear infinite;
 }
 
-.ribbon:hover .ribbon__track {
-  animation-play-state: paused;
-}
 
 .ribbon ul {
   display: flex;
@@ -3963,6 +4199,7 @@ a.panel:hover {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.04em;
+    font-size: calc((100vw - 2 * var(--gutter)) * 0.76 / 7.45);
   }
 
   .boot__meta {
