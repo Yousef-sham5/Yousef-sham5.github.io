@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=2026121012">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2026121014">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="cs-page">
@@ -80,17 +80,18 @@
             <p>A published Ridge regression model, re-tested on all 135 trials</p>
         </div>
         <div class="menu__pv" data-pv="skills">
-            <pre aria-hidden="true"><b>SELECT</b> pressure, reflux,
-       <b>MIN</b>(duty_kw) <b>AS</b> duty
-<b>FROM</b> runs
-<b>WHERE</b> converged = <i>1</i>
-<b>GROUP BY</b> pressure;
-
-<b>library</b>(tidyverse)
-aqs |&gt; <b>filter</b>(site %in% channel)
-
-<b>import</b> pandas <b>as</b> pd</pre>
-            <p>SQL, Python and R</p>
+            <pre aria-hidden="true"><b>WITH</b> lagged <b>AS</b> (
+  <b>SELECT</b> batch, code, tbl_speed,
+    <b>LAG</b>(tbl_speed) <b>OVER</b> (
+      <b>PARTITION BY</b> batch
+      <b>ORDER BY</b> rowid) <b>AS</b> prev_speed
+  <b>FROM</b> ts_raw
+  <b>WHERE</b> tbl_speed <b>IS NOT NULL</b>
+)
+<b>SELECT</b> batch,
+  <b>SUM</b>(tbl_speed &lt;&gt; prev_speed)
+<b>FROM</b> lagged <b>GROUP BY</b> batch;</pre>
+            <p>From features.sql in the tablet line CPV project</p>
         </div>
         <div class="menu__pv" data-pv="education">
             <span class="menu__pv-big" aria-hidden="true">3.96</span>
@@ -102,7 +103,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
               <g stroke="rgba(209,232,226,0.35)"><line x1="200" x2="200" y1="60" y2="400"/><line x1="20" x2="380" y1="230" y2="230"/></g>
               <circle cx="200" cy="230" r="6" fill="#c76a30"/>
             </svg>
-            <p>Kuwait, 29.38&deg; N 47.98&deg; E</p>
+            <p>Kuwait, GMT+3</p>
         </div>
       </div>
       <ul class="menu__links">
@@ -252,6 +253,24 @@ aqs |&gt; <b>filter</b>(site %in% channel)
             </div>
             <figcaption>Data: <code>case_study_ox_hour_gaps.csv</code>.</figcaption>
           </figure>
+
+          <div class="prose" data-reveal>
+            <p>Wind direction points the same way. At all four Houston NO<sub>2</sub> sites, NO<sub>2</sub> runs <strong>1.4 to 1.6 times its usual level</strong> when the wind comes from 60&deg; to 90&deg;, the direction of the channel. The Ox gap that NO<sub>2</sub> doesn&rsquo;t explain also sits in wind from the channel: &minus;2.2 ppb without Harvard Street, against +0.0 in other wind.</p>
+          </div>
+
+          <figure class="figure" data-reveal>
+            <button class="plate zoomable" type="button" data-zoom="../../assets/img/aqs-no2-roses.webp" aria-label="Enlarge figure: NO2 pollution roses" style="display:block;width:100%;border:0">
+              <img src="../../assets/img/aqs-no2-roses.webp" alt="Four NO2 pollution roses for Houston East, Deer Park number 2, Harvard Street and Bayland Park. At every site the longest petals, meaning more NO2 than usual, point east to northeast, between 1.4 and 1.6 times the usual level, and the sector toward the Ship Channel is shaded." width="1400" height="1422" loading="lazy" decoding="async">
+            </button>
+            <figcaption>NO<sub>2</sub> by wind direction against each site&rsquo;s usual level for the same hour and month, 30&deg; sectors, 2021 to 2025.</figcaption>
+          </figure>
+
+          <figure class="figure" data-reveal>
+            <button class="plate zoomable" type="button" data-zoom="../../assets/img/aqs-ox-by-wind.webp" aria-label="Enlarge figure: Ox gap by wind direction and season" style="display:block;width:100%;border:0">
+              <img src="../../assets/img/aqs-ox-by-wind.webp" alt="Two panels. Panel a: the Ox gap, Ship Channel minus the rest of Houston, is minus 1.5 ppb in wind from the channel and minus 0.6 in other wind; without Harvard Street it is minus 2.2 and plus 0.0. Panel b: by season, the channel-wind gap is largest in summer and autumn, down to minus 2.8 ppb." width="1600" height="1083" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Ox gap by wind direction and season. Channel wind is 45&deg; to 135&deg;; grey values have a 95% range that includes zero.</figcaption>
+          </figure>
         </section>
 
         <!-- 04 -->
@@ -322,8 +341,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
       <div class="footer__col">
         <h2>Projects</h2>
         <ul>
-          <li><a href="../../projects/thf-solvent-recovery/">Solvent recovery</a></li>
+          <li><a href="../../projects/tablet-line-cpv/">Tablet line CPV</a></li>
           <li><a href="../../projects/houston-air-quality/">Houston air quality</a></li>
+          <li><a href="../../projects/thf-solvent-recovery/">Solvent recovery</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -356,8 +376,8 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     </div>
   </footer>
 
-  <script src="../../assets/js/main.js?v=2026121012" defer></script>
-  <script src="../../assets/js/fx.js?v=2026121012" defer></script>
-  <script src="../../assets/js/charts.js?v=2026121012" defer></script>
+  <script src="../../assets/js/main.js?v=2026121014" defer></script>
+  <script src="../../assets/js/fx.js?v=2026121014" defer></script>
+  <script src="../../assets/js/charts.js?v=2026121014" defer></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026121012">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026121014">
   <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("ys-boot")!=="1"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("will-boot");setTimeout(function(){d.classList.remove("will-boot")},4000)}}catch(e){}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -108,17 +108,18 @@
             <p>A published Ridge regression model, re-tested on all 135 trials</p>
         </div>
         <div class="menu__pv" data-pv="skills">
-            <pre aria-hidden="true"><b>SELECT</b> pressure, reflux,
-       <b>MIN</b>(duty_kw) <b>AS</b> duty
-<b>FROM</b> runs
-<b>WHERE</b> converged = <i>1</i>
-<b>GROUP BY</b> pressure;
-
-<b>library</b>(tidyverse)
-aqs |&gt; <b>filter</b>(site %in% channel)
-
-<b>import</b> pandas <b>as</b> pd</pre>
-            <p>SQL, Python and R</p>
+            <pre aria-hidden="true"><b>WITH</b> lagged <b>AS</b> (
+  <b>SELECT</b> batch, code, tbl_speed,
+    <b>LAG</b>(tbl_speed) <b>OVER</b> (
+      <b>PARTITION BY</b> batch
+      <b>ORDER BY</b> rowid) <b>AS</b> prev_speed
+  <b>FROM</b> ts_raw
+  <b>WHERE</b> tbl_speed <b>IS NOT NULL</b>
+)
+<b>SELECT</b> batch,
+  <b>SUM</b>(tbl_speed &lt;&gt; prev_speed)
+<b>FROM</b> lagged <b>GROUP BY</b> batch;</pre>
+            <p>From features.sql in the tablet line CPV project</p>
         </div>
         <div class="menu__pv" data-pv="education">
             <span class="menu__pv-big" aria-hidden="true">3.96</span>
@@ -130,7 +131,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
               <g stroke="rgba(209,232,226,0.35)"><line x1="200" x2="200" y1="60" y2="400"/><line x1="20" x2="380" y1="230" y2="230"/></g>
               <circle cx="200" cy="230" r="6" fill="#c76a30"/>
             </svg>
-            <p>Kuwait, 29.38&deg; N 47.98&deg; E</p>
+            <p>Kuwait, GMT+3</p>
         </div>
       </div>
       <ul class="menu__links">
@@ -166,7 +167,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
 
       <div class="container hero__top">
         <div class="hero__copy">
-          <p class="hero__lead" data-load style="--d:120">Chemical engineering student at AUM in Kuwait, moving into data science and analytics. I work in <strong>SQL, Python and R</strong>, on data that ranges from 8.9 million EPA air-quality records to a published machine-learning model I re-tested trial by trial.</p>
+          <p class="hero__lead" data-load style="--d:120">Chemical engineering student at AUM in Kuwait, moving into data science and analytics. I work in <strong>SQL, Python and R</strong>, on data that ranges from 4.7 million rows of tablet-press readings and 8.9 million EPA air-quality records to a published machine-learning model I re-tested trial by trial.</p>
           <p class="hero__meta" data-load style="--d:200">GPA 3.96 &middot; Open to summer 2027 internships</p>
           <div data-load style="--d:280"><a class="dock dock--down" href="#work"><span class="dock__label">See the work</span><span class="dock__icon" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a></div>
         </div>
@@ -201,7 +202,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
       <div class="container">
         <header class="section-head">
           <h2 class="section-title" id="work-title" data-reveal="none">Work</h2>
-          <p class="section-head__intro" data-reveal style="--d:200">Two independent projects and one team build. Each project opens into its own page with the full write-up, charts and data.</p>
+          <p class="section-head__intro" data-reveal style="--d:200">Three independent projects and one team build. Each project opens into its own page with the full write-up, charts and data.</p>
         </header>
 
         <div class="projects">
@@ -209,7 +210,76 @@ aqs |&gt; <b>filter</b>(site %in% channel)
           <article class="proj" aria-labelledby="p1-title" data-reveal="fold">
             <span class="proj__num">01</span>
             <div class="proj__main">
-              <h3 class="proj__title" id="p1-title"><a href="projects/thf-solvent-recovery/">Pharmaceutical Solvent Recovery</a></h3>
+              <h3 class="proj__title" id="p1-title"><a href="projects/tablet-line-cpv/">Continued Process Verification of a Commercial Tablet Line</a></h3>
+              <p class="proj__desc">After approval, the FDA expects a manufacturer to keep checking that the process stays in control. I ran that check on 1,005 real production batches of a film-coated tablet: I cleaned 4.72 million rows of press data in SQL, rebuilt the source paper&rsquo;s batch features, then ran capability, control charts and a regression in Minitab.</p>
+              <dl class="proj__metrics">
+                <div>
+                  <dt class="visually-hidden">Reproduced capability</dt>
+                  <dd><span class="metric__value">1.53</span><span class="metric__label">Pooled Ppk reproduced, against the paper&rsquo;s 1.52</span></dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">Lowest capability</dt>
+                  <dd><span class="metric__value">1.02</span><span class="metric__label">Ppk at 40 mg, below the 1.33 target the pooled value hides</span></dd>
+                </div>
+              </dl>
+              <div class="proj__links">
+                <a class="dock dock--sm" href="projects/tablet-line-cpv/"><span class="dock__label">Read the full case study</span><span class="dock__icon" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
+                <a class="link link--muted" href="https://github.com/Yousef-sham5/tablet-line-cpv" target="_blank" rel="noopener">Repository <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+              </div>
+            </div>
+            <ul class="proj__tags" aria-label="Tools">
+              <li>SQL, SQLite</li>
+              <li>Minitab</li>
+              <li>Excel</li>
+            </ul>
+            <figure class="proj__visual">
+              <div class="ppk">
+                <div class="ppk-legend" aria-hidden="true"><span><i class="k-av"></i>Average dissolution</span><span><i class="k-min"></i>Minimum dissolution</span><span><i class="k-target"></i>1.33 target</span></div>
+                <svg class="ppk-wide" viewBox="0 0 640 292" role="img" aria-labelledby="ppk-t"><title id="ppk-t">Ppk by strength. Average dissolution: pooled 1.05, 5 mg 1.38, 10 mg 1.46, 20 mg 1.10, 40 mg 1.02. Minimum dissolution: pooled 1.53, 5 mg 1.50, 10 mg 1.78, 20 mg 1.94, 40 mg 1.90. Target 1.33.</title><line class="ppk-grid" x1="180.3" x2="180.3" y1="24" y2="258"/><text class="ppk-axis" x="180.3" y="282" text-anchor="middle">1.0</text><line class="ppk-grid" x1="371.1" x2="371.1" y1="24" y2="258"/><text class="ppk-axis" x="371.1" y="282" text-anchor="middle">1.5</text><line class="ppk-grid" x1="561.8" x2="561.8" y1="24" y2="258"/><text class="ppk-axis" x="561.8" y="282" text-anchor="middle">2.0</text><line class="ppk-target" x1="306.2" x2="306.2" y1="24" y2="258"/><text class="ppk-target-label" x="306.2" y="14" text-anchor="middle">1.33 target</text><line class="ppk-rule" x1="0" x2="640" y1="72" y2="72"/><g class="ppk-row is-below"><title>Pooled: average 1.05, minimum 1.53</title><rect class="ppk-hit" x="0" y="24" width="640" height="40"/><text class="ppk-label" x="0" y="44" dominant-baseline="middle">Pooled</text><line class="ppk-link" x1="199.4" x2="382.5" y1="44" y2="44" style="--len:183"/><circle class="ppk-dot ppk-av" cx="199.4" cy="44" r="6.5"/><circle class="ppk-dot ppk-min" cx="382.5" cy="44" r="6.5"/><text class="ppk-val ppk-val--av" x="187.4" y="44" text-anchor="end" dominant-baseline="middle">1.05</text><text class="ppk-val" x="394.5" y="44" dominant-baseline="middle">1.53</text></g><g class="ppk-row"><title>5 mg: average 1.38, minimum 1.50</title><rect class="ppk-hit" x="0" y="80" width="640" height="40"/><text class="ppk-label" x="0" y="100" dominant-baseline="middle">5 mg</text><line class="ppk-link" x1="325.3" x2="371.1" y1="100" y2="100" style="--len:46"/><circle class="ppk-dot ppk-av" cx="325.3" cy="100" r="6.5"/><circle class="ppk-dot ppk-min" cx="371.1" cy="100" r="6.5"/><text class="ppk-val ppk-val--av" x="313.3" y="100" text-anchor="end" dominant-baseline="middle">1.38</text><text class="ppk-val" x="383.1" y="100" dominant-baseline="middle">1.50</text></g><g class="ppk-row"><title>10 mg: average 1.46, minimum 1.78</title><rect class="ppk-hit" x="0" y="126" width="640" height="40"/><text class="ppk-label" x="0" y="146" dominant-baseline="middle">10 mg</text><line class="ppk-link" x1="355.8" x2="477.9" y1="146" y2="146" style="--len:122"/><circle class="ppk-dot ppk-av" cx="355.8" cy="146" r="6.5"/><circle class="ppk-dot ppk-min" cx="477.9" cy="146" r="6.5"/><text class="ppk-val ppk-val--av" x="343.8" y="146" text-anchor="end" dominant-baseline="middle">1.46</text><text class="ppk-val" x="489.9" y="146" dominant-baseline="middle">1.78</text></g><g class="ppk-row is-below"><title>20 mg: average 1.10, minimum 1.94</title><rect class="ppk-hit" x="0" y="172" width="640" height="40"/><text class="ppk-label" x="0" y="192" dominant-baseline="middle">20 mg</text><line class="ppk-link" x1="218.5" x2="539.0" y1="192" y2="192" style="--len:320"/><circle class="ppk-dot ppk-av" cx="218.5" cy="192" r="6.5"/><circle class="ppk-dot ppk-min" cx="539.0" cy="192" r="6.5"/><text class="ppk-val ppk-val--av" x="206.5" y="192" text-anchor="end" dominant-baseline="middle">1.10</text><text class="ppk-val" x="551.0" y="192" dominant-baseline="middle">1.94</text></g><g class="ppk-row is-below"><title>40 mg: average 1.02, minimum 1.90</title><rect class="ppk-hit" x="0" y="218" width="640" height="40"/><text class="ppk-label" x="0" y="238" dominant-baseline="middle">40 mg</text><line class="ppk-link" x1="187.9" x2="523.7" y1="238" y2="238" style="--len:336"/><circle class="ppk-dot ppk-av" cx="187.9" cy="238" r="6.5"/><circle class="ppk-dot ppk-min" cx="523.7" cy="238" r="6.5"/><text class="ppk-val ppk-val--av" x="175.9" y="238" text-anchor="end" dominant-baseline="middle">1.02</text><text class="ppk-val" x="535.7" y="238" dominant-baseline="middle">1.90</text></g></svg>
+                <svg class="ppk-compact" viewBox="0 0 360 292" aria-hidden="true"><line class="ppk-grid" x1="108.2" x2="108.2" y1="24" y2="258"/><text class="ppk-axis" x="108.2" y="282" text-anchor="middle">1.0</text><line class="ppk-grid" x1="203.5" x2="203.5" y1="24" y2="258"/><text class="ppk-axis" x="203.5" y="282" text-anchor="middle">1.5</text><line class="ppk-grid" x1="298.9" x2="298.9" y1="24" y2="258"/><text class="ppk-axis" x="298.9" y="282" text-anchor="middle">2.0</text><line class="ppk-target" x1="171.1" x2="171.1" y1="24" y2="258"/><text class="ppk-target-label" x="171.1" y="14" text-anchor="middle">1.33 target</text><line class="ppk-rule" x1="0" x2="360" y1="72" y2="72"/><g class="ppk-row is-below"><title>Pooled: average 1.05, minimum 1.53</title><rect class="ppk-hit" x="0" y="24" width="360" height="40"/><text class="ppk-label" x="0" y="44" dominant-baseline="middle">Pooled</text><line class="ppk-link" x1="117.7" x2="209.3" y1="44" y2="44" style="--len:92"/><circle class="ppk-dot ppk-av" cx="117.7" cy="44" r="6.5"/><circle class="ppk-dot ppk-min" cx="209.3" cy="44" r="6.5"/><text class="ppk-val ppk-val--av" x="105.7" y="44" text-anchor="end" dominant-baseline="middle">1.05</text><text class="ppk-val" x="221.3" y="44" dominant-baseline="middle">1.53</text></g><g class="ppk-row"><title>5 mg: average 1.38, minimum 1.50</title><rect class="ppk-hit" x="0" y="80" width="360" height="40"/><text class="ppk-label" x="0" y="100" dominant-baseline="middle">5 mg</text><line class="ppk-link" x1="180.6" x2="203.5" y1="100" y2="100" style="--len:23"/><circle class="ppk-dot ppk-av" cx="180.6" cy="100" r="6.5"/><circle class="ppk-dot ppk-min" cx="203.5" cy="100" r="6.5"/><text class="ppk-val ppk-val--av" x="168.6" y="100" text-anchor="end" dominant-baseline="middle">1.38</text><text class="ppk-val" x="215.5" y="100" dominant-baseline="middle">1.50</text></g><g class="ppk-row"><title>10 mg: average 1.46, minimum 1.78</title><rect class="ppk-hit" x="0" y="126" width="360" height="40"/><text class="ppk-label" x="0" y="146" dominant-baseline="middle">10 mg</text><line class="ppk-link" x1="195.9" x2="257.0" y1="146" y2="146" style="--len:61"/><circle class="ppk-dot ppk-av" cx="195.9" cy="146" r="6.5"/><circle class="ppk-dot ppk-min" cx="257.0" cy="146" r="6.5"/><text class="ppk-val ppk-val--av" x="183.9" y="146" text-anchor="end" dominant-baseline="middle">1.46</text><text class="ppk-val" x="269.0" y="146" dominant-baseline="middle">1.78</text></g><g class="ppk-row is-below"><title>20 mg: average 1.10, minimum 1.94</title><rect class="ppk-hit" x="0" y="172" width="360" height="40"/><text class="ppk-label" x="0" y="192" dominant-baseline="middle">20 mg</text><line class="ppk-link" x1="127.2" x2="287.5" y1="192" y2="192" style="--len:160"/><circle class="ppk-dot ppk-av" cx="127.2" cy="192" r="6.5"/><circle class="ppk-dot ppk-min" cx="287.5" cy="192" r="6.5"/><text class="ppk-val ppk-val--av" x="115.2" y="192" text-anchor="end" dominant-baseline="middle">1.10</text><text class="ppk-val" x="299.5" y="192" dominant-baseline="middle">1.94</text></g><g class="ppk-row is-below"><title>40 mg: average 1.02, minimum 1.90</title><rect class="ppk-hit" x="0" y="218" width="360" height="40"/><text class="ppk-label" x="0" y="238" dominant-baseline="middle">40 mg</text><line class="ppk-link" x1="112.0" x2="279.8" y1="238" y2="238" style="--len:168"/><circle class="ppk-dot ppk-av" cx="112.0" cy="238" r="6.5"/><circle class="ppk-dot ppk-min" cx="279.8" cy="238" r="6.5"/><text class="ppk-val ppk-val--av" x="100.0" y="238" text-anchor="end" dominant-baseline="middle">1.02</text><text class="ppk-val" x="291.8" y="238" dominant-baseline="middle">1.90</text></g></svg>
+                <div class="visually-hidden"><table><caption>Ppk by strength</caption><thead><tr><th scope="col">Group</th><th scope="col">Average dissolution</th><th scope="col">Minimum dissolution</th></tr></thead><tbody><tr><th scope="row">Pooled</th><td>1.05</td><td>1.53</td></tr><tr><th scope="row">5 mg</th><td>1.38</td><td>1.50</td></tr><tr><th scope="row">10 mg</th><td>1.46</td><td>1.78</td></tr><tr><th scope="row">20 mg</th><td>1.10</td><td>1.94</td></tr><tr><th scope="row">40 mg</th><td>1.02</td><td>1.90</td></tr></tbody></table></div>
+              </div>
+              <figcaption>Ppk by strength on average and minimum dissolution, 1,005 batches</figcaption>
+            </figure>
+          </article>
+
+          <!-- 02 -->
+          <article class="proj proj--orange" aria-labelledby="p2-title" data-reveal="fold">
+            <span class="proj__num">02</span>
+            <div class="proj__main">
+              <h3 class="proj__title" id="p2-title"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
+              <p class="proj__desc">I built an R pipeline that cleans 8.9 million EPA records and compares air near the Houston Ship Channel, which is lined with refineries and chemical plants, with the rest of Houston and Dallas-Fort Worth. I checked the pipeline against EPA&rsquo;s own ozone design values before trusting any comparison.</p>
+              <dl class="proj__metrics">
+                <div>
+                  <dt class="visually-hidden">Regulatory check</dt>
+                  <dd><span class="metric__value">61/66</span><span class="metric__label">Ozone design values matching EPA exactly</span></dd>
+                </div>
+                <div>
+                  <dt class="visually-hidden">NO2 difference</dt>
+                  <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">Higher NO<sub>2</sub> near the channel, in every year</span></dd>
+                </div>
+              </dl>
+              <div class="proj__links">
+                <a class="dock dock--sm" href="projects/houston-air-quality/"><span class="dock__label">Read the full case study</span><span class="dock__icon" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
+                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality" target="_blank" rel="noopener">Repository <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+              </div>
+            </div>
+            <ul class="proj__tags" aria-label="Tools">
+              <li>R</li>
+              <li>tidyverse, ggplot2</li>
+              <li>R Markdown</li>
+            </ul>
+            <figure class="proj__visual">
+              <div data-chart="aqs-hourly" data-notable></div>
+              <figcaption>Hourly gap, Ship Channel minus the rest of Houston, EPA data 2021 to 2025</figcaption>
+            </figure>
+          </article>
+
+          <!-- 03 -->
+          <article class="proj" aria-labelledby="p3-title" data-reveal="fold">
+            <span class="proj__num">03</span>
+            <div class="proj__main">
+              <h3 class="proj__title" id="p3-title"><a href="projects/thf-solvent-recovery/">Pharmaceutical Solvent Recovery</a></h3>
               <p class="proj__desc">THF and water form an azeotrope, so one column cannot separate them. I tested which thermodynamic model matches published data, then wrote a Python script that ran 162 DWSIM simulations and logged every run to SQLite. The sweep led to a two-column process that recovers both above 99.9 mol%.</p>
               <dl class="proj__metrics">
                 <div>
@@ -274,43 +344,11 @@ aqs |&gt; <b>filter</b>(site %in% channel)
             </figure>
           </article>
 
-          <!-- 02 -->
-          <article class="proj proj--orange" aria-labelledby="p2-title" data-reveal="fold">
-            <span class="proj__num">02</span>
+          <!-- 04 -->
+          <article class="proj proj--minor proj--orange" aria-labelledby="p4-title" data-reveal="fold">
+            <span class="proj__num">04</span>
             <div class="proj__main">
-              <h3 class="proj__title" id="p2-title"><a href="projects/houston-air-quality/">Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</a></h3>
-              <p class="proj__desc">I built an R pipeline that cleans 8.9 million EPA records and compares air near the Houston Ship Channel, which is lined with refineries and chemical plants, with the rest of Houston and Dallas-Fort Worth. I checked the pipeline against EPA&rsquo;s own ozone design values before trusting any comparison.</p>
-              <dl class="proj__metrics">
-                <div>
-                  <dt class="visually-hidden">Regulatory check</dt>
-                  <dd><span class="metric__value">61/66</span><span class="metric__label">Ozone design values matching EPA exactly</span></dd>
-                </div>
-                <div>
-                  <dt class="visually-hidden">NO2 difference</dt>
-                  <dd><span class="metric__value">+1.15<small>ppb</small></span><span class="metric__label">Higher NO<sub>2</sub> near the channel, in every year</span></dd>
-                </div>
-              </dl>
-              <div class="proj__links">
-                <a class="dock dock--sm" href="projects/houston-air-quality/"><span class="dock__label">Read the full case study</span><span class="dock__icon" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
-                <a class="link link--muted" href="https://github.com/Yousef-sham5/houston-dfw-air-quality" target="_blank" rel="noopener">Repository <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
-              </div>
-            </div>
-            <ul class="proj__tags" aria-label="Tools">
-              <li>R</li>
-              <li>tidyverse, ggplot2</li>
-              <li>R Markdown</li>
-            </ul>
-            <figure class="proj__visual">
-              <div data-chart="aqs-hourly" data-notable></div>
-              <figcaption>Hourly gap, Ship Channel minus the rest of Houston, EPA data 2021 to 2025</figcaption>
-            </figure>
-          </article>
-
-          <!-- 03 -->
-          <article class="proj proj--minor" aria-labelledby="p3-title" data-reveal="fold">
-            <span class="proj__num">03</span>
-            <div class="proj__main">
-              <h3 class="proj__title" id="p3-title">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
+              <h3 class="proj__title" id="p4-title">Hydrogen Fuel Cell Vehicle with Kinetics-Controlled Stopping</h3>
             </div>
             <ul class="proj__tags" aria-label="Tools">
               <li>MATLAB</li>
@@ -439,11 +477,11 @@ aqs |&gt; <b>filter</b>(site %in% channel)
           <dl class="skills__list">
             <div class="skill-row" data-reveal>
               <dt>Data and statistics</dt>
-              <dd><span>Regression and model validation</span><span>Cleaning large datasets</span><span>Design of experiments</span><span>Data visualization</span></dd>
+              <dd><span>Regression and model validation</span><span>Statistical process control (I-MR, Ppk)</span><span>Cleaning large datasets</span><span>Design of experiments</span><span>Data visualization</span></dd>
             </div>
             <div class="skill-row" data-reveal style="--d:60">
               <dt>Programming</dt>
-              <dd><span>SQL</span><span>Python (pandas, NumPy)</span><span>R (tidyverse, ggplot2)</span><span>MATLAB</span><span>C</span><span>Git and GitHub</span></dd>
+              <dd><span>SQL (SQLite)</span><span>Python (pandas, NumPy)</span><span>R (tidyverse, ggplot2)</span><span>Minitab</span><span>MATLAB</span><span>C</span><span>Git and GitHub</span></dd>
             </div>
             <div class="skill-row" data-reveal style="--d:120">
               <dt>Process simulation</dt>
@@ -570,8 +608,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
       <div class="footer__col">
         <h2>Projects</h2>
         <ul>
-          <li><a href="projects/thf-solvent-recovery/">Solvent recovery</a></li>
+          <li><a href="projects/tablet-line-cpv/">Tablet line CPV</a></li>
           <li><a href="projects/houston-air-quality/">Houston air quality</a></li>
+          <li><a href="projects/thf-solvent-recovery/">Solvent recovery</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -604,9 +643,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026121012" defer></script>
-  <script src="assets/js/fx.js?v=2026121012" defer></script>
-  <script src="assets/js/hero.js?v=2026121012" defer></script>
-  <script src="assets/js/charts.js?v=2026121012" defer></script>
+  <script src="assets/js/main.js?v=2026121014" defer></script>
+  <script src="assets/js/fx.js?v=2026121014" defer></script>
+  <script src="assets/js/hero.js?v=2026121014" defer></script>
+  <script src="assets/js/charts.js?v=2026121014" defer></script>
 </body>
 </html>

@@ -162,9 +162,12 @@
     var el = document.createElement("div");
     el.className = "boot";
     el.setAttribute("aria-hidden", "true");
+    var cols = "";
+    for (var ci = 0; ci < 8; ci++) cols += '<i style="--c:' + Math.floor(Math.abs(ci - 3.5)) + '"></i>';
     el.innerHTML =
+      '<div class="boot__cols">' + cols + '</div>' +
       '<div class="container boot__meta"><span>Yousef Shamsaldeen<br>Data and chemical engineering</span>' +
-      '<span>Kuwait<br>29.38&deg; N 47.98&deg; E</span>' +
+      '<span>Based in<br>Kuwait</span>' +
       '<span>Loading<br><b data-boot-pct>0</b>%</span></div>';
 
     fitTitle(heroTitle);
@@ -195,7 +198,7 @@
     var bloom = document.createElement("i");
     bloom.className = "boot__bloom";
     bloom.style.setProperty("--by", "50%");
-    el.insertBefore(bloom, el.firstChild);
+    el.insertBefore(bloom, el.children[1]);
 
     document.body.appendChild(el);
     document.body.appendChild(name);
@@ -226,12 +229,6 @@
       rule.style.setProperty("--p", "1");
       settle(name);
       el.classList.add("is-done");
-      var frame = document.createElement("i");
-      frame.className = "boot__frame";
-      frame.setAttribute("aria-hidden", "true");
-      document.body.appendChild(frame);
-      window.requestAnimationFrame(function () { frame.classList.add("is-on"); });
-      window.setTimeout(function () { frame.remove(); }, 1900);
       name.style.transition = "transform 1.45s cubic-bezier(0.76, 0, 0.24, 1) 0.12s";
       name.getBoundingClientRect();
       name.style.transform = "none";
@@ -241,7 +238,7 @@
         doc.classList.remove("is-booting");
         name.remove();
       }, 1650);
-      window.setTimeout(function () { el.remove(); }, 1800);
+      window.setTimeout(function () { el.remove(); }, 1700);
     }
     var timer = window.setTimeout(finish, DUR + 250);
     el.addEventListener("click", function () { window.clearTimeout(timer); finish(); });

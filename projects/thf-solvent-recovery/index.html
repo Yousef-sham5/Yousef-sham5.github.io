@@ -29,10 +29,10 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=2026121012">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2026121014">
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<body class="cs-page">
+<body class="cs-page cs-page--teal">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav" role="banner">
@@ -80,17 +80,18 @@
             <p>A published Ridge regression model, re-tested on all 135 trials</p>
         </div>
         <div class="menu__pv" data-pv="skills">
-            <pre aria-hidden="true"><b>SELECT</b> pressure, reflux,
-       <b>MIN</b>(duty_kw) <b>AS</b> duty
-<b>FROM</b> runs
-<b>WHERE</b> converged = <i>1</i>
-<b>GROUP BY</b> pressure;
-
-<b>library</b>(tidyverse)
-aqs |&gt; <b>filter</b>(site %in% channel)
-
-<b>import</b> pandas <b>as</b> pd</pre>
-            <p>SQL, Python and R</p>
+            <pre aria-hidden="true"><b>WITH</b> lagged <b>AS</b> (
+  <b>SELECT</b> batch, code, tbl_speed,
+    <b>LAG</b>(tbl_speed) <b>OVER</b> (
+      <b>PARTITION BY</b> batch
+      <b>ORDER BY</b> rowid) <b>AS</b> prev_speed
+  <b>FROM</b> ts_raw
+  <b>WHERE</b> tbl_speed <b>IS NOT NULL</b>
+)
+<b>SELECT</b> batch,
+  <b>SUM</b>(tbl_speed &lt;&gt; prev_speed)
+<b>FROM</b> lagged <b>GROUP BY</b> batch;</pre>
+            <p>From features.sql in the tablet line CPV project</p>
         </div>
         <div class="menu__pv" data-pv="education">
             <span class="menu__pv-big" aria-hidden="true">3.96</span>
@@ -102,7 +103,7 @@ aqs |&gt; <b>filter</b>(site %in% channel)
               <g stroke="rgba(209,232,226,0.35)"><line x1="200" x2="200" y1="60" y2="400"/><line x1="20" x2="380" y1="230" y2="230"/></g>
               <circle cx="200" cy="230" r="6" fill="#c76a30"/>
             </svg>
-            <p>Kuwait, 29.38&deg; N 47.98&deg; E</p>
+            <p>Kuwait, GMT+3</p>
         </div>
       </div>
       <ul class="menu__links">
@@ -405,10 +406,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     </div>
 
     <nav class="next-project" aria-label="Next project">
-      <a class="container" href="../houston-air-quality/">
-        
+      <a class="container" href="../tablet-line-cpv/">
         <span class="next-project__title">
-          <span>Air Pollutant Differential Analysis of Houston&rsquo;s Refinery Corridor</span>
+          <span>Continued Process Verification of a Commercial Tablet Line</span>
           <svg class="icon" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12h46M37 3l9 9-9 9"/></svg>
         </span>
       </a>
@@ -429,8 +429,9 @@ aqs |&gt; <b>filter</b>(site %in% channel)
       <div class="footer__col">
         <h2>Projects</h2>
         <ul>
-          <li><a href="../../projects/thf-solvent-recovery/">Solvent recovery</a></li>
+          <li><a href="../../projects/tablet-line-cpv/">Tablet line CPV</a></li>
           <li><a href="../../projects/houston-air-quality/">Houston air quality</a></li>
+          <li><a href="../../projects/thf-solvent-recovery/">Solvent recovery</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -463,8 +464,8 @@ aqs |&gt; <b>filter</b>(site %in% channel)
     </div>
   </footer>
 
-  <script src="../../assets/js/main.js?v=2026121012" defer></script>
-  <script src="../../assets/js/fx.js?v=2026121012" defer></script>
-  <script src="../../assets/js/charts.js?v=2026121012" defer></script>
+  <script src="../../assets/js/main.js?v=2026121014" defer></script>
+  <script src="../../assets/js/fx.js?v=2026121014" defer></script>
+  <script src="../../assets/js/charts.js?v=2026121014" defer></script>
 </body>
 </html>
