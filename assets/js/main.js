@@ -368,7 +368,9 @@
           entry.target.classList.remove("is-visible");
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, window.innerWidth < 960
+      ? { threshold: 0, rootMargin: "0px 0px 12% 0px" }
+      : { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     each(reveals, function (el) { io.observe(el); });
   } else {
     each(reveals, function (el) { el.classList.add("is-visible"); });
@@ -654,6 +656,8 @@
     });
     window.addEventListener("resize", function () {
       if (!fit) return;
+      if (viz._lw === window.innerWidth) return;
+      viz._lw = window.innerWidth;
       window.clearTimeout(viz._rz);
       viz._rz = window.setTimeout(function () { if (vLayout() && !playing) vRender(); }, 200);
     });
