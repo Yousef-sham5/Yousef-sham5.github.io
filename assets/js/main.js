@@ -132,22 +132,26 @@
   }
 
   /* The name fills the content width on one line (two stacked lines on phones) */
+  /* CSS sizes the name. On wide screens this only fine-tunes it to fill the
+     line, and any measurement that lands far from the CSS size is ignored. */
   function fitTitle(el) {
     if (!el) return;
+    el.style.fontSize = "";
+    if (window.getComputedStyle(el).flexDirection === "column") return;
+    var cssSize = parseFloat(window.getComputedStyle(el).fontSize);
     var box = el.parentNode;
     var cs = window.getComputedStyle(box);
     var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     el.style.fontSize = "100px";
-    var spans = el.children;
-    var stacked = window.getComputedStyle(el).flexDirection === "column";
     var w = 0;
-    for (var i = 0; i < spans.length; i++) {
-      var sw = spans[i].getBoundingClientRect().width;
-      w = stacked ? Math.max(w, sw) : w + sw;
+    for (var i = 0; i < el.children.length; i++) w += el.children[i].scrollWidth;
+    w += parseFloat(window.getComputedStyle(el).columnGap || "0") * (el.children.length - 1);
+    var fit = w > 0 ? 100 * avail / w * 0.998 : 0;
+    if (!(fit > 0) || !(cssSize > 0) || Math.abs(fit / cssSize - 1) > 0.12) {
+      el.style.fontSize = "";
+      return;
     }
-    if (!stacked) w += parseFloat(window.getComputedStyle(el).columnGap || "0") * (spans.length - 1);
-    else avail *= 0.76;
-    if (w > 0) el.style.fontSize = (100 * avail / w * 0.998).toFixed(2) + "px";
+    el.style.fontSize = fit.toFixed(2) + "px";
   }
 
   if (heroTitle) {
