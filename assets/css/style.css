@@ -1090,6 +1090,13 @@ html.nav-open {
   display: none;
 }
 
+/* Phones: drop the background chart; it sits still there and looks out of place */
+@media (max-width: 760px) {
+  .hero__figure {
+    display: none;
+  }
+}
+
 .hero__figure .txy {
   position: relative;
   aspect-ratio: 16 / 10;
