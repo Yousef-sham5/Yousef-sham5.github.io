@@ -1034,18 +1034,23 @@ html.nav-open {
   animation: glow-drift-b 30s ease-in-out infinite alternate;
 }
 
+/* Copy centered; the Txy chart sits in the same grid cell behind it */
 .hero__top {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 1fr) minmax(0, 6fr);
-  align-items: start;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stack";
+  align-items: center;
+  justify-items: center;
 }
 
 .hero__copy {
-  grid-column: 1;
+  grid-area: stack;
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 28px;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   padding-top: clamp(0px, 3vh, 32px);
 }
 
@@ -1072,14 +1077,21 @@ html.nav-open {
 }
 
 .hero__figure {
-  grid-column: 3;
+  grid-area: stack;
   position: relative;
+  z-index: 0;
+  width: min(960px, 100%);
+  pointer-events: none;
+}
+
+.hero__figure .txy__readout {
+  display: none;
 }
 
 .hero__figure .txy {
   position: relative;
   aspect-ratio: 16 / 10;
-  cursor: crosshair;
+  opacity: 0.22;
   -webkit-mask-image: radial-gradient(130% 120% at 22% 78%, #000 58%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
   mask-image: radial-gradient(130% 120% at 22% 78%, #000 58%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
 }
@@ -4287,11 +4299,9 @@ a.panel:hover {
 
   .hero__top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
   }
 
   .hero__figure {
-    grid-column: 1;
     max-width: 640px;
   }
 
@@ -4366,7 +4376,7 @@ a.panel:hover {
 @media (max-width: 600px) {
   .hero__title {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.04em;
     font-size: calc((100vw - 2 * var(--gutter)) * 0.76 / 7.45) !important;
     max-width: 100%;
