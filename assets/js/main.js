@@ -280,8 +280,10 @@
 
   var nav = document.querySelector(".nav");
   var ticking = false;
+  var star = document.querySelector(".about__star svg");
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
+    if (star && !reduce) star.style.setProperty("--turn", (y * 0.12).toFixed(1) + "deg");
     if (nav) nav.classList.toggle("is-scrolled", y > 24);
     scrub();
     ticking = false;

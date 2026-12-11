@@ -1396,23 +1396,23 @@ html.nav-open {
 .about__star {
   position: absolute;
   z-index: -1;
-  left: calc(var(--gutter) - clamp(40px, 6vw, 110px));
+  left: calc(var(--gutter) + clamp(0px, 4vw, 60px));
   top: 50%;
-  width: clamp(280px, 38vw, 560px);
+  width: clamp(170px, 20vw, 300px);
   aspect-ratio: 1;
-  margin-top: calc(clamp(280px, 38vw, 560px) / -2);
+  margin-top: calc(clamp(170px, 20vw, 300px) / -2);
   pointer-events: none;
 }
 
 .about__star svg {
   width: 100%;
   height: 100%;
-  animation: star-turn 160s linear infinite;
+  transform: rotate(var(--turn, 0deg));
 }
 
 .about__star line {
   stroke: var(--mint);
-  stroke-width: 0.55;
+  stroke-width: 0.9;
   stroke-linecap: round;
   opacity: 0.22;
 }
@@ -1434,8 +1434,10 @@ html.nav-open {
 
   .about__star {
     left: auto;
-    right: -90px;
-    top: 30%;
+    right: -40px;
+    top: 26%;
+    width: 150px;
+    margin-top: -75px;
   }
 }
 
