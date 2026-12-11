@@ -1034,17 +1034,16 @@ html.nav-open {
   animation: glow-drift-b 30s ease-in-out infinite alternate;
 }
 
-/* Copy centered; the Txy chart sits in the same grid cell behind it */
+/* Copy centered under the name; the Txy chart is taken out of flow and
+   centered behind it, so it no longer sets the height of the block */
 .hero__top {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "stack";
-  align-items: center;
   justify-items: center;
 }
 
 .hero__copy {
-  grid-area: stack;
   position: relative;
   z-index: 1;
   display: grid;
@@ -1077,10 +1076,13 @@ html.nav-open {
 }
 
 .hero__figure {
-  grid-area: stack;
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
   z-index: 0;
   width: min(960px, 100%);
+  margin: 0;
   pointer-events: none;
 }
 
