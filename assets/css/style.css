@@ -4605,3 +4605,87 @@ a.panel:hover {
     perspective: none;
   }
 }
+
+/* Placing badge: rank in the card's accent, then a rule that draws to the edge */
+.place {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.place__rank {
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 4.4vw, 4rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--pa);
+}
+
+.place__rank sup {
+  font-size: 0.42em;
+  margin-left: 2px;
+  vertical-align: 0.95em;
+}
+
+.place__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.place__line {
+  flex: 1;
+  position: relative;
+  top: -0.45em;
+  font-size: var(--fs-4);
+  height: 1px;
+  background: var(--pa);
+  opacity: 0.45;
+  transform-origin: 0 50%;
+}
+
+.js .comps .proj .place__rank,
+.js .comps .proj .place__label {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s var(--ease), transform 1s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 450ms);
+}
+
+.js .comps .proj .place__label {
+  transition-delay: calc(var(--d, 0) * 1ms + 560ms);
+}
+
+.js .comps .proj .place__line {
+  transform: scaleX(0);
+  transition: transform 1.4s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 650ms);
+}
+
+.js .comps .proj.is-visible .place__rank,
+.js .comps .proj.is-visible .place__label {
+  opacity: 1;
+  transform: none;
+}
+
+.js .comps .proj.is-visible .place__line {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .comps .proj .place__rank,
+  .js .comps .proj .place__label,
+  .js .comps .proj .place__line {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .js .comps .proj .place__line {
+    opacity: 0.45;
+  }
+}
