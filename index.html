@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026121028">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026121901">
   <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("ys-boot")!=="1"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("will-boot");setTimeout(function(){d.classList.remove("will-boot")},4000)}}catch(e){}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -199,7 +199,7 @@
       <div class="container">
         <header class="section-head">
           <h2 class="section-title" id="work-title" data-reveal="none">Work</h2>
-          <p class="section-head__intro" data-reveal style="--d:200">Three independent projects and two team builds. Each project opens into its own page with the full write-up, charts and data.</p>
+          <p class="section-head__intro" data-reveal style="--d:200">Three independent projects, plus two team builds from competitions. Each project opens into its own page with the full write-up, charts and data.</p>
         </header>
 
         <div class="projects">
@@ -340,36 +340,40 @@
               <figcaption>Hourly gap, Ship Channel minus the rest of Houston, EPA data 2021 to 2025</figcaption>
             </figure>
           </article>
+        </div>
 
-          <!-- 04 -->
-          <article class="proj proj--minor proj--orange" aria-labelledby="p4-title" data-reveal="fold">
-            <span class="proj__num">04</span>
-            <div class="proj__main">
-              <h3 class="proj__title" id="p4-title"><a href="https://github.com/Yousef-sham5/hydrogen-cheme-car" target="_blank" rel="noopener">Hydrogen Fuel Cell Vehicle with Limiting-Reactant Stopping</a></h3>
-            </div>
-            <ul class="proj__tags" aria-label="Tools">
-              <li>MATLAB</li>
-              <li>3D printing</li>
-              <li>Team project, 3rd place</li>
-            </ul>
-            <p class="proj__desc">Our Green Energy Club car runs on a hydrogen fuel cell and stops when its hydrogen runs out, so the amount loaded sets how far it goes. I worked on the drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of the fuel cell mounts. I also built a MATLAB calibration curve from 6 test runs (R&sup2; = 0.98) that sets the hydrogen load for a target distance. We showed the car to 25+ visitors at NEXUS 2026 in Kuwait.</p>
-          </article>
-          <!-- 05 -->
-          <article class="proj proj--minor" aria-labelledby="p5-title" data-reveal="fold">
-            <span class="proj__num">05</span>
-            <div class="proj__main">
-              <h3 class="proj__title" id="p5-title"><a href="projects/tyre-to-tile/">Tyre-to-Tile: Step-Sensing Gym Floor Tiles from Recycled Tyres</a></h3>
-              <div class="proj__links">
-                <a class="dock dock--sm" href="projects/tyre-to-tile/"><span class="dock__label">Explore the interactive site</span><span class="dock__icon" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
+        <div class="comps">
+          <h3 class="comps__title" data-reveal>Competitions</h3>
+          <div class="comps__grid">
+            <article class="proj proj--comp proj--orange" aria-labelledby="p4-title" data-reveal="fold">
+              <span class="proj__num">04</span>
+              <div class="proj__main">
+                <h3 class="proj__title" id="p4-title"><a href="https://github.com/Yousef-sham5/hydrogen-cheme-car" target="_blank" rel="noopener">Hydrogen Fuel Cell Vehicle with Limiting-Reactant Stopping</a></h3>
+                <p class="proj__desc">Our Green Energy Club car runs on a hydrogen fuel cell and stops when its hydrogen runs out, so the amount loaded sets how far it goes. I worked on the drivetrain: soldered the DC motor, tested polarity and rotation direction, and coordinated 3D printing of the fuel cell mounts. I also built a MATLAB calibration curve from 6 test runs (R&sup2; = 0.98) that sets the hydrogen load for a target distance. We showed the car to 25+ visitors at NEXUS 2026 in Kuwait.</p>
               </div>
-            </div>
-            <ul class="proj__tags" aria-label="Tools">
-              <li>ESP32, piezo sensing</li>
-              <li>3D printing</li>
-              <li>Team project, 1st place</li>
-            </ul>
-            <p class="proj__desc">Kuwait has dumped about 42 million tyres in its desert with no public plan to clear them. Our team prototyped gym floor tiles made from tyre rubber, with a piezo disc layer underneath, so each step lights an LED and gets counted. We also built an interactive booth site on the scale of the pile. The prototype took first place.</p>
-          </article>
+              <ul class="proj__tags" aria-label="Tools">
+                <li>MATLAB</li>
+                <li>3D printing</li>
+                <li>Team project, 3rd place</li>
+              </ul>
+            </article>
+
+            <article class="proj proj--comp" aria-labelledby="p5-title" data-reveal="fold">
+              <span class="proj__num">05</span>
+              <div class="proj__main">
+                <h3 class="proj__title" id="p5-title"><a href="projects/tyre-to-tile/">Tyre-to-Tile: Step-Sensing Gym Floor Tiles from Recycled Tyres</a></h3>
+                <p class="proj__desc">Kuwait has dumped about 42 million tyres in its desert with no public plan to clear them. Our team prototyped gym floor tiles made from tyre rubber, with a piezo disc layer underneath, so each step lights an LED and gets counted. We also built an interactive booth site on the scale of the pile. The prototype took first place.</p>
+                <div class="proj__links">
+                  <a class="dock dock--sm" href="projects/tyre-to-tile/"><span class="dock__label">Explore the interactive site</span><span class="dock__icon" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
+                </div>
+              </div>
+              <ul class="proj__tags" aria-label="Tools">
+                <li>ESP32, piezo sensing</li>
+                <li>3D printing</li>
+                <li>Team project, 1st place</li>
+              </ul>
+            </article>
+          </div>
         </div>
 
         <a class="link link--muted work-more" href="https://github.com/Yousef-sham5" target="_blank" rel="noopener" data-reveal>All repositories on GitHub <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>

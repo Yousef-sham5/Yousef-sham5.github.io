@@ -4529,3 +4529,79 @@ a.panel:hover {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Work: competitions, two team builds side by side
+   -------------------------------------------------------------------------- */
+
+.comps {
+  margin-top: clamp(56px, 7vw, 104px);
+}
+
+.comps__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.comps__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 64px);
+  border-bottom: 1px solid var(--line);
+  perspective: 1400px;
+}
+
+.comps .proj {
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "num main"
+    "num tags";
+  gap: 24px 20px;
+}
+
+.comps .proj__num {
+  grid-area: num;
+}
+
+.comps .proj__main {
+  grid-area: main;
+}
+
+.comps .proj__title {
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+}
+
+.comps .proj__tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-top: 0;
+}
+
+@media (max-width: 860px) {
+  .comps__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .comps .proj {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "num"
+      "main"
+      "tags";
+    gap: 20px;
+  }
+
+  .comps__grid {
+    perspective: none;
+  }
+}
