@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yousef-sham5.github.io/sitemap.xml
+Sitemap: https://shamsion.com/sitemap.xml
