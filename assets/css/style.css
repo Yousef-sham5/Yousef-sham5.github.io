@@ -4531,7 +4531,7 @@ a.panel:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Work: competitions, two team builds side by side
+   Work: competitions, team entries side by side
    -------------------------------------------------------------------------- */
 
 .comps {
@@ -4549,8 +4549,8 @@ a.panel:hover {
 
 .comps__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(24px, 4vw, 64px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(24px, 3vw, 48px);
   border-bottom: 1px solid var(--line);
   perspective: 1400px;
 }
@@ -4573,7 +4573,7 @@ a.panel:hover {
 }
 
 .comps .proj__title {
-  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
 }
 
 .comps .proj__tags {
@@ -4582,6 +4582,17 @@ a.panel:hover {
   flex-wrap: wrap;
   gap: 4px 18px;
   padding-top: 0;
+}
+
+/* Two columns in the mid range, with the odd card out spanning the row */
+@media (max-width: 1100px) {
+  .comps__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .comps .proj:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 860px) {
