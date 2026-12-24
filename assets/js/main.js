@@ -200,11 +200,15 @@
 
     var rule = document.createElement("i");
     rule.className = "boot__rule";
-    rule.style.left = rect.left + "px";
-    var nameW = 0;
-    each(heroTitle.children, function (sp) { nameW = Math.max(nameW, sp.getBoundingClientRect().width); });
-    var stackedName = window.getComputedStyle(heroTitle).flexDirection === "column";
-    rule.style.width = (stackedName ? nameW : rect.width) + "px";
+    /* When the name stacks (mobile), match the widest line and sit under it, not under the title box */
+    var lineL = Infinity, lineR = -Infinity;
+    each(heroTitle.children, function (sp) {
+      var r = sp.getBoundingClientRect();
+      if (r.width) { lineL = Math.min(lineL, r.left); lineR = Math.max(lineR, r.right); }
+    });
+    var stackedName = window.getComputedStyle(heroTitle).flexDirection === "column" && lineR > lineL;
+    rule.style.left = (stackedName ? lineL : rect.left) + "px";
+    rule.style.width = (stackedName ? lineR - lineL : rect.width) + "px";
     rule.style.top = ((window.innerHeight + rect.height) / 2 + Math.max(18, rect.height * 0.22)).toFixed(1) + "px";
     el.appendChild(rule);
 
